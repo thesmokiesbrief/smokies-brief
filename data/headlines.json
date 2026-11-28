@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T19:33:46.881Z",
+ "updated": "2026-11-28T21:26:49.862Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -15,6 +15,16 @@
   "https://smokies.live/2026/11/28/seasonal-road-closures-approaching-in-great-smoky-mountains-national-park/"
  ],
  "items": [
+  {
+   "t": "Gatlinburg remembers 14 lives lost 10 years after deadly wildfire",
+   "u": "https://www.wate.com/news/sevier-county-news/gatlinburg-remembers-14-lives-lost-10-years-after-deadly-wildfire/",
+   "d": "2026-11-28",
+   "at": "2026-11-28T20:38:33.000Z",
+   "src": "WATE",
+   "tag": "Safety",
+   "w": 5,
+   "dek": "Ten years after the Chimney Tops 2 wildfire devastated Gatlinburg and surrounding communities, people gathered Saturday to remember the lives lost and honor those who helped the community through the disaster. The City…"
+  },
   {
    "t": "Leftover Thanksgiving Turkey Soup",
    "u": "https://smokies.live/2026/11/28/leftover-thanksgiving-turkey-soup/",
@@ -1224,16 +1234,6 @@
    "tag": "Events",
    "w": 4,
    "dek": "This month, a must-stop Sevierville destination celebrated 50 years of business. The Apple Barn opened up its doors in 1981 after primarily serving as a cattle and tobacco farm. Originally, a pharmacist named Bill…"
-  },
-  {
-   "t": "‘It’s definitely a lifesaver:’ Over 530 people helped through Sevier County free mammogram initiative",
-   "u": "https://www.wate.com/news/local-news/sevier-county-free-mammogram-program/",
-   "d": "2026-10-29",
-   "at": "2026-10-29T21:20:00.000Z",
-   "src": "WATE",
-   "tag": "Sevier County",
-   "w": 2,
-   "dek": "Covenant Health's Paint the Mountains Pink initiative has provided free mammograms to more than 530 qualifying women in Sevier County since 2012 to help overcome financial barriers to breast cancer detection."
   }
  ]
 }
