@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T15:23:08.111Z",
+ "updated": "2026-11-29T17:26:22.164Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -11,10 +11,30 @@
   "https://smokies.live/2026/11/27/tanger-outlets-sevierville-opens-early-for-black-friday-shopping-shoppers-urged-to-bundle-up/",
   "https://smokies.live/2026/11/28/leftover-thanksgiving-turkey-soup/",
   "https://smokies.live/2026/11/28/no-5-tennessee-travels-to-nashville-for-regular-season-finale-against-vanderbilt/",
-  "https://www.wvlt.tv/2026/11/23/pigeon-forge-revenue-up-through-september-thanksgiving-week-begins/",
-  "https://smokies.live/2026/11/28/newfound-gap-road-to-close-sunday-due-to-high-winds/"
+  "https://smokies.live/2026/11/29/smokies-live-storm-center-expected-timeline-of-storms-sunday/",
+  "https://www.wvlt.tv/2026/11/23/pigeon-forge-revenue-up-through-september-thanksgiving-week-begins/"
  ],
  "items": [
+  {
+   "t": "Smokies LIVE Storm Center Expected timeline of storms Sunday",
+   "u": "https://smokies.live/2026/11/29/smokies-live-storm-center-expected-timeline-of-storms-sunday/",
+   "d": "2026-11-29",
+   "at": "2026-11-29T17:00:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Weather",
+   "w": 6,
+   "dek": "Based on the latest forecast, here’s how the system is expected to progress. […] The post Smokies LIVE Storm Center Expected timeline of storms Sunday appeared first on Smokies Live ."
+  },
+  {
+   "t": "Historic Townsend theater, rumored to be one of Dolly Parton's first venues before her fame, declared complete loss after overnight fire",
+   "u": "https://www.wbir.com/article/news/local/maryville-blount/historic-townsend-theater-declared-complete-loss-after-overnight-fire/51-f37a2716-1f0c-4bc2-9f0f-55381cd9d28a",
+   "d": "2026-11-29",
+   "at": "2026-11-29T15:54:10.000Z",
+   "src": "WBIR",
+   "tag": "Local",
+   "w": 1,
+   "dek": "Officials with the Townsend Area Volunteer Fire Department said the building was mostly used for storage, and no one was hurt in the fire."
+  },
   {
    "t": "Multiple departments respond to Blount County structure fire",
    "u": "https://www.wvlt.tv/2026/11/29/multiple-departments-respond-blount-county-structure-fire/",
