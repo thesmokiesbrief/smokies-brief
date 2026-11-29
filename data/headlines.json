@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T23:22:18.176Z",
+ "updated": "2026-11-29T01:55:52.513Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -12,9 +12,29 @@
   "https://smokies.live/2026/11/28/leftover-thanksgiving-turkey-soup/",
   "https://smokies.live/2026/11/28/no-5-tennessee-travels-to-nashville-for-regular-season-finale-against-vanderbilt/",
   "https://www.wvlt.tv/2026/11/23/pigeon-forge-revenue-up-through-september-thanksgiving-week-begins/",
-  "https://smokies.live/2026/11/28/seasonal-road-closures-approaching-in-great-smoky-mountains-national-park/"
+  "https://smokies.live/2026/11/28/newfound-gap-road-to-close-sunday-due-to-high-winds/"
  ],
  "items": [
+  {
+   "t": "Newfound Gap Road to close Sunday due to high winds",
+   "u": "https://smokies.live/2026/11/28/newfound-gap-road-to-close-sunday-due-to-high-winds/",
+   "d": "2026-11-28",
+   "at": "2026-11-29T00:43:47.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Roads",
+   "w": 6,
+   "dek": "Great Smoky Mountains National Park officials are closing U.S. 441 as high winds […] The post Newfound Gap Road to close Sunday due to high winds appeared first on Smokies Live ."
+  },
+  {
+   "t": "Strong storms and damaging winds possible Sunday",
+   "u": "https://smokies.live/2026/11/28/strong-storms-and-damaging-winds-possible-sunday/",
+   "d": "2026-11-28",
+   "at": "2026-11-29T00:12:13.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Weather",
+   "w": 6,
+   "dek": "Showers and storms arrive Sunday afternoon, while powerful mountain winds could bring down […] The post Strong storms and damaging winds possible Sunday appeared first on Smokies Live ."
+  },
   {
    "t": "Gatlinburg remembers lives lost in Chimney Tops 2 wildfires 10 years later",
    "u": "https://www.wvlt.tv/2026/11/28/gatlinburg-remembers-lives-lost-chimney-tops-2-wildfires-10-years-later/",
