@@ -6,6 +6,7 @@
   const d3 = window.d3;
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
   const fmt = n => Number(n).toLocaleString('en-US');
+  const rnd = n => { n = Number(n); const step = n >= 10000 ? 1000 : n >= 1000 ? 100 : n >= 100 ? 10 : 1; return n >= 100 ? fmt(Math.floor(n / step) * step) + '+' : fmt(n); };
   const PF = [-83.5543, 35.7884];
   const R = 3958.8, rad = Math.PI / 180;
   const hav = (la, lo) => { const a = Math.sin((PF[1] - la) * rad / 2) ** 2 + Math.cos(la * rad) * Math.cos(PF[1] * rad) * Math.sin((PF[0] - lo) * rad / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(a)); };
@@ -78,7 +79,7 @@
       }
       const on = pts.filter(p => p.on); del = d3.Delaunay.from(on, p => p.x, p => p.y); del.pts = on;
       const tot = on.reduce((a, p) => a + p.c, 0);
-      note.textContent = fmt(tot) + (mode === 'cab' ? ' likely rental cabin owners' : ' out-of-state owners') + ' · ' + fmt(on.length) + ' home ZIP codes';
+      note.textContent = rnd(tot) + (mode === 'cab' ? ' likely rental cabin owners' : ' out-of-state owners') + ' · ' + rnd(on.length) + ' home ZIP codes';
     }
     function showTip(ev) {
       if (!del || !del.pts.length) return;
