@@ -90,6 +90,7 @@ module.exports = function buildOwners({ page, out, esc, SITE, root, TODAY }) {
   <p>Purchase years are each address's latest Smokies purchase. They show when today's owners last bought, not how many cabins sold each year.</p>
   <p>This is tax data, not a permit list. We show counts only: no names and no street addresses.</p>
   <p class="dl"><a class="btn btn-sm" href="/downloads/smokies-out-of-state-owners-by-state.csv" download>Download by state (CSV)</a> <a class="btn btn-sm" href="/downloads/smokies-out-of-state-owners-by-metro.csv" download>By metro area (CSV)</a> <a class="btn btn-sm" href="/downloads/smokies-out-of-state-owners-by-zip.csv" download>By ZIP code (CSV)</a></p>
+  <p class="pg-note">Reporters: images, key numbers and contact are in the <a href="/owners/press/">press kit</a>.</p>
 </section>`;
   const faq = qs => `<section class="pg-sec faq"><h2>Questions</h2>${qs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}</section>`;
   const faqLd = qs => ({ '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) });
@@ -105,7 +106,7 @@ module.exports = function buildOwners({ page, out, esc, SITE, root, TODAY }) {
   <div class="zb-out" aria-live="polite"></div></div>
 </section>`;
   const scripts = '<script src="/owners/d3.min.js" defer></script><script src="/owners/owners.js?v=3" defer></script><script src="/share.js?v=3" defer></script><script src="/signup.js?v=3" defer></script>';
-  const head = '<link rel="stylesheet" href="/owners/owners.css?v=3">';
+  const head = '<link rel="stylesheet" href="/owners/owners.css?v=4">';
 
   // ---------- /owners/ ----------
   const B = S.buckets_cab, yrs = S.years_cab;
@@ -271,6 +272,48 @@ ${watchBlock('cabin-watch', { h: 'Start Cabin Watch', p: 'One email a day at mos
 ${faq(qs)}
 ${publisher('cabin-watch')}`;
     out('cabin-watch/index.html', page({ file: 'cabin-watch/index.html', title, desc, crumbs: [['Cabin Watch', 'cabin-watch/']], body, image: 'img/share/cabin-watch.jpg', imageAlt: 'Cabin Watch: free alerts for your Smokies cabin', head, scripts, ld: [faqLd(qs)] }));
+  }
+  // ---------- /owners/press/ (press kit) ----------
+  {
+    const far500 = S.buckets_cab.slice(3).reduce((a, b) => a + b, 0), mappedCab = S.buckets_cab.reduce((a, b) => a + b, 0);
+    const mTop = realMetros.slice(0, 5).map(([m, v]) => `${metroShort(m)} area (${n(v.all)})`);
+    const title = 'Press kit: where Smokies cabin owners live';
+    const desc = 'Key findings, map images, CSV downloads and the method behind The Smokies Brief owner map. Free to use with credit.';
+    const findings = [
+      `<b>Nearly half of out-of-state Smokies cabin owners are 500+ miles away.</b> Of ${n(mappedCab)} mapped out-of-state owner addresses tied to a likely rental cabin, ${n(far500)} (${pc(far500 / mappedCab)}) are 500 miles or more from Pigeon Forge in a straight line, and ${n(S.buckets_cab[5])} (${pc(S.buckets_cab[5] / mappedCab)}) are 1,000 miles or more.`,
+      `<b>About seven in ten likely rental cabin owner addresses are out of state:</b> ${n(T.cab)} of ${n(S.cab_addresses_all)} (${pc(T.cab / S.cab_addresses_all)}). Counting every likely rental cabin owner address, in state or out, about a third (${pc(far500 / S.cab_addresses_all)}) are 500+ miles away.`,
+      `<b>${n(T.all)} tax mailing addresses</b> for property in Sevier County and the Townsend and Walland side of Blount County are outside Tennessee, across ${S.other_states_count} other states plus D.C. and U.S. territories.`,
+      `<b>Half are more than ${n(T.median_mi)} miles away.</b> That's the median straight-line distance for all out-of-state owner addresses. For likely rental cabins it's about ${n(T.median_mi_cab)} miles.`,
+      `<b>Florida leads by a wide margin:</b> ${n(S.states.FL.all)} owner addresses (${n(S.states.FL.cab)} likely rental cabins), then Georgia (${n(S.states.GA.all)}), California (${n(S.states.CA.all)}), North Carolina (${n(S.states.NC.all)}) and Ohio (${n(S.states.OH.all)}).`,
+      `<b>Top metro areas:</b> ${mTop.join(', ')}.`,
+      `<b>Many owners are recent buyers.</b> For ${pc(T.recent_cab)} of out-of-state likely rental cabin owner addresses, the latest Smokies purchase was in 2022 or later. Among owners 500+ miles away it's ${pc(recentFar)}, compared with ${pc(recentNear)} within 300 miles.`,
+      `<b>Most of these cabins are outside city limits.</b> ${n(ar[0][1])} out-of-state owner addresses have a likely rental cabin in unincorporated Sevier County, more than Gatlinburg, Pigeon Forge and Sevierville combined (${n(ar.filter(([k]) => ['Gatlinburg', 'Pigeon Forge', 'Sevierville'].includes(k)).reduce((x, [, v]) => x + v, 0))}).`,
+      `<b>About a third are held by a company:</b> ${pc(T.llc_cab)} of out-of-state likely rental cabin owner addresses belong to an LLC or a trust.`
+    ];
+    const body = `<header class="pg-head"><p class="kicker">Press kit</p><h1>Where Smokies cabin owners live</h1>
+<p class="pg-lede">The Smokies Brief mapped every out-of-state tax mailing address for property around Gatlinburg, Pigeon Forge, Sevierville and Townsend. Reporters, editors and hosts are free to use the findings, images and data with credit.</p>
+<p class="press-cta"><a class="btn btn-sm" href="/owners/">See the interactive map</a> <a class="btn btn-sm" href="mailto:hello@thesmokiesbrief.com?subject=Smokies%20owner%20map">Email us</a></p></header>
+<section class="pg-sec"><h2>Key findings</h2><ul class="press-list">${findings.map(f => `<li>${f}</li>`).join('')}</ul></section>
+<section class="pg-sec"><h2>Map images</h2>
+<figure class="press-fig"><a href="/img/owners-map-press.png"><img src="/img/owners-map-press.png" alt="Map of the home ZIP codes of out-of-state Smokies property owners, with lines to the Smokies" width="2160" height="1482" loading="lazy"></a><figcaption>All out-of-state owner addresses. Source line included.</figcaption></figure>
+<ul class="pg-links">
+<li><a href="/img/owners-map-press.png" download><b>Map, all out-of-state owners</b><span>PNG, 2160 × 1482</span></a></li>
+<li><a href="/img/owners-map-press-cabins.png" download><b>Map, likely rental cabins only</b><span>PNG, 2160 × 1482</span></a></li>
+<li><a href="/img/share/owners.jpg" download><b>Social card</b><span>JPG, 1200 × 630</span></a></li>
+</ul></section>
+<section class="pg-sec"><h2>Data</h2><p>Counts only, with no names or street addresses. One row per state, metro area or home ZIP code, with all out-of-state owner addresses and likely rental cabins counted separately.</p>
+<ul class="pg-links">
+<li><a href="/downloads/smokies-out-of-state-owners-by-state.csv" download><b>By state</b><span>CSV</span></a></li>
+<li><a href="/downloads/smokies-out-of-state-owners-by-metro.csv" download><b>By metro area</b><span>CSV</span></a></li>
+<li><a href="/downloads/smokies-out-of-state-owners-by-zip.csv" download><b>By home ZIP code</b><span>CSV</span></a></li>
+</ul></section>
+<section class="pg-sec press-p"><h2>How to credit it</h2><p>“Source: The Smokies Brief analysis of Tennessee Comptroller parcel and tax records.” Link to <a href="/owners/">thesmokiesbrief.com/owners</a> where you can. The data and images are licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Please describe the counts as owner mailing addresses, not people or homes. A tax mailing address is a strong sign of where an owner lives, but it isn't proof.</p></section>
+${method.replace(/<p class="dl">[\s\S]*?<\/p>\s*<p class="pg-note">Reporters[\s\S]*?<\/p>/, '')}
+<section class="pg-sec press-p"><h2>About The Smokies Brief</h2><p>The Smokies Brief is a free daily site and Monday email for Smoky Mountain cabin owners: rules, roads, power, weather and market numbers. It's published by Weak Things, LLC in Alcoa, Tennessee, by Mike Merrell.</p>
+<p>Disclosure: the family that publishes the Brief also runs Againstay, a cabin care and co-hosting business for owners who live away, and The Host Builder, which builds booking websites for hosts.</p></section>
+<section class="pg-sec"><h2>Contact</h2><p>Mike Merrell, publisher. <a href="mailto:hello@thesmokiesbrief.com">hello@thesmokiesbrief.com</a>. Happy to walk through the method or pull the numbers for your area.</p></section>`;
+    out('owners/press/index.html', page({ file: 'owners/press/index.html', title, desc, crumbs: [['Owner map', 'owners/'], ['Press kit', 'owners/press/']], body, image: 'img/share/owners.jpg', imageAlt: 'Map of where Smokies cabin owners get their tax bills', head, scripts: '', ld: [article(title, desc, 'owners/press/', 'img/share/owners.jpg')] }));
   }
   return { STATES: STATES.map(st => ({ st, slug: SLUG(S.states[st].name), name: S.states[st].name, s: S.states[st] })), METROS: METROS.map(([full, slug, short, phrase]) => ({ full, slug, short, phrase, s: S.metros[full], idx: metroIdx[full] })), S };
 };
