@@ -1,6 +1,8 @@
-# Copies anyone who signed up through Kit into HighLevel (counts only in the log; this repo is public). No AI.
-# Runs every morning until the switch to HighLevel is settled, and any time from the Actions tab.
-name: Kit to HighLevel copy
+# Keeps Kit and HighLevel in step while Kit is the undo. No AI. Sends no email. Counts only in the log (public repo).
+#   1. Kit -> HighLevel: anyone who signed up through Kit is copied in; Kit opt-outs are copied too (scripts/kit_to_hl.js).
+#   2. HighLevel -> Kit: new HighLevel readers are added to Kit, HighLevel opt-outs are unsubscribed in Kit (scripts/hl_to_kit.js).
+# Runs every morning, and any time from the Actions tab. Every Kit send also runs step 2 first.
+name: Kit and HighLevel sync
 
 on:
   schedule:
@@ -11,24 +13,41 @@ on:
         description: "Dry run (count only, change nothing)"
         type: boolean
         default: true
+      test_alias:
+        description: "Test one address only: the part after mike.s.merrell+ (letters, numbers, dashes). Leave blank for everyone."
+        type: string
+        default: ""
 
 permissions:
   contents: read
 
+concurrency:
+  group: kit-hl-sync
+  cancel-in-progress: false
+
 jobs:
-  copy:
+  sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
+    env:
+      KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
+      SB_ADMIN_KEY: ${{ secrets.SB_ADMIN_KEY }}
+      KIT_TAG_ID: ${{ vars.KIT_TAG_ID }}
+      KIT_WEEKLY_TAG_ID: ${{ vars.KIT_WEEKLY_TAG_ID }}
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '0' }}
+      TEST_ALIAS: ${{ inputs.test_alias }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Copy Kit subscribers into HighLevel
-        env:
-          KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
-          SB_ADMIN_KEY: ${{ secrets.SB_ADMIN_KEY }}
-          KIT_TAG_ID: ${{ vars.KIT_TAG_ID }}
-          KIT_WEEKLY_TAG_ID: ${{ vars.KIT_WEEKLY_TAG_ID }}
-          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '0' }}
+      - name: Kit to HighLevel
+        if: env.TEST_ALIAS == ''
         run: node scripts/kit_to_hl.js
+      - name: HighLevel to Kit
+        run: |
+          if [ -n "$TEST_ALIAS" ]; then
+            if ! printf '%s' "$TEST_ALIAS" | grep -Eq '^[a-z0-9-]{1,30}$'; then echo "test_alias must be letters, numbers or dashes"; exit 1; fi
+            export SYNC_ONLY="mike.s.merrell+${TEST_ALIAS}@gmail.com"
+          fi
+          node scripts/hl_to_kit.js

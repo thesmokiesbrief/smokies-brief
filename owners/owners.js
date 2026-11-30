@@ -1,6 +1,6 @@
 /* The owner map: dot map of owners' home ZIP codes, and the "how far is your cabin" ZIP box.
    Data: /owners/data/map.json (counts per ZIP, no names), /owners/data/states.json (outlines),
-   /owners/data/zip/<first digit>.json (ZIP centers for the lookup). No tracking. */
+   /owners/data/zip/<first digit>.json (ZIP centers for the lookup: [lat, lon, metro, state]). No tracking. */
 (function () {
   'use strict';
   const d3 = window.d3;
@@ -11,6 +11,7 @@
   const R = 3958.8, rad = Math.PI / 180;
   const hav = (la, lo) => { const a = Math.sin((PF[1] - la) * rad / 2) ** 2 + Math.cos(la * rad) * Math.cos(PF[1] * rad) * Math.sin((PF[0] - lo) * rad / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(a)); };
   const hours = mi => { const h = mi * 1.15 / 65; return h < 1.5 ? 'about an hour' : 'about ' + Math.round(h) + ' hours'; };
+  const NO_DRIVE = ['HI', 'AK', 'PR', 'GU', 'VI', 'AS', 'MP'];
   const metroShort = t => t.startsWith('Outside') ? '' : t.split(',')[0].split('-')[0].split('/')[0].trim();
   let dataP = null;
   const data = () => dataP || (dataP = Promise.all([fetch('/owners/data/map.json').then(r => r.json()), fetch('/owners/data/states.json').then(r => r.json())]).then(([M, G]) => {
@@ -79,53 +80,86 @@
       }
       const on = pts.filter(p => p.on); del = d3.Delaunay.from(on, p => p.x, p => p.y); del.pts = on;
       const tot = on.reduce((a, p) => a + p.c, 0);
-      note.textContent = rnd(tot) + (mode === 'cab' ? ' likely rental cabin owners' : ' out-of-state owners') + ' · ' + rnd(on.length) + ' home ZIP codes';
+      note.textContent = rnd(tot) + (mode === 'cab' ? ' likely rental cabin owner addresses' : ' out-of-state owner addresses') + ' · ' + rnd(on.length) + ' home ZIP codes';
+    }
+    const live = document.createElement('p'); live.className = 'sr'; live.setAttribute('aria-live', 'polite'); box.after(live);
+    function tipFor(p) {
+      const M = D.M, m = p.z[7] >= 0 ? metroShort(M.metros[p.z[7]][0]) : '';
+      const txt = `ZIP ${p.z[0]}${m ? ', ' + m : ''}: ${fmt(p.z[3])} out-of-state owner address${p.z[3] === 1 ? '' : 'es'}${p.z[4] ? `, ${fmt(p.z[4])} tied to a likely rental cabin` : ''}. ${fmt(Math.round(p.z.mi))} miles to Pigeon Forge.`;
+      tip.innerHTML = `<b>ZIP ${p.z[0]}</b>${m ? ' · ' + m : ''}<br>${fmt(p.z[3])} owner address${p.z[3] === 1 ? '' : 'es'}${p.z[4] ? `, ${fmt(p.z[4])} likely rental cabin${p.z[4] === 1 ? '' : 's'}` : ''}<br>${fmt(Math.round(p.z.mi))} miles to Pigeon Forge`;
+      tip.hidden = false;
+      const tw = tip.offsetWidth; tip.style.left = Math.min(W - tw - 6, Math.max(6, p.x - tw / 2)) + 'px'; tip.style.top = Math.max(6, p.y - tip.offsetHeight - 12) + 'px';
+      return txt;
     }
     function showTip(ev) {
       if (!del || !del.pts.length) return;
       const r = box.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
       const i = del.find(x, y), p = del.pts[i];
-      if (!p || Math.hypot(p.x - x, p.y - y) > Math.max(14, p.r + 6)) { tip.hidden = true; return; }
-      const M = D.M, m = p.z[7] >= 0 ? metroShort(M.metros[p.z[7]][0]) : '';
-      tip.innerHTML = `<b>ZIP ${p.z[0]}</b>${m ? ' · ' + m : ''}<br>${fmt(p.z[3])} out-of-state owner${p.z[3] === 1 ? '' : 's'}${p.z[4] ? `, ${fmt(p.z[4])} likely rental cabin${p.z[4] === 1 ? '' : 's'}` : ''}<br>${fmt(Math.round(p.z.mi))} miles to Pigeon Forge`;
-      tip.hidden = false;
-      const tw = tip.offsetWidth; tip.style.left = Math.min(W - tw - 6, Math.max(6, p.x - tw / 2)) + 'px'; tip.style.top = Math.max(6, p.y - tip.offsetHeight - 12) + 'px';
+      if (!p || Math.hypot(p.x - x, p.y - y) > Math.max(ev.pointerType === 'mouse' ? 14 : 24, p.r + 6)) { if (ev.pointerType === 'mouse' || ev.type === 'pointerdown') tip.hidden = true; return; }
+      tipFor(p);
     }
-    box.addEventListener('pointermove', showTip); box.addEventListener('pointerdown', showTip); box.addEventListener('pointerleave', () => { tip.hidden = true; });
+    // Mouse: hover. Touch and pen: a tap shows the count and it stays until the next tap.
+    box.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') showTip(e); });
+    box.addEventListener('pointerdown', showTip);
+    box.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') tip.hidden = true; });
+    document.addEventListener('pointerdown', e => { if (!box.contains(e.target)) tip.hidden = true; });
+    // Keyboard: arrow keys step through ZIP codes, largest first.
+    let ki = -1;
+    box.tabIndex = 0; box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', 'Owner map. Use the arrow keys to step through home ZIP codes, largest first. Escape hides the label.');
+    box.addEventListener('keydown', e => {
+      if (!del || !del.pts.length) return;
+      const order = del.pts.slice().sort((a, b) => b.c - a.c);
+      if (['ArrowRight', 'ArrowDown'].includes(e.key)) ki = Math.min(order.length - 1, ki + 1);
+      else if (['ArrowLeft', 'ArrowUp'].includes(e.key)) ki = Math.max(0, ki - 1);
+      else if (e.key === 'Home') ki = 0;
+      else if (e.key === 'Escape') { tip.hidden = true; return; }
+      else return;
+      e.preventDefault(); live.textContent = tipFor(order[ki]);
+    });
+    box.addEventListener('blur', () => { tip.hidden = true; });
     $$('.om-tog button', fig).forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; $$('.om-tog button', fig).forEach(x => x.classList.toggle('on', x === b)); draw(); }));
     data().then(async d => {
       D = d;
       box.querySelector('.om-load').remove(); draw();
       if ('ResizeObserver' in window) { let t; new ResizeObserver(() => { clearTimeout(t); t = setTimeout(draw, 80); }).observe(box); }
     }).catch(() => { box.querySelector('.om-load').textContent = 'The map didn\u2019t load. Try refreshing the page.'; });
-    maps.push({ mark(lat, lon) { mine = { p: proj ? proj([lon, lat]) : null }; draw(); } });
+    maps.push({ mark(lat, lon) { mine = lat == null ? null : { p: proj ? proj([lon, lat]) : null }; draw(); } });
   }
   $$('.om-box').forEach(initMap);
 
   /* ---------- ZIP box ---------- */
   $$('form[data-zipbox]').forEach(f => {
     const input = f.querySelector('input'), outEl = f.parentElement.querySelector('.zb-out');
-    input.addEventListener('input', () => { input.value = input.value.replace(/\D/g, '').slice(0, 5); });
+    f.noValidate = true; // we check the ZIP ourselves, so a bad entry always replaces the old answer
+    let shown = '';
+    const clear = () => { if (shown) { shown = ''; outEl.innerHTML = ''; maps.forEach(m => m.mark(null)); } };
+    const say = (html, cls = '') => { outEl.innerHTML = `<p class="${cls}">${html}</p>`; };
+    input.addEventListener('input', () => { input.value = input.value.replace(/\D/g, '').slice(0, 5); if (input.value !== shown) clear(); });
     f.addEventListener('submit', async e => {
       e.preventDefault();
       const z = input.value.trim();
-      if (!/^\d{5}$/.test(z)) { outEl.innerHTML = '<p class="zb-err">Enter a 5-digit ZIP code.</p>'; return; }
-      outEl.innerHTML = '<p>Checking…</p>';
+      clear();
+      if (!/^\d{5}$/.test(z)) { say('Enter a 5-digit ZIP code.', 'zb-err'); return; }
+      say('Checking…');
       let L, D;
-      try { [L, D] = await Promise.all([lookup(z), data()]); } catch (err) { outEl.innerHTML = '<p class="zb-err">That didn\u2019t load. Try again in a moment.</p>'; return; }
-      if (!L) { outEl.innerHTML = '<p class="zb-err">We couldn\u2019t find that ZIP code. Try another.</p>'; return; }
-      const M = D.M, mi = Math.round(hav(L[0], L[1])), row = M.byZip.get(z), met = L[2] >= 0 ? M.metros[L[2]] : null;
+      try { [L, D] = await Promise.all([lookup(z), data()]); } catch (err) { say('That didn\u2019t load. Try again in a moment.', 'zb-err'); return; }
+      if (input.value.trim() !== z) return; // they changed it while we looked
+      if (!L) { say(`We don\u2019t recognize ZIP ${z}. Check the number and try again.`, 'zb-err'); return; }
+      shown = z;
+      const M = D.M, row = M.byZip.get(z), st = L[3];
+      const here = row ? `<b>${fmt(row[3])}</b> out-of-state owner address${row[3] === 1 ? ' is' : 'es are'} in ZIP ${z}` : `No out-of-state owner addresses are in ZIP ${z}`;
+      if (st === 'MIL') { outEl.innerHTML = `<p class="zb-big">That\u2019s a military mail ZIP.</p><p>It doesn\u2019t have a fixed place, so we can\u2019t measure the distance. ${row ? here + '.' : ''}</p>`; return; }
+      const mi = Math.round(hav(L[0], L[1])), met = L[2] >= 0 && M.metros[L[2]] && !M.metros[L[2]][0].startsWith('Outside') ? M.metros[L[2]] : null;
       const tot = M.zips.reduce((a, r) => a + r[3], 0), closer = M.zips.reduce((a, r) => a + (r.mi < mi ? r[3] : 0), 0);
       const pct = Math.round(closer / tot * 100);
-      let h = '';
-      if (mi < 60) h = `<p class="zb-big"><b>${fmt(mi)} miles</b> from Pigeon Forge. You're close.</p><p>Most out-of-state owners aren't: half live more than 460 miles away.</p>`;
+      const bits = [here];
+      if (met) bits.push(`<b>${fmt(met[1])}</b> ${met[1] === 1 ? 'is' : 'are'} in the ${metroShort(met[0])} area`);
+      let h = `<p class="zb-big"><b>${fmt(mi)} miles</b> from Pigeon Forge${NO_DRIVE.includes(st) ? ' in a straight line.' : mi < 60 ? '.' : `, ${hours(mi)} by car.`}</p>`;
+      if (st === 'TN') h += `<p>This map only counts owners whose tax mailing address is outside Tennessee, so Tennessee ZIP codes show the distance only.</p>`;
       else {
-        h = `<p class="zb-big"><b>${fmt(mi)} miles</b> from Pigeon Forge, ${hours(mi)} by car.</p>`;
-        const bits = [];
-        if (row) bits.push(`<b>${fmt(row[3])}</b> Smokies owner${row[3] === 1 ? ' gets a' : 's get their'} tax bill${row[3] === 1 ? '' : 's'} in ZIP ${z}`);
-        if (met && !met[0].startsWith('Outside')) bits.push(`<b>${fmt(met[1])}</b> live in the ${metroShort(met[0])} area`);
-        if (bits.length) h += `<p>${bits.join(', and ')}.</p>`;
-        h += `<p>You're farther from the Smokies than <b>${pct}%</b> of out-of-state owners.</p>`;
+        h += `<p>${bits.join(', and ')}.</p>`;
+        h += mi < 60 ? `<p>You\u2019re close. Most out-of-state owners aren\u2019t: half are more than 460 miles away.</p>` : `<p>You\u2019re farther from the Smokies than <b>${pct}%</b> of out-of-state owner addresses.</p>`;
       }
       h += `<p class="zb-cta"><a class="btn btn-ember" href="#watch" data-zipfill="${z}">Watch my cabin's town</a></p>`;
       outEl.innerHTML = h;

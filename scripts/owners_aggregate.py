@@ -14,6 +14,7 @@ def stats(L):
     yrs = [a for a in C if a['yr']]
     o = {'all': len(L), 'cab': len(C),
          'median_mi': round(statistics.median(g)) if g else None, 'mean_mi': round(statistics.mean(g)) if g else None,
+         'median_mi_cab': round(statistics.median(gc)) if gc else None, 'mapped': len(g), 'mapped_cab': len(gc),
          'far500': r1(sum(m >= 500 for m in g) / len(g)) if g else None,
          'far500_cab': r1(sum(m >= 500 for m in gc) / len(gc)) if gc else None,
          'far1000_cab': r1(sum(m >= 1000 for m in gc) / len(gc)) if gc else None,
@@ -31,7 +32,16 @@ def buckets(L):
 def years(L):
     c = collections.Counter(a['yr'] for a in L if a['yr'])
     return {str(y): c.get(y, 0) for y in range(2000, max(c) + 1)}
-out = {'totals': stats(A), 'states_count': len({a['st'] for a in A}), 'zips_count': len({a['zip'] for a in A}),
+# Denominator for "about 7 in 10": all likely-cabin mailing addresses (in state or out) with complete mailing fields,
+# counted from the private sheet (Priority 1-3 rows in Sevier or Blount). Passed in so this script stays counts-only.
+CAB_ADDR_ALL = int(sys.argv[3]) if len(sys.argv) > 3 else None
+US50 = set(NAMES) - {'DC', 'PR', 'GU', 'AE', 'AP'}
+out = {'totals': stats(A), 'cab_addresses_all': CAB_ADDR_ALL,
+       'other_states_count': len({a['st'] for a in A} & (US50 - {'TN'})),
+       'tn_flagged': sum(a['st'] == 'TN' for a in A),
+       'unmapped': [sum(a['mi'] is None for a in A), sum(a['mi'] is None and a['cab'] for a in A)],
+       'military_unmapped': sum(a['mi'] is None and a['st'] in ('AE', 'AP') for a in A),
+       'cab_states_rank': collections.Counter(a['st'] for a in A if a['cab']).most_common(10), 'states_count': len({a['st'] for a in A}), 'zips_count': len({a['zip'] for a in A}),
        'metros_count': len({a['metro'] for a in A if a['metro'] >= 0}),
        'real_metros_count': len({a['metro'] for a in A if a['metro'] >= 0 and not M[a['metro']][0].startswith('Outside')}),
        'buckets_edges': ['Under 100', '100 to 299', '300 to 499', '500 to 749', '750 to 999', '1,000+'],
@@ -59,13 +69,15 @@ json.dump(out, open(os.path.join(root, 'data', 'owners', 'summary.json'), 'w'), 
 # CSV downloads (counts only)
 os.makedirs(os.path.join(root, 'downloads'), exist_ok=True)
 import csv
+# One row per ZIP and mailing state, so the ZIP file adds up to the state file exactly
+# (a few county records pair a ZIP with a different state; those stay as recorded).
 zrows = collections.defaultdict(lambda: [0, 0, '', ''])
 for a in A:
-    r = zrows[a['zip']]; r[0] += 1; r[1] += a['cab']; r[2] = a['st']; r[3] = M[a['metro']][0] if a['metro'] >= 0 else ''
+    r = zrows[(a['zip'], a['st'])]; r[0] += 1; r[1] += a['cab']; r[2] = a['st']; r[3] = M[a['metro']][0] if a['metro'] >= 0 else ''
 with open(os.path.join(root, 'downloads', 'smokies-out-of-state-owners-by-zip.csv'), 'w', newline='') as f:
     w = csv.writer(f); w.writerow(['home_zip', 'state', 'metro_area', 'out_of_state_owners', 'likely_cabin_owners', 'miles_to_pigeon_forge'])
     mi = {a['zip']: a['mi'] for a in A}
-    for z, r in sorted(zrows.items(), key=lambda kv: (-kv[1][0], kv[0])): w.writerow([z, r[2], r[3], r[0], r[1], round(mi[z]) if mi.get(z) is not None else ''])
+    for (z, _), r in sorted(zrows.items(), key=lambda kv: (-kv[1][0], kv[0])): w.writerow([z, r[2], r[3], r[0], r[1], round(mi[z]) if mi.get(z) is not None else ''])
 with open(os.path.join(root, 'downloads', 'smokies-out-of-state-owners-by-state.csv'), 'w', newline='') as f:
     w = csv.writer(f); w.writerow(['state', 'state_name', 'out_of_state_owners', 'likely_cabin_owners', 'median_miles_to_pigeon_forge', 'share_500_plus_miles', 'share_llc_or_trust'])
     for st, s in out['states'].items(): w.writerow([st, s['name'], s['all'], s['cab'], s['median_mi'], s['far500'], s['llc']])

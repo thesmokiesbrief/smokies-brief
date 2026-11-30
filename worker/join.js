@@ -5,11 +5,13 @@
 //   GET /go             email link redirect: tags the reader's click in HighLevel, then sends them on (/go?c=<id>&l=<key>)
 //   POST /admin/hl      HighLevel API pass-through for the site's GitHub jobs (needs ADMIN_KEY)
 //   cron (every 15 min) Cabin Watch welcome emails on day 3 and day 7 (welcome 1 goes out right at signup)
-// When a reader clicks an Againstay or Host Builder link, the team gets an email and the reader is copied into
-// the Weak Things sub-account (once per business). Contact details never go to the logs.
+// When a Cabin Watch reader clicks an Againstay or Host Builder link, the team gets an email and the reader is copied
+// into the Weak Things sub-account, once per business. A D1 table (binding DB) makes "once" hold even for repeat or
+// simultaneous clicks, and retries a step that failed. Brief-only readers are never copied. Contact details never go to the logs.
 // Secrets: HL_TOKEN (the Smokies Brief sub-account's private integration key), WT_TOKEN (Weak Things key, contacts only), ADMIN_KEY.
 // Vars: LOCATION_ID, WT_LOCATION_ID, TEAM_CONTACT_ID (internal contact that gets lead alerts), FIELDS (JSON: field key -> custom field id),
-//       ALLOWED_ORIGINS (comma list), WELCOME_MODE ("live" sends to everyone; anything else only to TEST_EMAILS, a regex).
+//       ALLOWED_ORIGINS (comma list), WELCOME_MODE ("live" sends to everyone; anything else only to Mike's +test Gmail
+//       addresses), TEST_TEAM_CONTACT_ID (test stand-in for the team contact, used when the reader is a test address).
 const HL = 'https://services.leadconnectorhq.com';
 const SITE = 'https://thesmokiesbrief.com';
 const LISTS = { brief: 'list: monday brief', weekends: 'list: big weekends', watch: 'list: cabin watch' };
@@ -95,8 +97,11 @@ async function signup(req, env, ctx) {
   // The Cabin Watch welcome workflow starts on the "list: cabin watch" tag, so add it last, after the fields and other tags are saved.
   const first = tags.filter((t) => t !== LISTS.watch);
   const t1 = await hl(env, 'POST', `/contacts/${id}/tags`, { tags: first });
-  if (lists.includes('watch')) await hl(env, 'POST', `/contacts/${id}/tags`, { tags: [LISTS.watch] });
-  if (!t1.ok) return done({ ok: false, error: 'Something went wrong. Please try again in a minute.' }, 502);
+  if (!t1.ok) { console.log('tag write failed', t1.status); return done({ ok: false, error: 'Something went wrong. Please try again in a minute.' }, 502); }
+  if (lists.includes('watch')) {
+    const t2 = await hl(env, 'POST', `/contacts/${id}/tags`, { tags: [LISTS.watch] });
+    if (!t2.ok) { console.log('watch tag write failed', t2.status); return done({ ok: false, error: 'Something went wrong. Please try again in a minute.' }, 502); }
+  }
   // Welcome email: Cabin Watch gets the 3-part series (part 1 now); a Brief-only signup gets one short hello.
   const c = { id, email, tags: [...had, ...tags], fields: { cabin_towns: towns.join(', '), caretaker: care } };
   if (lists.includes('watch') && !had.includes(LISTS.watch) && !had.includes('welcome: 1')) {
@@ -108,10 +113,17 @@ async function signup(req, env, ctx) {
   return done({ ok: true, new: !!(up.data && up.data.new) });
 }
 
+// Turns off email in HighLevel, removes the list tags, then reads the contact back to make sure both stuck.
 async function unsubscribeId(env, id) {
   const r = await hl(env, 'PUT', `/contacts/${id}`, { dndSettings: { Email: { status: 'active', message: 'Unsubscribed on thesmokiesbrief.com' } } });
-  if (r.ok) await hl(env, 'DELETE', `/contacts/${id}/tags`, { tags: Object.values(LISTS) });
-  return r.ok;
+  if (!r.ok) { console.log('unsub dnd failed', r.status); return false; }
+  const t = await hl(env, 'DELETE', `/contacts/${id}/tags`, { tags: Object.values(LISTS) });
+  if (!t.ok) { console.log('unsub tag removal failed', t.status); return false; }
+  const g = await hl(env, 'GET', `/contacts/${id}`);
+  const c = g.ok && g.data && g.data.contact;
+  const ok = !!c && ((c.dndSettings || {}).Email || {}).status === 'active' && !Object.values(LISTS).some((l) => (c.tags || []).includes(l));
+  if (!ok) console.log('unsub readback did not match');
+  return ok;
 }
 
 async function unsub(req, env, url) {
@@ -119,7 +131,7 @@ async function unsub(req, env, url) {
   if (!okId(c)) return page('Unsubscribe', '<h1>That link is missing a piece.</h1><p>Use the unsubscribe form on our <a href="https://thesmokiesbrief.com/privacy.html#unsubscribe">privacy page</a> instead. It takes your email address.</p>');
   if (req.method !== 'POST') return page('Unsubscribe', `<h1>Stop all Smokies Brief emails?</h1><p>This stops the Monday Brief, Big weekend alerts and Cabin Watch.</p><form method="post" action="/u"><input type="hidden" name="c" value="${esc(c)}"><button>Unsubscribe me</button></form>`);
   const ok = await unsubscribeId(env, c);
-  return page('Unsubscribed', ok ? '<h1>You’re unsubscribed.</h1><p>You won’t get any more Smokies Brief emails. Changed your mind? <a href="https://thesmokiesbrief.com/#subscribe">Sign up again</a> any time.</p>' : '<h1>We couldn’t find that subscription.</h1><p>Try the form on our <a href="https://thesmokiesbrief.com/privacy.html#unsubscribe">privacy page</a>, or email hello@thesmokiesbrief.com and we’ll take you off by hand.</p>');
+  return page('Unsubscribed', ok ? '<h1>You’re unsubscribed.</h1><p>You won’t get any more Smokies Brief emails. Changed your mind? <a href="https://thesmokiesbrief.com/#subscribe">Sign up again</a> any time.</p>' : '<h1>That didn’t go through.</h1><p>Please try the button again in a minute, use the form on our <a href="https://thesmokiesbrief.com/privacy.html#unsubscribe">privacy page</a>, or email hello@thesmokiesbrief.com and we’ll take you off by hand.</p>');
 }
 
 async function unsubEmail(req, env) {
@@ -128,10 +140,12 @@ async function unsubEmail(req, env) {
   const isForm = !(req.headers.get('content-type') || '').includes('application/json');
   const email = String(b.email || '').trim().toLowerCase();
   if (b.website || !email.includes('@')) return isForm ? Response.redirect(SITE + '/privacy.html?unsub=1#unsubscribe', 303) : json({ ok: true }, 200, h);
+  const fail = () => isForm ? Response.redirect(SITE + '/privacy.html?unsub=0#unsubscribe', 303) : json({ ok: false }, 502, h);
   const s = await hl(env, 'GET', `/contacts/search/duplicate?locationId=${env.LOCATION_ID}&email=${encodeURIComponent(email)}`);
+  if (!s.ok) { console.log('unsub search failed', s.status); return fail(); }
   const id = s.data && s.data.contact && s.data.contact.id;
-  if (id) await unsubscribeId(env, id);
-  // Same answer either way, so the form can't be used to check who's subscribed.
+  if (id && !(await unsubscribeId(env, id))) return fail();
+  // Same answer whether or not the address was on a list, so the form can't be used to check who's subscribed.
   return isForm ? Response.redirect(SITE + '/privacy.html?unsub=1#unsubscribe', 303) : json({ ok: true }, 200, h);
 }
 
@@ -148,33 +162,64 @@ async function go(req, env, url, ctx) {
   return Response.redirect(dest.toString(), 302);
 }
 
-// A reader clicked a link to one of our businesses: tag it, and the first time for each business, tell the team
-// and copy the reader into the Weak Things sub-account so the follow-up happens there.
-async function clicked(env, c, L, key) {
+// A reader clicked a link to one of our businesses. Always tag the click. Then, only for Cabin Watch readers and only
+// once per business, copy them into the Weak Things sub-account with a note and email the team.
+// The D1 row is the lock: INSERT OR IGNORE lets exactly one click own the handoff; steps that fail are retried on a
+// later click, and steps that worked are never repeated. Test addresses use test tags and a test team contact.
+const TEST_RE = /^mike\.s\.merrell\+[^@\s]+@gmail\.com$/i;
+async function clicked(env, c, L, key, failTest = '') {
   const g = await hl(env, 'GET', `/contacts/${c}`);
-  const ct = g.ok && g.data && g.data.contact; if (!ct) return;
+  const ct = g.ok && g.data && g.data.contact; if (!ct) return { skipped: 'no contact' };
   const before = ct.tags || [];
-  await hl(env, 'POST', `/contacts/${c}/tags`, { tags: L.tags });
-  const fresh = L.tags.filter((t) => HOT[t] && !before.includes(t));
-  if (!fresh.length || before.includes('internal: team')) return;
+  await hl(env, 'POST', `/contacts/${c}/tags`, { tags: L.tags.filter((t) => !HOT[t]) });
+  const hot = L.tags.find((t) => HOT[t]);
+  if (!hot) return { skipped: 'not a business link' };
+  if (before.includes('internal: team')) return { skipped: 'team' };
+  if (!before.includes(LISTS.watch)) return { skipped: 'not on cabin watch' }; // Brief-only readers are never copied
+  if (((ct.dndSettings || {}).Email || {}).status === 'active' || ct.dnd) return { skipped: 'unsubscribed' };
+  if (!env.DB) return { skipped: 'no handoff table' };
+  const biz = HOT[hot], now = Date.now(), test = TEST_RE.test(ct.email || '');
+  const fail = test ? String(failTest || '') : ''; // admin tests only: pretend a step failed (copy, note or notify)
+  const ins = await env.DB.prepare('INSERT OR IGNORE INTO handoffs (contact_id, biz, state, updated) VALUES (?, ?, ?, ?)').bind(c, biz, 'pending', now).run();
+  if (!ins.meta.changes) {
+    // Someone else owns it, unless it failed earlier or a run died partway (pending for over 10 minutes).
+    const claim = await env.DB.prepare("UPDATE handoffs SET state = 'pending', updated = ? WHERE contact_id = ? AND biz = ? AND (state = 'failed' OR (state = 'pending' AND updated < ?))").bind(now, c, biz, now - 6e5).run();
+    if (!claim.meta.changes) return { skipped: 'already handed off' };
+  }
+  const row = await env.DB.prepare('SELECT copied, noted, notified FROM handoffs WHERE contact_id = ? AND biz = ?').bind(c, biz).first();
+  const step = async (col) => env.DB.prepare(`UPDATE handoffs SET ${col} = 1, updated = ? WHERE contact_id = ? AND biz = ?`).bind(Date.now(), c, biz).run();
   const F = JSON.parse(env.FIELDS || '{}'), byId = Object.fromEntries(Object.entries(F).map(([k, v]) => [v, k]));
   const fv = {}; for (const f of ct.customFields || []) if (byId[f.id]) fv[byId[f.id]] = f.value;
-  const biz = HOT[fresh[0]];
-  let copied = 'not copied (no Weak Things key)';
-  if (env.WT_TOKEN && env.WT_LOCATION_ID) {
+  const leadTag = (biz === 'Againstay' ? 'lead: againstay' : 'lead: host builder') + (test ? ' test' : '');
+  let ok = true, copied = row.copied ? 'copied into Weak Things (tag "' + leadTag + '")' : '';
+  if (!env.WT_TOKEN || !env.WT_LOCATION_ID) { ok = false; copied = 'not copied (no Weak Things key)'; }
+  else if (!row.copied || !row.noted) {
     const towns = String(fv.cabin_towns || '').split(', ').filter(Boolean);
-    const u = await hl(env, 'POST', '/contacts/upsert', { locationId: env.WT_LOCATION_ID, email: ct.email, source: 'The Smokies Brief', tags: ['from: smokies brief', biz === 'Againstay' ? 'lead: againstay' : 'lead: host builder', ...towns.map((t) => 'cabin town: ' + t.toLowerCase())] }, env.WT_TOKEN);
-    const wid = u.ok && u.data && u.data.contact && u.data.contact.id;
-    if (wid) {
-      await hl(env, 'POST', `/contacts/${wid}/notes`, { body: `From The Smokies Brief. Clicked: ${key} (${biz}).\nCabin town: ${fv.cabin_towns || 'not given'}\nWho looks after it: ${fv.caretaker || 'not given'}\nHome ZIP: ${fv.home_zip || 'not given'}${fv.home_metro ? ' (' + fv.home_metro + ')' : ''}${fv.miles_from_cabin ? ', about ' + fv.miles_from_cabin + ' miles away' : ''}\nSigned up from: ${fv.signup_source || 'site'}\nThey agreed to an occasional note from our businesses when they signed up for the Brief. One friendly email, please.` }, env.WT_TOKEN);
-      copied = 'copied into Weak Things (tag "' + (biz === 'Againstay' ? 'lead: againstay' : 'lead: host builder') + '")';
-    } else copied = 'copy to Weak Things failed (' + u.status + ')';
+    const u = await hl(env, 'POST', '/contacts/upsert', { locationId: env.WT_LOCATION_ID, email: ct.email, source: 'The Smokies Brief' + (test ? ' (test)' : ''), tags: [test ? 'from: smokies brief test' : 'from: smokies brief', leadTag, ...towns.map((t) => 'cabin town: ' + t.toLowerCase())] }, env.WT_TOKEN);
+    const wid = fail === 'copy' ? null : u.ok && u.data && u.data.contact && u.data.contact.id;
+    if (!wid) { ok = false; copied = 'copy to Weak Things failed (' + u.status + ')'; }
+    else {
+      if (!row.copied) await step('copied');
+      copied = 'copied into Weak Things (tag "' + leadTag + '")';
+      if (!row.noted) {
+        const n = await hl(env, 'POST', `/contacts/${wid}/notes`, { body: `From The Smokies Brief${test ? ' (TEST)' : ''}. Clicked: ${key} (${biz}).\nCabin town: ${fv.cabin_towns || 'not given'}\nWho looks after it: ${fv.caretaker || 'not given'}\nHome ZIP: ${fv.home_zip || 'not given'}${fv.home_metro ? ' (' + fv.home_metro + ')' : ''}${fv.miles_from_cabin ? ', about ' + fv.miles_from_cabin + ' miles away' : ''}\nSigned up from: ${fv.signup_source || 'site'}\nThey agreed to an occasional note from our businesses when they signed up for the Brief. One friendly email, please.` }, env.WT_TOKEN);
+        if (n.ok && fail !== 'note') await step('noted'); else { ok = false; copied += ', note failed (' + n.status + ')'; }
+      }
+    }
   }
-  if (env.TEAM_CONTACT_ID) {
-    const rows = [['Email', ct.email], ['Clicked', `${key} (${biz})`], ['Cabin town', fv.cabin_towns], ['Who looks after it', fv.caretaker], ['Home ZIP', fv.home_zip], ['Home metro', fv.home_metro], ['Miles from cabin', fv.miles_from_cabin], ['Signed up from', fv.signup_source], ['Weak Things', copied]];
-    const html = `<div style="font-family:Arial,sans-serif;color:#1D2420;max-width:560px"><p style="font-size:18px;font-weight:bold;margin:0 0 10px">A Smokies Brief reader clicked through to ${esc(biz)}.</p><table cellpadding="6" style="border-collapse:collapse;font-size:14px">${rows.map(([k, v]) => `<tr><td style="color:#7A817B;border-bottom:1px solid #eee">${esc(k)}</td><td style="border-bottom:1px solid #eee"><b>${esc(v || '\u2014')}</b></td></tr>`).join('')}</table><p style="font-size:13px;color:#7A817B">Sent by join.thesmokiesbrief.com. One alert per reader per business.</p></div>`;
-    await hl(env, 'POST', '/conversations/messages', { type: 'Email', contactId: env.TEAM_CONTACT_ID, emailFrom: FROM, subject: `Smokies Brief lead for ${biz}: ${fv.cabin_towns || 'town not given'}`, html });
+  const team = test ? env.TEST_TEAM_CONTACT_ID : env.TEAM_CONTACT_ID;
+  if (!row.notified) {
+    if (!team) ok = false;
+    else {
+      const rows = [['Email', ct.email], ['Clicked', `${key} (${biz})`], ['Cabin town', fv.cabin_towns], ['Who looks after it', fv.caretaker], ['Home ZIP', fv.home_zip], ['Home metro', fv.home_metro], ['Miles from cabin', fv.miles_from_cabin], ['Signed up from', fv.signup_source], ['Weak Things', copied]];
+      const html = `<div style="font-family:Arial,sans-serif;color:#1D2420;max-width:560px"><p style="font-size:18px;font-weight:bold;margin:0 0 10px">${test ? 'TEST: ' : ''}A Smokies Brief reader clicked through to ${esc(biz)}.</p><table cellpadding="6" style="border-collapse:collapse;font-size:14px">${rows.map(([k, v]) => `<tr><td style="color:#7A817B;border-bottom:1px solid #eee">${esc(k)}</td><td style="border-bottom:1px solid #eee"><b>${esc(v || '\u2014')}</b></td></tr>`).join('')}</table><p style="font-size:13px;color:#7A817B">Sent by join.thesmokiesbrief.com. One alert per reader per business.</p></div>`;
+      const m = await hl(env, 'POST', '/conversations/messages', { type: 'Email', contactId: team, emailFrom: FROM, subject: `${test ? 'TEST ' : ''}Smokies Brief lead for ${biz}: ${fv.cabin_towns || 'town not given'}`, html });
+      if (m.ok && fail !== 'notify') await step('notified'); else { ok = false; console.log('team alert failed', m.status); }
+    }
   }
+  await env.DB.prepare('UPDATE handoffs SET state = ?, tries = tries + 1, updated = ? WHERE contact_id = ? AND biz = ?').bind(ok ? 'done' : 'failed', Date.now(), c, biz).run();
+  if (ok) await hl(env, 'POST', `/contacts/${c}/tags`, { tags: [hot] });
+  return { handoff: ok ? 'done' : 'failed' };
 }
 
 // ---------- welcome emails ----------
@@ -227,7 +272,8 @@ function welcome(c, step, lists = []) {
     : { s: 'Far from your cabin? Two ways we can help.', b: [P('Our family runs two businesses for Smokies cabin owners, and this is the one email in your welcome series about them.'), P(`${A(golink(c.id, 'againstay', src), 'Againstay')} is cabin care for owners who live away. Full care, with cleaning, repairs, and freeze and storm checks, starts at $549 a month. Co-host, where you keep your own crew, starts at $349 a month.`), P(`${A(golink(c.id, 'hostbuilder', src), 'The Host Builder')} builds your cabin its own booking website for $799 once.`)] };
   return { subject: v.s, html: shell(c, 'From our publisher', v.s, [...v.b, P('<span style="color:#7A817B;font-size:14px">Againstay and The Host Builder are run by the family that publishes The Smokies Brief. This is the only note like this in your welcome emails. Cabin Watch and the Brief stay the same either way.</span>'), P('Mike Merrell')].join(''), true) };
 }
-const isTest = (env, email) => env.WELCOME_MODE === 'live' || new RegExp(env.TEST_EMAILS || '^mike\.s\.merrell\+', 'i').test(email || '');
+// Welcome emails go to everyone only when WELCOME_MODE is exactly "live"; otherwise only to Mike's +test Gmail addresses.
+const isTest = (env, email) => env.WELCOME_MODE === 'live' || TEST_RE.test(email || '');
 async function sendStep(env, c, step, lists) {
   if (!isTest(env, c.email)) return { skipped: 'test mode' };
   const m = welcome(c, step, lists);
@@ -303,6 +349,16 @@ async function admin(req, env) {
     return json(await sendStep(env, { id: ct.id, email: ct.email, tags: ct.tags || [], fields: fv }, b.body.step, b.body.lists || []));
   }
   if (path === '/_welcome_run') return json({ sent: await runWelcome(env) });
+  if (path === '/_state') { // Cabin Watch state for the GitHub job: { body: { key, value? } }. Keys: watch-live, watch-test.
+    const k = String((b.body && b.body.key) || ''); if (!/^watch-(live|test)$/.test(k) || !env.DB) return json({ error: 'bad request' }, 400);
+    if (b.body.value === undefined) { const r = await env.DB.prepare('SELECT v, updated FROM kv WHERE k = ?').bind(k).first(); return json({ ok: true, value: r ? JSON.parse(r.v) : null, updated: r ? r.updated : null }); }
+    await env.DB.prepare('INSERT INTO kv (k, v, updated) VALUES (?, ?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v, updated = excluded.updated').bind(k, JSON.stringify(b.body.value), Date.now()).run();
+    return json({ ok: true });
+  }
+  if (path === '/_click') { // test the business-click handoff without the redirect: { body: { contactId, key } }
+    const L = LINKS[b.body && b.body.key]; if (!L || !okId(b.body.contactId)) return json({ error: 'bad request' }, 400);
+    return json(await clicked(env, b.body.contactId, L, b.body.key, b.body.fail));
+  }
   const wt = b.account === 'wt';
   if (wt && !env.WT_TOKEN) return json({ error: 'WT_TOKEN is not set yet' }, 503);
   const loc = wt ? env.WT_LOCATION_ID : env.LOCATION_ID;

@@ -13,10 +13,10 @@ const METROS = [['Miami-Fort Lauderdale-West Palm Beach, FL', 'miami', 'South Fl
 const slug = s => s.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
 const T = S.totals;
 const jobs = [
-  { file: 'owners', filter: '', big: '11,000+', line: 'Smokies property owners live out of state.', sub: `${S.states_count} states and territories · half live more than ${n(T.median_mi)} miles away`, kicker: 'The owner map' },
+  { file: 'owners', filter: '', big: '11,000+', line: 'Smokies owners get their tax bill out of state.', sub: `Half are more than ${n(T.median_mi)} miles from Pigeon Forge`, kicker: 'The owner map' },
   { file: 'cabin-watch', filter: '', big: 'Cabin Watch', line: 'Free alerts when your cabin\u2019s town gets hit.', sub: 'Hard freeze · Power out · Big storms · Fire risk · Park roads', kicker: 'Free from The Smokies Brief', word: true },
-  ...STATES.map(st => { const s = S.states[st]; return { file: 'owners-' + slug(s.name), filter: 'state:' + st, big: n(s.all), line: `${s.name} owners of Smokies property.`, sub: `Half live more than ${n(s.median_mi)} miles from Pigeon Forge`, kicker: 'The owner map · ' + s.name }; }),
-  ...METROS.map(([full, sl, phrase]) => { const s = S.metros[full]; const idx = M.metros.findIndex(m => m[0] === full); const nm = phrase.charAt(0).toUpperCase() + phrase.slice(1); return { file: 'owners-' + sl, filter: 'metro:' + idx, big: n(s.all), line: `Smokies property owners live in ${phrase}.`, sub: `About ${n(s.median_mi)} miles from Pigeon Forge`, kicker: 'The owner map · ' + nm.replace(/^The /, '') }; })
+  ...STATES.map(st => { const s = S.states[st]; return { file: 'owners-' + slug(s.name), filter: 'state:' + st, big: n(s.all), line: `${s.name} owners of Smokies property.`, sub: `Half are more than ${n(s.median_mi)} miles from Pigeon Forge`, kicker: 'The owner map · ' + s.name }; }),
+  ...METROS.map(([full, sl, phrase]) => { const s = S.metros[full]; const idx = M.metros.findIndex(m => m[0] === full); const nm = phrase.charAt(0).toUpperCase() + phrase.slice(1); return { file: 'owners-' + sl, filter: 'metro:' + idx, big: n(s.all), line: `Smokies owners get their tax bill in ${phrase}.`, sub: `Half are more than ${n(s.median_mi)} miles from Pigeon Forge`, kicker: 'The owner map · ' + nm.replace(/^The /, '') }; })
 ];
 const html = j => `<!doctype html><html><head><meta charset="utf-8">
 <link href="https://api.fontshare.com/v2/css?f[]=zodiak@500,700&f[]=satoshi@500,700&display=swap" rel="stylesheet">

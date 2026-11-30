@@ -65,10 +65,10 @@ module.exports = function buildOwners({ page, out, esc, SITE, root, TODAY }) {
 </form>`;
   const watchWhat = `<ul class="cw-list">
   <li><b>Hard freeze</b><span>A freeze warning, or a forecast low of 20° or colder in your town.</span></li>
-  <li><b>Power out</b><span>An outage near your town that lasts past one 15-minute check on the Sevier County Electric map.</span></li>
+  <li><b>Power out</b><span>An outage of 50 or more customers near your town that's still on the Sevier County Electric map 15 minutes after we first see it.</span></li>
   <li><b>Big storms</b><span>Severe thunderstorm, high wind, flood and winter storm warnings from the National Weather Service.</span></li>
-  <li><b>Fire risk</b><span>Red flag warnings and burn-permit suspensions.</span></li>
-  <li><b>Park roads</b><span>Closures on the park roads near your town, from the National Park Service.</span></li>
+  <li><b>Fire risk</b><span>Red flag warnings for high fire danger, and burn-permit suspensions.</span></li>
+  <li><b>Park roads</b><span>New closures on the park roads near your town, from the National Park Service.</span></li>
 </ul>`;
   const watchBlock = (src, opts = {}) => `<section class="pg-sec cwx" id="watch">
   <div class="cw-l"><p class="kicker">Free · Cabin Watch</p><h2>${opts.h || 'Know when something hits your cabin\u2019s town.'}</h2><p>${opts.p || 'Pick your town. We\u2019ll email you when one of these happens there. One email a day at most, only when it matters.'}</p>${watchWhat}</div>
@@ -82,8 +82,10 @@ module.exports = function buildOwners({ page, out, esc, SITE, root, TODAY }) {
 </section>`;
   const method = `<section class="pg-sec method" id="method">
   <h2>Where these numbers come from</h2>
-  <p>Tennessee Comptroller parcel and tax records for Sevier County and the Townsend and Walland side of Blount County. We counted property owners whose tax mailing address is outside Tennessee, one count per mailing address, so a person or company with five cabins counts once.</p>
-  <p><b>Likely rental cabins</b> are houses and cabins taxed in the commercial class, which is how nightly rentals usually show up in tax records. <b>All out-of-state owners</b> also includes rental condos and homes owned from out of state that may or may not be rented. Distances are straight-line miles from the center of the owner's home ZIP code to Pigeon Forge. Drive times are rough: about 15% more road miles than the straight line, at 65 mph.</p>
+  <p>Tennessee Comptroller parcel and tax records for Sevier County and the Townsend and Walland side of Blount County, from one snapshot that doesn't update on its own. We counted tax mailing addresses outside Tennessee, once per address. That's not the same as people or homes: one owner with five cabins counts once, and two co-owners at different addresses count twice. A mailing address isn't proof of where someone lives.</p>
+  <p><b>Likely rental cabins</b> are houses and cabins taxed in the commercial class, which is how nightly rentals usually show up in tax records. Of ${n(S.cab_addresses_all)} owner mailing addresses tied to a likely rental cabin, ${n(T.cab)} are outside Tennessee (${pc(T.cab / S.cab_addresses_all)}). <b>All out-of-state owners</b> also includes condos and homes that may or may not be rented.</p>
+  <p>Distances are straight-line miles from the center of the home ZIP code to Pigeon Forge, using Census Bureau and <a href="https://www.geonames.org/">GeoNames</a> ZIP locations. Drive times are rough: about 15% more road miles than the straight line, at 65 mph, and only for the lower 48 states. ${n(S.unmapped[0])} addresses aren't on the map or in the distances: ${n(S.military_unmapped)} military mail addresses and ${n(S.unmapped[0] - S.military_unmapped)} with a ZIP code that doesn't match a place. One address with a Tennessee ZIP is marked out of state in the county record, and a few records pair a ZIP code with a different state. We kept both as recorded.</p>
+  <p>Purchase years are each address's latest Smokies purchase. They show when today's owners last bought, not how many cabins sold each year.</p>
   <p>This is tax data, not a permit list. We show counts only: no names and no street addresses.</p>
   <p class="dl"><a class="btn btn-sm" href="/downloads/smokies-out-of-state-owners-by-state.csv" download>Download by state (CSV)</a> <a class="btn btn-sm" href="/downloads/smokies-out-of-state-owners-by-metro.csv" download>By metro area (CSV)</a> <a class="btn btn-sm" href="/downloads/smokies-out-of-state-owners-by-zip.csv" download>By ZIP code (CSV)</a></p>
 </section>`;
@@ -112,54 +114,54 @@ module.exports = function buildOwners({ page, out, esc, SITE, root, TODAY }) {
   const recentNear = (() => { let a = 0, t = 0; for (const [y, v] of Object.entries(near)) { t += v; if (+y >= 2022) a += v; } return a / t; })();
   const ar = T.areas_cab;
   const mainQs = [
-    ['How many Smokies property owners live out of state?', `${moreThan(T.all)} owners in Sevier County and the Townsend and Walland side of Blount County get their tax bills at an address outside Tennessee. ${moreThan(T.cab)} of them own a likely rental cabin.`],
-    ['Which state has the most Smokies cabin owners?', `Florida, by a wide margin: ${n(S.states.FL.all)} out-of-state owners, then Georgia (${n(S.states.GA.all)}), California (${n(S.states.CA.all)}), North Carolina (${n(S.states.NC.all)}) and Ohio (${n(S.states.OH.all)}).`],
-    ['How far away do out-of-state owners live?', `Half live more than ${n(T.median_mi)} miles from Pigeon Forge in a straight line. ${cap(shareOf(T.far500_cab))} likely rental cabin owners live 500 miles or more away, and ${share(T.far1000_cab)} live 1,000 miles or more away.`],
-    ['Which metro area has the most Smokies owners?', `The Miami, Fort Lauderdale and West Palm Beach area, with ${n(S.metros[METROS[0][0]].all)} out-of-state owners. Atlanta, Tampa Bay, Chicago and Cincinnati come next.`],
-    ['Where does this data come from?', 'Tennessee Comptroller parcel and tax records. We count owners by their tax mailing address and show counts only, with no names or street addresses.'],
+    ['How many Smokies property owners have an out-of-state address?', `${moreThan(T.all)} tax mailing addresses for property in Sevier County and the Townsend and Walland side of Blount County are outside Tennessee, counted once per address. ${moreThan(T.cab)} are tied to a likely rental cabin. That's ${share(T.cab / S.cab_addresses_all)} of all likely rental cabin owner addresses.`],
+    ['Which state has the most out-of-state Smokies owners?', `Florida, by a wide margin: ${n(S.states.FL.all)} owner addresses, then Georgia (${n(S.states.GA.all)}), California (${n(S.states.CA.all)}), North Carolina (${n(S.states.NC.all)}) and Ohio (${n(S.states.OH.all)}). Counting only likely rental cabins, Florida still leads (${n(S.cab_states_rank[0][1])}), then ${S.cab_states_rank.slice(1, 5).map(([st, v]) => `${S.states[st].name} (${n(v)})`).join(', ').replace(/, ([^,]*)$/, ' and $1')}.`],
+    ['How far away are out-of-state owners?', `Half of mapped out-of-state owner addresses are more than ${n(T.median_mi)} miles from Pigeon Forge in a straight line. For likely rental cabins, half are more than ${n(T.median_mi_cab)} miles away, ${shareOf(T.far500_cab)} them are 500 miles or more away, and ${share(T.far1000_cab)} are 1,000 miles or more away.`],
+    ['Which metro area has the most Smokies owners?', `The Miami, Fort Lauderdale and West Palm Beach area, with ${n(S.metros[METROS[0][0]].all)} out-of-state owner addresses. Atlanta, Tampa Bay, Chicago and Cincinnati come next.`],
+    ['Where does this data come from?', 'One snapshot of Tennessee Comptroller parcel and tax records. We count tax mailing addresses and show counts only, with no names or street addresses.'],
     ['Can I download the numbers?', 'Yes. There are free CSV files by state, by metro area and by home ZIP code at the bottom of this page.']
   ];
   const mainTitle = 'Where Smokies cabin owners live';
-  const mainDesc = `${moreThan(T.all)} Sevier County and Townsend property owners live outside Tennessee. See where they live, how far they are from their cabins, and look up your ZIP code.`;
+  const mainDesc = `${moreThan(T.all)} Sevier County and Townsend property owners have a mailing address outside Tennessee. See where they are, how far they are from their cabins, and look up your ZIP code.`;
   const mainBody = `<header class="pg-head oh">
   <p class="kicker">The owner map</p>
-  <h1>Most Smokies rental cabin owners live out of state.</h1>
-  <p class="pg-lede">About 7 in 10 owners of likely rental cabins in Sevier County and the Townsend side of Blount County get their tax bill in another state. Here's where those owners live, how far they are from their cabins, and what that means when the weather turns.</p>
-  <div class="oh-share">${shareBtn('/img/share/owners.jpg', mainTitle, `${moreThan(T.all)} Smokies property owners live out of state. Here's where.`, SITE + 'owners/')}</div>
+  <h1>Most Smokies rental cabin owners get their tax bill out of state.</h1>
+  <p class="pg-lede">${cap(share(T.cab / S.cab_addresses_all))} owner mailing addresses for likely rental cabins in Sevier County and the Townsend side of Blount County are in another state: ${n(T.cab)} of ${n(S.cab_addresses_all)}. Here's where they are, how far they are from their cabins, and what that means when the weather turns.</p>
+  <div class="oh-share">${shareBtn('/img/share/owners.jpg', mainTitle, `${moreThan(T.all)} Smokies property owners get their tax bill out of state. Here's where.`, SITE + 'owners/')}</div>
 </header>
-<section class="pg-stats ow-stats"><div><b>${round(T.all)}</b><small>out-of-state owners</small></div><div><b>${round(T.cab)}</b><small>own a likely rental cabin</small></div><div><b>${S.states_count}</b><small>states and territories</small></div><div><b>${cap(share(T.far500))}</b><small>live 500+ miles away</small></div></section>
-${mapBox('data-filter=""', `Each dot is a home ZIP code, sized by how many Smokies owners get their tax bills there. Lines run to Pigeon Forge. Tap or hover a dot for its count.`)}
+<section class="pg-stats ow-stats"><div><b>${round(T.all)}</b><small>out-of-state owner addresses</small></div><div><b>${round(T.cab)}</b><small>tied to a likely rental cabin</small></div><div><b>${S.other_states_count}</b><small>other states, plus D.C. and territories</small></div><div><b>${cap(share(T.far500))}</b><small>are 500+ miles away</small></div></section>
+${mapBox('data-filter=""', `Each dot is a home ZIP code, sized by how many Smokies owner addresses are there. Lines run to Pigeon Forge. Tap, hover or use the arrow keys for a ZIP's count.`)}
 ${zipBox('owners')}
-<section class="pg-sec" id="far-away"><h2>Half live more than ${n(T.median_mi)} miles away</h2>
-<p>That's the median, in a straight line from the owner's home ZIP code to Pigeon Forge. ${cap(shareOf(T.far500_cab))} likely rental cabin owners live 500 miles or more away, and ${share(T.far1000_cab)} live 1,000 miles or more away. That's a day of driving or a flight every time something needs a look.</p>
+<section class="pg-sec" id="far-away"><h2>Half are more than ${n(T.median_mi)} miles away</h2>
+<p>That's the median for all mapped out-of-state owner addresses, in a straight line from the home ZIP code to Pigeon Forge. For likely rental cabins it's about ${n(T.median_mi_cab)} miles: ${shareOf(T.far500_cab)} those owners are 500 miles or more away, and ${share(T.far1000_cab)} are 1,000 miles or more away. That's a day of driving or a flight every time something needs a look.</p>
 ${bars(S.buckets_edges.map((l, i) => [l + ' miles', B[i]]), {})}
-<p class="pg-note">Owners of likely rental cabins, by straight-line distance from home ZIP code to Pigeon Forge.</p></section>
+<p class="pg-note">Likely rental cabin owner addresses with a mapped ZIP code (${n(T.mapped_cab)}), by straight-line distance from home ZIP code to Pigeon Forge.</p></section>
 <section class="pg-sec"><h2>Florida leads, then Georgia and California</h2>
-<p>Owners come from ${S.states_count} states and territories. Florida alone has more than Georgia and California combined. The top ten states have pages of their own.</p>
+<p>Owner addresses are in all ${S.other_states_count} other states, plus D.C., Puerto Rico, Guam and military mail. Florida alone has more than Georgia and California combined. Counting only likely rental cabins, Florida leads, then ${S.cab_states_rank.slice(1, 3).map(([st]) => S.states[st].name).join(' and ')}. The top ten states have pages of their own.</p>
 <div class="tbl-wrap"><table class="pg-table num"><thead><tr><th>State</th><th>Out-of-state owners</th><th>Likely rental cabins</th><th>Median miles</th></tr></thead><tbody>${topStates.map(([st, s]) => { const u = statePage(st); return `<tr><th>${u ? `<a href="/${u}">${esc(s.name)}</a>` : esc(s.name)}</th><td>${n(s.all)}</td><td>${n(s.cab)}</td><td>${n(s.median_mi)}</td></tr>`; }).join('')}</tbody></table></div></section>
 <section class="pg-sec"><h2>The metro areas with the most owners</h2>
 <p>South Florida tops the list. Atlanta, Tampa Bay, Chicago and Cincinnati follow. Owners live in ${n(S.real_metros_count)} metro areas, plus small towns and rural areas in every region.</p>
 <div class="tbl-wrap"><table class="pg-table num"><thead><tr><th>Metro area</th><th>Out-of-state owners</th><th>Likely rental cabins</th><th>Median miles</th></tr></thead><tbody>${realMetros.map(([m, s]) => { const p = metroPage[m]; return `<tr><th>${p ? `<a href="/owners/${p.slug}/">${esc(m.replace(/-/g, ', ').replace(/, ([A-Z]{2}(, [A-Z]{2})*)$/, ' ($1)'))}</a>` : esc(m.replace(/-/g, ', ').replace(/, ([A-Z]{2}(, [A-Z]{2})*)$/, ' ($1)'))}</th><td>${n(s.all)}</td><td>${n(s.cab)}</td><td>${n(s.median_mi)}</td></tr>`; }).join('')}</tbody></table></div></section>
-<section class="pg-sec"><h2>Most bought in the last few years</h2>
-<p>${cap(shareOf(T.recent_cab))} likely rental cabin owners bought in 2022 or later. Buying jumped in 2021 and 2022 and has stayed high. Owners who live 500+ miles away are even newer: ${share(recentFar)} bought in 2022 or later, compared with ${shareOf(recentNear)} owners within 300 miles.</p>
+<section class="pg-sec"><h2>Most of today's owners bought recently</h2>
+<p>For ${shareOf(T.recent_cab)} out-of-state likely rental cabin owner addresses, the latest Smokies purchase was in 2022 or later. Owners 500+ miles away are newer still: ${share(recentFar)}, compared with ${shareOf(recentNear)} those within 300 miles. This shows when today's owners last bought, not how many cabins sold each year.</p>
 ${bars(Object.entries(yrs).filter(([y]) => +y >= 2012).map(([y, v]) => [y, v]), {})}
-<p class="pg-note">Out-of-state owners of likely rental cabins, by the year of their most recent Smokies purchase.</p></section>
+<p class="pg-note">Out-of-state likely rental cabin owner addresses by the year of their latest Smokies purchase, 2012 on. Owners who have since sold aren't in today's records, so earlier years look smaller.</p></section>
 <section class="pg-sec"><h2>Where their cabins are</h2>
 <p>Most out-of-state-owned rental cabins sit outside city limits, in the hollows and ridges between the towns. That's also where a freeze or a downed line can go unnoticed longest.</p>
 ${bars(ar.map(([a, v]) => [a, v]), {})}
 <p class="pg-note">Likely rental cabins owned from out of state, by area. An owner with cabins in two areas counts in both.</p></section>
 <section class="pg-sec"><h2>About a third are owned by a company</h2>
-<p>${cap(shareOf(T.llc_cab))} likely rental cabins owned from out of state are held by an LLC or a trust. The rest are in a person's name.</p></section>
+<p>${cap(shareOf(T.llc_cab))} out-of-state likely rental cabin owner addresses belong to an LLC or a trust. The rest are in a person's name.</p></section>
 ${watchBlock('owners', { h: '500 miles away? Get a heads-up when your town gets hit.' })}
 ${faq(mainQs)}
 ${publisher('owners-page')}
 ${method}`;
   out('owners/index.html', page({
     file: 'owners/index.html', title: mainTitle, desc: mainDesc, crumbs: [['Owner map', 'owners/']], body: mainBody, image: 'img/share/owners.jpg',
-    imageAlt: `Map of where Smokies cabin owners live: ${round(T.all)} out-of-state owners in ${S.states_count} states and territories`, head, scripts,
+    imageAlt: `Map of where Smokies cabin owners get their tax bills: ${round(T.all)} out-of-state owner addresses`, head, scripts,
     ld: [article(mainTitle, mainDesc, 'owners/', 'img/share/owners.jpg'), faqLd(mainQs), {
       '@type': 'Dataset', name: 'Out-of-state owners of Smokies property, by home state, metro area and ZIP code',
-      description: 'Counts of Sevier County and Townsend/Walland (Blount County), Tennessee property owners whose tax mailing address is outside Tennessee, one per mailing address, with likely rental cabins counted separately. Counts only; no names or addresses.',
+      description: 'Counts of tax mailing addresses outside Tennessee for property in Sevier County and Townsend/Walland (Blount County), Tennessee, one per mailing address, with likely rental cabins counted separately. One snapshot of county tax records. Counts only; no names or addresses.',
       url: SITE + 'owners/', creator: { '@id': SITE + '#org' }, isAccessibleForFree: true, license: 'https://creativecommons.org/licenses/by/4.0/',
       spatialCoverage: 'Sevier County and Blount County, Tennessee', dateModified: TODAY, keywords: ['Smoky Mountains', 'cabin owners', 'short-term rentals', 'Sevier County', 'Gatlinburg', 'Pigeon Forge'],
       distribution: ['state', 'metro', 'zip'].map(k => ({ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${SITE}downloads/smokies-out-of-state-owners-by-${k}.csv` }))
@@ -177,29 +179,29 @@ ${method}`;
     const ms = s.metros.filter(([m]) => !m.startsWith('Outside'));
     const outside = s.metros.find(([m]) => m.startsWith('Outside'));
     const title = `Smokies cabin owners from ${s.name}`;
-    const desc = `${n(s.all)} ${s.name} residents and companies own property in Sevier County or Townsend, including ${n(s.cab)} likely rental cabins. See where they live and how far they are from the Smokies.`;
+    const desc = `${n(s.all)} owners of property in Sevier County or Townsend get their tax bill in ${s.name}, including ${n(s.cab)} tied to likely rental cabins. See where they are and how far they are from the Smokies.`;
     const qs = [
-      [`How many ${s.name} residents own property in the Smokies?`, `${n(s.all)} owners with a ${s.name} tax mailing address own property in Sevier County or the Townsend and Walland side of Blount County. ${n(s.cab)} of them own a likely rental cabin.`],
-      [`How far is ${s.name} from the Smokies?`, `Half of ${s.name} owners live more than ${n(s.median_mi)} miles from Pigeon Forge in a straight line, ${hours(s.median_mi)} by car.`],
-      [`Where in ${s.name} do Smokies owners live?`, ms.length ? `The most live in the ${metroShort(ms[0][0])} area (${n(ms[0][1])})${ms[1] ? `, then ${metroShort(ms[1][0])} (${n(ms[1][1])})` : ''}${ms[2] ? ` and ${metroShort(ms[2][0])} (${n(ms[2][1])})` : ''}.` : 'They are spread across the state.']
+      [`How many Smokies property owners have a ${s.name} address?`, `${n(s.all)} tax mailing addresses in ${s.name} belong to owners of property in Sevier County or the Townsend and Walland side of Blount County, counted once per address. ${n(s.cab)} are tied to a likely rental cabin.`],
+      [`How far is ${s.name} from the Smokies?`, `Half of ${s.name} owner addresses are more than ${n(s.median_mi)} miles from Pigeon Forge in a straight line, ${hours(s.median_mi)} by car.`],
+      [`Where in ${s.name} are Smokies owners?`, ms.length ? `The most live in the ${metroShort(ms[0][0])} area (${n(ms[0][1])})${ms[1] ? `, then ${metroShort(ms[1][0])} (${n(ms[1][1])})` : ''}${ms[2] ? ` and ${metroShort(ms[2][0])} (${n(ms[2][1])})` : ''}.` : 'They are spread across the state.']
     ];
     const body = `<header class="pg-head oh">
   <p class="kicker">The owner map · ${esc(s.name)}</p>
   <h1>${esc(title)}</h1>
-  <p class="pg-lede">${s.name} is home to ${n(s.all)} owners of Smokies property, ${rank === 1 ? 'more than any other state' : 'number ' + rank + ' among states'}. Half of them live more than ${n(s.median_mi)} miles from Pigeon Forge, ${hours(s.median_mi)} on the road.</p>
-  <div class="oh-share">${shareBtn(`/img/share/owners-${slug}.jpg`, title, `${n(s.all)} ${s.name} residents own property in the Smokies. Here's where they live.`, SITE + url)}</div>
+  <p class="pg-lede">${n(s.all)} owners of Smokies property get their tax bill in ${s.name}, ${rank === 1 ? 'more than any other state' : 'number ' + rank + ' among states'}. Half of those addresses are more than ${n(s.median_mi)} miles from Pigeon Forge, ${hours(s.median_mi)} on the road.</p>
+  <div class="oh-share">${shareBtn(`/img/share/owners-${slug}.jpg`, title, `${n(s.all)} Smokies property owners get their tax bill in ${s.name}. Here's where.`, SITE + url)}</div>
 </header>
-<section class="pg-stats ow-stats"><div><b>${n(s.all)}</b><small>out-of-state owners</small></div><div><b>${n(s.cab)}</b><small>own a likely rental cabin</small></div><div><b>${n(s.median_mi)} mi</b><small>median distance to Pigeon Forge</small></div><div><b>${pc(s.llc)}</b><small>own through an LLC or trust</small></div></section>
-${mapBox(`data-filter="state:${st}"`, `Each dot is a ${s.name} ZIP code, sized by how many Smokies owners get their tax bills there.`)}
-<section class="pg-sec"><h2>Where in ${esc(s.name)} they live</h2>
-${ms.length ? `<p>The ${esc(metroShort(ms[0][0]))} area has the most ${s.name} owners${ms[1] ? `, followed by ${esc(metroShort(ms[1][0]))}` : ''}.${outside ? ` Another ${n(outside[1])} live in small towns and rural areas outside any metro.` : ''}</p>` : ''}
+<section class="pg-stats ow-stats"><div><b>${n(s.all)}</b><small>owner addresses</small></div><div><b>${n(s.cab)}</b><small>tied to a likely rental cabin</small></div><div><b>${n(s.median_mi)} mi</b><small>median distance to Pigeon Forge</small></div><div><b>${pc(s.llc)}</b><small>own through an LLC or trust</small></div></section>
+${mapBox(`data-filter="state:${st}"`, `Each dot is a ${s.name} ZIP code, sized by how many Smokies owner addresses are there.`)}
+<section class="pg-sec"><h2>Where in ${esc(s.name)} they are</h2>
+${ms.length ? `<p>The ${esc(metroShort(ms[0][0]))} area has the most ${s.name} owners${ms[1] ? `, followed by ${esc(metroShort(ms[1][0]))}` : ''}.${outside ? ` Another ${n(outside[1])} are in small towns and rural areas outside any metro.` : ''}</p>` : ''}
 ${bars(s.metros.slice(0, 8).map(([m, v]) => [m.startsWith('Outside') ? 'Outside a metro area' : metroShort(m) + (metroPage[m] ? '' : ''), v]))}
 ${s.metros.some(([m]) => metroPage[m]) ? `<p class="pg-note">Metro pages: ${s.metros.filter(([m]) => metroPage[m]).map(([m]) => `<a href="/owners/${metroPage[m].slug}/">${esc(metroPage[m].short)}</a>`).join(' · ')}</p>` : ''}</section>
 ${zipBox(st.toLowerCase(), `Live in ${esc(s.name)}? How far is your cabin?`)}
 <section class="pg-sec"><h2>Where their Smokies property is</h2>
 ${bars(s.areas.map(([a, v]) => [a, v]))}
-<p class="pg-note">${s.name} owners by area. An owner with property in two areas counts in both.</p></section>
-<section class="pg-sec"><h2>Recent buyers</h2><p>${cap(shareOf(s.recent_cab))} ${s.name} owners of likely rental cabins bought in 2022 or later. ${(s.far500 || 0) < 0.05 ? `Nearly all of them live within 500 miles, close enough to drive over in a day, but that\u2019s still not next door when a pipe freezes.` : (s.far500 || 0) > 0.95 ? `Every one of them lives more than 500 miles from their Smokies property.` : `${cap(share(s.far500))} of owners from ${s.name} live 500 miles or more away.`}</p></section>
+<p class="pg-note">${s.name} owner addresses by area. An owner with property in two areas counts in both.</p></section>
+<section class="pg-sec"><h2>Recent buyers</h2><p>For ${shareOf(s.recent_cab)} ${s.name} likely rental cabin owner addresses, the latest Smokies purchase was in 2022 or later. ${(s.far500 || 0) < 0.05 ? `Nearly all are within 500 miles, close enough to drive over in a day, but that\u2019s still not next door when a pipe freezes.` : (s.far500 || 0) > 0.95 ? `Nearly all are more than 500 miles from their Smokies property.` : `${cap(share(s.far500))} of ${s.name} owner addresses are 500 miles or more away.`}</p></section>
 ${watchBlock('owners-' + st.toLowerCase(), { h: `Your cabin is ${n(s.median_mi)} miles away. We're not.`, p: 'Pick your town. We\u2019ll email you when a hard freeze, a power outage, a big storm, fire risk or a park road closure hits it. One email a day at most.' })}
 ${faq(qs)}
 ${others(url, allLinks)}
@@ -215,28 +217,28 @@ ${method}`;
     const rank = Object.keys(S.metros).filter(m => !m.startsWith('Outside')).indexOf(full) + 1;
     const title = `Smokies cabin owners from ${short === 'Dallas-Fort Worth' ? 'Dallas-Fort Worth' : 'the ' + short + ' area'}`;
     const stNames = s.states.map(([st, v]) => [S.states[st] ? S.states[st].name : st, v]);
-    const desc = `${n(s.all)} owners of Smokies property live in ${phrase}, including ${n(s.cab)} likely rental cabin owners. See which ZIP codes, how far, and when they bought.`;
+    const desc = `${n(s.all)} owners of Smokies property get their tax bill in ${phrase}, including ${n(s.cab)} tied to likely rental cabins. See which ZIP codes, how far, and when they last bought.`;
     const qs = [
-      [`How many people in ${phrase} own property in the Smokies?`, `${n(s.all)} owners with a tax mailing address in ${phrase} own property in Sevier County or the Townsend and Walland side of Blount County. ${n(s.cab)} own a likely rental cabin.`],
-      [`How far is ${short} from Gatlinburg and Pigeon Forge?`, `About ${n(s.median_mi)} miles in a straight line from the middle of the metro's owners to Pigeon Forge, ${hours(s.median_mi)} by car.`],
+      [`How many Smokies property owners are in ${phrase}?`, `${n(s.all)} tax mailing addresses in ${phrase} belong to owners of property in Sevier County or the Townsend and Walland side of Blount County, counted once per address. ${n(s.cab)} are tied to a likely rental cabin.`],
+      [`How far is ${short} from Gatlinburg and Pigeon Forge?`, `Half of the area's owner addresses are more than ${n(s.median_mi)} miles from Pigeon Forge in a straight line, ${hours(s.median_mi)} by car.`],
       [`Which ${short} ZIP codes have the most Smokies owners?`, s.top_zips.slice(0, 3).map(([z, v]) => `${z} (${n(v)})`).join(', ') + '.']
     ];
     const body = `<header class="pg-head oh">
   <p class="kicker">The owner map · ${esc(short)}</p>
   <h1>${esc(title)}</h1>
-  <p class="pg-lede">${cap(phrase)} is home to ${n(s.all)} owners of Smokies property, ${rank === 1 ? 'more than any other metro area' : 'number ' + rank + ' among metro areas'}. Most are about ${n(s.median_mi)} miles from their cabins, ${hours(s.median_mi)} by car.</p>
-  <div class="oh-share">${shareBtn(`/img/share/owners-${slug}.jpg`, title, `${n(s.all)} people in ${phrase} own property in the Smokies.`, SITE + url)}</div>
+  <p class="pg-lede">${n(s.all)} owners of Smokies property get their tax bill in ${phrase}, ${rank === 1 ? 'more than any other metro area' : 'number ' + rank + ' among metro areas'}. Half of those addresses are more than ${n(s.median_mi)} miles from Pigeon Forge, ${hours(s.median_mi)} by car.</p>
+  <div class="oh-share">${shareBtn(`/img/share/owners-${slug}.jpg`, title, `${n(s.all)} Smokies property owners get their tax bill in ${phrase}.`, SITE + url)}</div>
 </header>
-<section class="pg-stats ow-stats"><div><b>${n(s.all)}</b><small>out-of-state owners</small></div><div><b>${n(s.cab)}</b><small>own a likely rental cabin</small></div><div><b>${n(s.median_mi)} mi</b><small>median distance to Pigeon Forge</small></div><div><b>${cap(share(s.recent_cab))}</b><small>bought in 2022 or later</small></div></section>
-${mapBox(`data-filter="metro:${metroIdx[full] ?? ''}"`, `Each dot is a ZIP code in ${esc(phrase)}, sized by how many Smokies owners get their tax bills there.`)}
-<section class="pg-sec"><h2>The ZIP codes with the most owners</h2>
+<section class="pg-stats ow-stats"><div><b>${n(s.all)}</b><small>owner addresses</small></div><div><b>${n(s.cab)}</b><small>tied to a likely rental cabin</small></div><div><b>${n(s.median_mi)} mi</b><small>median distance to Pigeon Forge</small></div><div><b>${cap(share(s.recent_cab))}</b><small>last bought in 2022 or later</small></div></section>
+${mapBox(`data-filter="metro:${metroIdx[full] ?? ''}"`, `Each dot is a ZIP code in ${esc(phrase)}, sized by how many Smokies owner addresses are there.`)}
+<section class="pg-sec"><h2>The ZIP codes with the most owner addresses</h2>
 ${bars(s.top_zips.map(([z, v]) => [z, v]))}
 ${stNames.length > 1 ? `<p class="pg-note">By state: ${stNames.map(([a, v]) => `${esc(a)} ${n(v)}`).join(' · ')}.</p>` : ''}</section>
 ${zipBox(slug, `Live in ${esc(phrase)}? Check your ZIP.`)}
 <section class="pg-sec"><h2>Where their Smokies property is</h2>
 ${bars(s.areas.map(([a, v]) => [a, v]))}
 <p class="pg-note">An owner with property in two areas counts in both.</p></section>
-<section class="pg-sec"><h2>Owned through a company</h2><p>${cap(shareOf(s.llc))} owners from ${esc(phrase)} hold their Smokies property in an LLC or a trust.</p></section>
+<section class="pg-sec"><h2>Owned through a company</h2><p>${cap(shareOf(s.llc))} owner addresses in ${esc(phrase)} belong to an LLC or a trust.</p></section>
 ${watchBlock('owners-' + slug, { h: `${n(s.median_mi)} miles from your cabin? Let us keep an eye on it.`, p: 'Pick your town. We\u2019ll email you when a hard freeze, a power outage, a big storm, fire risk or a park road closure hits it. One email a day at most.' })}
 ${faq(qs)}
 ${others(url, allLinks)}
@@ -251,19 +253,19 @@ ${method}`;
     const desc = 'A free email when your Smokies cabin\u2019s town gets a hard freeze, a power outage, a big storm, fire risk or a park road closure. Gatlinburg, Pigeon Forge, Sevierville, Wears Valley, Townsend and more.';
     const qs = [
       ['What does Cabin Watch cost?', 'Nothing. It\u2019s part of The Smokies Brief, which is free.'],
-      ['How often will I get emails?', 'Only when something happens in your town, and never more than one Cabin Watch email per town per day. You also get the Monday Brief if you leave that box checked.'],
+      ['How often will I get emails?', 'Only when something happens in a town you picked, and never more than one Cabin Watch email a day, even if you pick several towns. You also get the Monday Brief if you leave that box checked.'],
       ['Where do the alerts come from?', 'The National Weather Service (freeze, storm, wind, flood and red flag warnings, and forecast lows), the Sevier County Electric System outage map, the National Park Service (park road closures), and local news for burn-permit suspensions.'],
-      ['Which towns are covered?', TOWNS.join(', ') + '. Power outage alerts use the Sevier County Electric map, which covers Sevier County and the Townsend area.'],
-      ['How do I stop it?', 'Every email has an unsubscribe link at the bottom. One click stops everything.']
+      ['Which towns are covered?', TOWNS.join(', ') + '. Power outage alerts use the Sevier County Electric System map, which covers Sevier County and Townsend. Parts of Walland get power from Alcoa Electric, so a Walland outage may not show up.'],
+      ['How do I stop it?', 'Every email has an unsubscribe link at the bottom. Click it, then press the button to confirm, and all Brief emails stop.']
     ];
     const body = `<header class="pg-head oh">
   <p class="kicker">Free · Cabin Watch</p>
   <h1>Know when something hits your cabin's town.</h1>
-  <p class="pg-lede">Most Smokies rental cabins are owned by someone who lives out of state. Cabin Watch is for you: pick your town, and we'll email you when a hard freeze, a power outage, a big storm, fire risk or a park road closure hits it.</p>
+  <p class="pg-lede">Most Smokies rental cabin owners get their tax bill out of state. Cabin Watch is for you: pick your town, and we'll email you when a hard freeze, a power outage, a big storm, fire risk or a park road closure hits it.</p>
   <div class="oh-share">${shareBtn('/img/share/cabin-watch.jpg', title, 'Free alerts when your Smokies cabin\u2019s town gets a hard freeze, a power outage or a big storm.', SITE + 'cabin-watch/')}</div>
 </header>
 ${watchBlock('cabin-watch', { h: 'Start Cabin Watch', p: 'One email a day at most, only when it matters. Leave the Monday Brief box checked for the week\u2019s news, rules and numbers too.' })}
-<section class="pg-sec"><h2>Why it matters from far away</h2><p>Half of out-of-state owners live more than ${n(T.median_mi)} miles from Pigeon Forge. A pipe that freezes on a Tuesday night or a breaker that trips in a storm can sit for days if no one knows. A short email gives you time to call your cleaner, your manager or a neighbor before a guest finds it. <a href="/owners/">See where owners live</a>.</p></section>
+<section class="pg-sec"><h2>Why it matters from far away</h2><p>Half of out-of-state owner addresses are more than ${n(T.median_mi)} miles from Pigeon Forge. A pipe that freezes on a Tuesday night or a breaker that trips in a storm can sit for days if no one knows. A short email gives you time to call your cleaner, your manager or a neighbor before a guest finds it. <a href="/owners/">See where owners live</a>.</p></section>
 ${faq(qs)}
 ${publisher('cabin-watch')}`;
     out('cabin-watch/index.html', page({ file: 'cabin-watch/index.html', title, desc, crumbs: [['Cabin Watch', 'cabin-watch/']], body, image: 'img/share/cabin-watch.jpg', imageAlt: 'Cabin Watch: free alerts for your Smokies cabin', head, scripts, ld: [faqLd(qs)] }));

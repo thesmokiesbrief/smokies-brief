@@ -100,7 +100,7 @@ let WATCH_URL = SITE + '/cabin-watch/?src=brief';
     const M = require('./hl_mail.js');
     WATCH_URL = M.link('watch', 'brief');
     const pre = `<div style="display:none;max-height:0;overflow:hidden">${esc(preview)}</div>`;
-    const html = pre + content.replace(/<\/div>\s*$/, M.footer(s, 'You\u2019re getting this because you signed up for the Monday Brief at thesmokiesbrief.com.') + '</div>');
+    const html = M.tagSite(pre + content.replace(/<\/div>\s*$/, M.footer(s, 'You\u2019re getting this because you signed up for the Monday Brief at thesmokiesbrief.com.') + '</div>'), 'monday-brief');
     const list = await M.listContacts('list: monday brief');
     const F = await M.api('GET', '/locations/{loc}/customFields');
     const townsId = ((F.data && F.data.customFields) || []).find(f => f.fieldKey === 'contact.cabin_towns')?.id;
@@ -123,6 +123,8 @@ let WATCH_URL = SITE + '/cabin-watch/?src=brief';
     fs.writeFileSync(path.join(root, 'data', 'weekly-preview.html'), `<!doctype html><meta charset="utf-8"><title>${esc(subject)}</title><body style="margin:0;padding:24px;background:#F4EFE6"><p style="font:13px Arial;color:#7A817B">Subject: <b>${esc(subject)}</b><br>Preview: ${esc(preview)}</p>${content.replace('<!--WATCH-->', watchBlock(''))}</body>`);
     console.log('DRY RUN. Subject:', subject); return;
   }
+  // Rollback safety: before a Kit send, bring Kit up to date with HighLevel (new readers in, opt-outs out).
+  if (!TEST) { const ok = await require('./hl_to_kit.js').syncBeforeKitSend(); if (!ok) process.exit(1); }
   const kitContent = content.replace('<!--WATCH-->', watchBlock(''));
   const res = await fetch('https://api.kit.com/v4/broadcasts', {
     method: 'POST',

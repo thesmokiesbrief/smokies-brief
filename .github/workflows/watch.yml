@@ -1,7 +1,8 @@
 # Cabin Watch alerts: checks weather alerts, forecast lows, power outages, burn permits and park roads
 # every 15 minutes and emails people on the Cabin Watch list for that town (scripts/send_watch.js). No AI.
-# What was already sent is kept in the Actions cache (not in this public repo), so nothing gets committed.
-# Until the repo variable WATCH_LIVE is "yes", emails only go to mike.s.merrell+ test addresses.
+# What was already sent is kept in the signup service's database (not in this public repo, not in a cache that can expire).
+# Two switches: this job asks for live mode only when the repo variable WATCH_LIVE is "yes" on a scheduled run, and the
+# script checks WATCH_LIVE again itself. Anything else sends only to Mike's +test Gmail addresses.
 name: Cabin Watch (every 15 min)
 
 on:
@@ -30,23 +31,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Load what was already sent
-        uses: actions/cache/restore@v4
-        with:
-          path: .watch-state
-          key: watch-state-${{ github.run_id }}
-          restore-keys: watch-state-
       - name: Check and send
         env:
           SB_ADMIN_KEY: ${{ secrets.SB_ADMIN_KEY }}
           NPS_API_KEY: ${{ secrets.NPS_API_KEY }}
-          WATCH_STATE: .watch-state/state.json
-          TEST_TO: ${{ (vars.WATCH_LIVE == 'yes' && !inputs.fake) && '' || '^mike\.s\.merrell\+' }}
-          WATCH_FAKE: ${{ inputs.fake && '1' || '0' }}
+          WATCH_MODE: ${{ (github.event_name == 'schedule' && vars.WATCH_LIVE == 'yes') && 'live' || 'test' }}
+          WATCH_LIVE: ${{ vars.WATCH_LIVE }}
+          WATCH_FAKE: ${{ (github.event_name == 'workflow_dispatch' && inputs.fake) && '1' || '0' }}
         run: node scripts/send_watch.js
-      - name: Save what was sent
-        if: always()
-        uses: actions/cache/save@v4
-        with:
-          path: .watch-state
-          key: watch-state-${{ github.run_id }}

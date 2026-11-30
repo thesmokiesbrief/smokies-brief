@@ -30,5 +30,21 @@ const all = async p => { const out = []; let after = ''; for (let i = 0; i < 100
     const t = id && await M.api('POST', `/contacts/${id}/tags`, { tags: missing });
     if (t && t.ok) added++; else failed++;
   }
+  // Opt-outs the other way: someone who unsubscribed in Kit is unsubscribed in HighLevel too, but only if their
+  // HighLevel lists came from Kit. A fresh signup on the site after that is a new yes, so it stays.
+  let kitOff = 0;
+  for (const sub of await all('/subscribers?status=cancelled')) {
+    const email = String(sub.email_address || '').toLowerCase(); if (!email || SKIP.test(email)) continue;
+    const d = await M.api('GET', `/contacts/search/duplicate?locationId={loc}&email=${encodeURIComponent(email)}`);
+    const c = d.data && d.data.contact; if (!c) continue;
+    const tags = c.tags || [], fromKitOnly = tags.includes('source: kit') && !tags.some(t => t.startsWith('source: ') && t !== 'source: kit');
+    if (!fromKitOnly || c.dnd || ((c.dndSettings || {}).Email || {}).status === 'active') continue;
+    if (DRY) { kitOff++; continue; }
+    const r1 = await M.api('PUT', `/contacts/${c.id}`, { dndSettings: { Email: { status: 'active', message: 'Unsubscribed in Kit' } } });
+    const r2 = r1.ok && await M.api('DELETE', `/contacts/${c.id}/tags`, { tags: ['list: monday brief', 'list: big weekends', 'list: cabin watch'] });
+    if (r2 && r2.ok) kitOff++; else failed++;
+  }
+  console.log(`Unsubscribed in Kit, now unsubscribed in HighLevel too: ${kitOff}.`);
   console.log(`Kit subscribers found: ${want.size}. Added or updated in HighLevel: ${added}. Already there: ${already}. Unsubscribed in HighLevel (skipped): ${unsub}. Failed: ${failed}.${DRY ? ' (dry run)' : ''}`);
+  if (failed) process.exit(1);
 })().catch(e => { console.log('Kit to HighLevel problem: ' + e.message); process.exit(1); });

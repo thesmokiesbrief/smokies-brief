@@ -12,7 +12,7 @@
   async function zipInfo(z) {
     try {
       const L = (window.SBZipLookup ? await window.SBZipLookup(z) : (await get('/owners/data/zip/' + z[0] + '.json'))[z]);
-      if (!L) return {};
+      if (!L || L[0] == null) return {};
       let metro = '';
       if (L[2] >= 0) { const M = await get('/owners/data/map.json'); const m = M.metros[L[2]]; metro = m && !m[0].startsWith('Outside') ? m[0] : ''; }
       return { miles: Math.round(hav(L[0], L[1])), metro };
@@ -71,7 +71,9 @@
     if (!/^\S+@\S+\.\S+$/.test(email)) { m.textContent = 'Please enter the email address you signed up with.'; return; }
     const btn = f.querySelector('button'); btn.disabled = true;
     try {
-      await fetch(JOIN + '/unsub-email', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email }) });
+      const r = await fetch(JOIN + '/unsub-email', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.ok) throw new Error('upstream');
       f.reset(); m.textContent = 'Done. If that address was on any of our lists, it\u2019s off all of them now.';
     } catch { m.textContent = 'That didn\u2019t go through. Please try again, or email hello@thesmokiesbrief.com.'; }
     btn.disabled = false;

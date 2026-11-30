@@ -65,7 +65,7 @@ const content = `
 (async () => {
   if (HLM) {
     const M = require('./hl_mail.js');
-    const html = `<div style="display:none;max-height:0;overflow:hidden">${esc(preview)}</div>` + content.replace(/<\/div>\s*$/, M.footer(s, 'You\u2019re getting this because you signed up for big weekend alerts at thesmokiesbrief.com.') + '</div>');
+    const html = M.tagSite(`<div style="display:none;max-height:0;overflow:hidden">${esc(preview)}</div>` + content.replace(/<\/div>\s*$/, M.footer(s, 'You\u2019re getting this because you signed up for big weekend alerts at thesmokiesbrief.com.') + '</div>'), 'weekend-alert');
     const list = await M.listContacts('list: big weekends');
     if (DRY) { fs.writeFileSync(path.join(root, 'data', 'alert-preview.html'), `<!doctype html><meta charset="utf-8"><body style="margin:0;padding:24px;background:#F4EFE6"><p style="font:13px Arial;color:#7A817B">Subject: <b>${esc(subject)}</b></p>${html.replace(/\{\{C\}\}/g, 'PREVIEW')}</body>`); console.log(`DRY RUN. ${subject}. Would send to ${list.length}.`); return; }
     const r = await M.sendAll(list, subject, html);
@@ -78,6 +78,8 @@ const content = `
     fs.writeFileSync(path.join(root, 'data', 'alert-preview.html'), `<!doctype html><meta charset="utf-8"><title>${esc(subject)}</title><body style="margin:0;padding:24px;background:#F4EFE6"><p style="font:13px Arial;color:#7A817B">Subject: <b>${esc(subject)}</b><br>Preview: ${esc(preview)}</p>${content}</body>`);
     console.log('DRY RUN. Subject:', subject); return;
   }
+  // Rollback safety: before a Kit send, bring Kit up to date with HighLevel (new readers in, opt-outs out).
+  if (!(await require('./hl_to_kit.js').syncBeforeKitSend())) process.exit(1);
   const sendAt = new Date(Date.now() + 10 * 60 * 1000).toISOString();   // 10 minutes from now
   const res = await fetch('https://api.kit.com/v4/broadcasts', {
     method: 'POST',
