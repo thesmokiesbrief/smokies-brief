@@ -62,6 +62,13 @@ async function sync() {
     if (!inScope(e)) continue;
     if (unsubbed(c)) {
       const ids = new Set(Object.values(tagged).map(m => m.get(e)).filter(Boolean));
+      // Kit's tag lists can lag a minute behind. If the tag lists don't show them and Kit hasn't marked them
+      // cancelled, look the address up directly so an opt-out is never missed.
+      if (!ids.size && !cancelled.has(e)) {
+        const r = await kit('GET', `/subscribers?email_address=${encodeURIComponent(e)}&status=active`);
+        if (!r.ok) { failed++; continue; }
+        (r.d.subscribers || []).forEach(s => ids.add(s.id));
+      }
       for (const id of ids) { if (DRY) { unsubscribed++; continue; } const r = await kit('POST', `/subscribers/${id}/unsubscribe`, {}); if (r.ok) unsubscribed++; else failed++; }
       continue;
     }
