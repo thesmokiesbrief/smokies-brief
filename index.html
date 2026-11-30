@@ -23,7 +23,7 @@
 <meta name="description" content="Daily news, short-term rental rules and cabin market numbers for Smoky Mountain owners and investors in Gatlinburg, Pigeon Forge, Sevierville and Sevier County.">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
 <link rel="stylesheet" href="styles.css?v=20261117e">
 <link rel="stylesheet" href="owners/owners.css?v=1">
 </head>
@@ -297,7 +297,7 @@
           <div class="pw-stats">
             <div class="panel-top"><h3 class="panel-title">Power outages</h3><span class="pw-time" id="pwTime">Updated 5:41 a.m.</span></div>
             <p class="pw-big"><span id="pwNow">0</span> <span>customers out now</span></p>
-            <p class="panel-note" id="pwNote">Of 65,589 served by Sevier County Electric System, which covers Gatlinburg, Pigeon Forge and Sevierville. No planned outages posted.</p>
+            <p class="panel-note" id="pwNote">Of 65,589 served by Sevier County Electric System, which covers most of Sevier County plus Townsend and part of Walland. No planned outages posted.</p>
             <div class="pw-chart" id="pwChart" aria-label="Customers without power, last 48 hours"></div>
             <div class="pw-axis"><span>48 hours ago</span><span>24 hours ago</span><span>Now</span></div>
             <p class="pw-peak" id="pwPeak">Peak in the last 48 hours: <b>502 customers</b>.</p>
@@ -347,10 +347,10 @@
     <div class="ownh-grid">
       <a class="ownh-map" href="owners/"><img src="img/owners-map.webp" alt="Map of the home ZIP codes of out-of-state Smokies property owners, with lines to Pigeon Forge" width="1200" height="760" loading="lazy"><span>See the full owner map &rarr;</span></a>
       <div class="ownh-side">
-        <p class="ownh-lede">About 7 in 10 owners of likely rental cabins in the Smokies get their tax bill in another state.</p>
-        <div class="ownh-stats"><div><b>11,000+</b><small>out-of-state owners</small></div><div><b>55</b><small>states and territories</small></div><div><b>Nearly half</b><small>live 500+ miles away</small></div></div>
+        <p class="ownh-lede">About 7 in 10 owner mailing addresses for likely rental cabins in the Smokies are in another state.</p>
+        <div class="ownh-stats"><div><b>11,000+</b><small>out-of-state owner addresses</small></div><div><b>49</b><small>other states, plus D.C. and territories</small></div><div><b>Nearly half</b><small>are 500+ miles away</small></div></div>
         <div class="zb ownh-zb"><form class="zb-form" data-zipbox><label class="sr" for="zbHome">Your home ZIP code</label><input id="zbHome" name="zip" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" placeholder="Your home ZIP" autocomplete="postal-code"><button class="btn" type="submit">How far is my cabin?</button></form><div class="zb-out" aria-live="polite"></div></div>
-        <p class="ownh-links"><a class="btn btn-sm" href="owners/">See where owners live</a> <button class="sh-btn" type="button" data-share data-img="/img/share/owners.jpg" data-title="Where Smokies cabin owners live" data-text="More than 11,000 Smokies property owners live out of state. Here&rsquo;s where." data-url="https://thesmokiesbrief.com/owners/"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share</button></p>
+        <p class="ownh-links"><a class="btn btn-sm" href="owners/">See where owners live</a> <button class="sh-btn" type="button" data-share data-img="/img/share/owners.jpg" data-title="Where Smokies cabin owners live" data-text="More than 11,000 Smokies property owners get their tax bill out of state. Here&rsquo;s where." data-url="https://thesmokiesbrief.com/owners/"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share</button></p>
       </div>
     </div>
     <div class="ownh-watch" id="watch">
@@ -864,10 +864,11 @@
       <div class="foot-social"><span>Follow the Brief</span><a href="https://www.facebook.com/thesmokiesbrief" target="_blank" rel="noopener" aria-label="The Smokies Brief on Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a></div>
     </div>
     <div class="foot-help">
-      <p><strong>Own a Smokies cabin?</strong> Our publisher can help.</p>
+      <p class="foot-pub">From our publisher</p>
+      <p><strong>Own a Smokies cabin?</strong> The family that publishes the Brief also runs these. We label them every time.</p>
       <ul class="foot-links">
-        <li><a href="https://thehostbuilder.com/?utm_source=thesmokiesbrief&amp;utm_medium=footer" target="_blank" rel="noopener"><b>Get your own booking website</b><span>Learn more →</span></a></li>
-        <li><a href="https://againstay.com/?utm_source=thesmokiesbrief&amp;utm_medium=footer" target="_blank" rel="noopener"><b>Find a co-host or full property management</b><span>Learn more →</span></a></li>
+        <li><a href="https://thehostbuilder.com/?utm_source=thesmokiesbrief&amp;utm_medium=footer" target="_blank" rel="noopener"><b>The Host Builder: your own booking website</b><span>$799 once →</span></a></li>
+        <li><a href="https://againstay.com/?utm_source=thesmokiesbrief&amp;utm_medium=footer" target="_blank" rel="noopener"><b>Againstay: co-host or full cabin care</b><span>Co-host from $349/month, full care from $549/month →</span></a></li>
       </ul>
     </div>
     <div class="foot-fine">
@@ -878,13 +879,13 @@
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="vendor/chart.umd.min.js"></script>
 <script src="data.js"></script>
 <script src="content.js"></script>
-<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
+<script src="vendor/maplibre-gl.js" defer></script>
 <script src="power.js" defer></script>
 <script src="app.js?v=20261117e"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="vendor/qrcode.min.js"></script>
 <script src="free.js"></script>
 <script src="site-config.js"></script>
 <script src="alerts.js?v=2"></script>

@@ -98,3 +98,5 @@
 .pg-social span{font-size:var(--text-xs);letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--ink-3)}
 .pg-social a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);color:var(--ink)}
 .pg-social a:hover{border-color:var(--ember-d);color:var(--ember-d)}
+.pg-own{margin:clamp(1.5rem,3vw,2.25rem) 0 0;padding:1rem 1.25rem;border:1px solid var(--line);border-left:4px solid var(--ember);border-radius:var(--r);background:var(--card);font-size:var(--text-sm)}
+.pg-own a{color:var(--ember-d);font-weight:600}

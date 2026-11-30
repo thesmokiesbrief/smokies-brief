@@ -12,6 +12,7 @@
 .om-tog button{border:0;background:transparent;border-radius:999px;padding:.45em .95em;font:600 var(--text-xs) var(--font-body);color:var(--ink-2);cursor:pointer}
 .om-tog button.on{background:var(--spruce);color:var(--paper)}
 .om-note{font-size:var(--text-xs);color:var(--ink-3)}
+.om-box:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .om-box{position:relative;background:var(--spruce);border-radius:var(--r-lg);aspect-ratio:16/10;overflow:hidden;touch-action:pan-y}
 .om-box canvas{display:block}
 .om-load{position:absolute;inset:0;display:grid;place-items:center;color:rgba(244,239,230,.7);font-size:var(--text-sm)}
@@ -59,7 +60,7 @@
 .cw-form{background:var(--paper);color:var(--ink);border-radius:var(--r-lg);padding:clamp(1rem,3vw,1.5rem);display:flex;flex-direction:column;gap:.9rem}
 .cw-form fieldset{border:0}
 .cw-form legend,.cw-f>span{font-weight:700;font-size:var(--text-sm);margin-bottom:.45rem;display:block}
-.cw-form legend small,.cw-f small{font-weight:400;color:var(--ink-3)}
+.cw-form legend small,.cw-f small{font-weight:400;color:var(--ink-2)}
 .cw-chips{display:flex;flex-wrap:wrap;gap:.4rem}
 .chip{position:relative;cursor:pointer}
 .chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
@@ -73,7 +74,8 @@
 .cw-radios label,.cw-also{display:flex;gap:.45rem;align-items:flex-start;cursor:pointer;font-size:var(--text-sm)}
 .cw-radios input,.cw-also input{margin-top:.25em;accent-color:var(--spruce)}
 .cw-form .btn{align-self:flex-start;border:0;cursor:pointer}
-.cw-fine{font-size:.75rem!important;color:var(--ink-3)!important;line-height:1.45!important}
+.cw-fine,.cwx .cw-form p.cw-fine,.ownh-watch .cw-form p.cw-fine{font-size:.75rem!important;color:var(--ink-2)!important;line-height:1.45!important}
+.cw-fine a{color:var(--ink)!important}
 .cw-msg{font-weight:600;font-size:var(--text-sm)}
 .cw-msg:empty{display:none}
 .cw-msg.ok{color:var(--moss)!important}
@@ -137,3 +139,6 @@
 @media (max-width:460px){.ownh-stats{grid-template-columns:1fr 1fr}.ownh-stats div:last-child{grid-column:1/-1}}
 @media (max-width:640px){.pg-stats.ow-stats{grid-template-columns:1fr 1fr}}
 .ownh-wl .fr-tag{background:rgba(242,201,168,.16);color:#F2C9A8;border-color:transparent}
+/* Narrow phones: let grid columns shrink and stack the ZIP box button under the input */
+.ownh-grid>*,.ownh-watch>*,.zb .zb-in>*,.cwx>*{min-width:0}
+@media (max-width:420px){.zb-form{flex-direction:column;align-items:stretch}.zb-form .btn{width:100%;justify-content:center}.ownh-links{display:flex;flex-wrap:wrap;gap:.5rem}}

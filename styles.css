@@ -249,6 +249,7 @@ button,input,select{font:inherit;color:inherit}
 .foot-help p{font-size:var(--text-sm)}
 .foot-help strong{color:var(--paper);display:block;margin-bottom:var(--s1)}
 .foot-help a{color:#F2C9A8;font-weight:500}
+.foot-help .foot-pub{font-size:var(--text-xs);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#F2C9A8;margin:0 0 var(--s1)}
 .foot-fine p{font-size:var(--text-xs);line-height:1.6;margin-bottom:var(--s2)}
 .foot-fine a{text-decoration:underline;text-underline-offset:2px}
 
@@ -1012,3 +1013,7 @@ button,input,select{font:inherit;color:inherit}
 .foot-social span{font-size:var(--text-xs);letter-spacing:.08em;text-transform:uppercase;font-weight:600}
 .foot-social a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid currentColor;color:var(--paper);transition:background .15s,color .15s}
 .foot-social a:hover{background:var(--paper);color:var(--ink)}
+/* Narrow phones: let grid columns shrink to the screen */
+.free-tools>*,.foot-in>*{min-width:0}
+@media (max-width:360px){.tool{padding:var(--s3)}.foot-guides{gap:var(--s2) var(--s4)}}
+@media (max-width:400px){.topbar-guides{flex-wrap:wrap;row-gap:.35rem;white-space:normal}}

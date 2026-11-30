@@ -22,7 +22,7 @@
     const pi = hourly.indexOf(peak); const peakT = d.hourly[pi] && d.hourly[pi].t;
     $('pwNow').textContent = d.outNow.toLocaleString();
     $('pwTime').textContent = 'Updated ' + fmtTime(d.updated || d.fetched);
-    $('pwNote').textContent = `Of ${d.served.toLocaleString()} customers served by Sevier County Electric System, which covers Gatlinburg, Pigeon Forge and Sevierville. ` + (d.planned.length ? `${d.planned.length} planned outage${d.planned.length>1?'s':''} posted.` : 'No planned outages posted.');
+    $('pwNote').textContent = `Of ${d.served.toLocaleString()} customers served by Sevier County Electric System, which covers most of Sevier County plus Townsend and part of Walland. ` + (d.planned.length ? `${d.planned.length} planned outage${d.planned.length>1?'s':''} posted.` : 'No planned outages posted.');
     $('pwChart').innerHTML = hourly.map((v,i)=>`<i style="height:${Math.max(2, v/Math.max(peak,1)*100).toFixed(1)}%" title="${d.hourly[i].t ? fmtDay(d.hourly[i].t) : ''}: ${v} customers out"></i>`).join('');
     $('pwPeak').innerHTML = peak ? `Peak in the last 48 hours: <b>${peak.toLocaleString()} customers</b>${peakT ? ' around ' + fmtDay(peakT) : ''}`.replace(/\.?$/,'.') : 'No outages in the last 48 hours.';
     // hero tile
@@ -101,15 +101,25 @@
   const miles = (a,b) => { const dl = rad(b.lat-a.lat), dn = rad(b.lng-a.lng); const h = Math.sin(dl/2)**2 + Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dn/2)**2; return 2*R*Math.asin(Math.sqrt(h)); };
   const inRing = (pt, ring) => { let ins = false; for (let i=0, k=ring.length-1; i<ring.length; k=i++){ const [xi,yi] = ring[i], [xk,yk] = ring[k]; if (((yi>pt.lat) !== (yk>pt.lat)) && (pt.lng < (xk-xi)*(pt.lat-yi)/(yk-yi)+xi)) ins = !ins; } return ins; };
   const inGeom = (pt, g) => { const polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates; return polys.some(p => inRing(pt, p[0]) && !p.slice(1).some(h => inRing(pt, h))); };
+  // SCES also serves the Blount County side from Townsend toward Walland. Treat a band along that road as covered.
+  const TOWNSEND = {lat:35.6748, lng:-83.7557}, WALLAND = {lat:35.7290, lng:-83.8180};
+  const nearTownsend = p => { for (let i = 0; i <= 20; i++) { const q = {lat: TOWNSEND.lat + (WALLAND.lat-TOWNSEND.lat)*i/20, lng: TOWNSEND.lng + (WALLAND.lng-TOWNSEND.lng)*i/20}; if (miles(p, q) <= 4) return true; } return false; };
   function status(p){
-    if (county && !inGeom(p, county.features[0].geometry)) return {k:'na', t:'Outside Sevier County Electric’s area', d:'This spot looks outside Sevier County. Check with the utility that serves it.'};
+    const inSevier = !county || inGeom(p, county.features[0].geometry);
+    const blount = !inSevier && nearTownsend(p);
+    if (!inSevier && !blount) return {k:'na', t:'Outside Sevier County Electric’s area', d:'This spot looks outside the area Sevier County Electric serves (Sevier County, Townsend and part of Walland). Check with the utility that serves it.'};
+    const r = statusIn(p);
+    if (blount && miles(p, WALLAND) < miles(p, TOWNSEND)) r.d += ' Parts of Walland get power from Alcoa Electric instead. If that’s your utility, check their outage map.';
+    return r;
+  }
+  function statusIn(p){
     const c = current();
     const area = c.polygons.features.find(f => inGeom(p, f.geometry));
     if (area) return {k:'off', t:'Likely without power', d:`Inside a reported outage area with ${(area.properties.out||0).toLocaleString()} customers out.`};
     let best = null; c.outages.forEach(o => { const d = miles(p, o); if (!best || d < best.d) best = {d, o}; });
     if (best && best.d <= 0.5) return {k:'near', t:'Outage reported nearby', d:`${best.o.out.toLocaleString()} customers out about ${best.d.toFixed(1)} mi away${best.o.start ? ', since ' + fmtTime(best.o.start) : ''}. ${best.o.crew ? 'A crew is assigned.' : 'No crew assigned yet.'}`};
     if (best && best.d <= 2) return {k:'watch', t:'Outage in the area', d:`The closest outage is ${best.d.toFixed(1)} mi away (${best.o.out.toLocaleString()} customers). Your cabin may still have power.`};
-    return {k:'on', t:'No outages reported near here', d: best ? `The closest reported outage is ${best.d.toFixed(1)} mi away.` : 'No outages are reported anywhere in Sevier County right now.'};
+    return {k:'on', t:'No outages reported near here', d: best ? `The closest reported outage is ${best.d.toFixed(1)} mi away.` : 'Sevier County Electric isn’t reporting any outages right now.'};
   }
   function renderProps(){
     const ul = $('pcList'); if (!ul) return;

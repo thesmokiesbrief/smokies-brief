@@ -19,7 +19,16 @@
   let last = null;
   function close() { w.hidden = true; document.body.style.overflow = ''; if (last) last.focus(); }
   w.addEventListener('click', e => { if (e.target === w || e.target.closest('.shw-x')) close(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !w.hidden) close(); });
+  document.addEventListener('keydown', e => {
+    if (w.hidden) return;
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key !== 'Tab') return; // keep keyboard focus inside the open window
+    const f = [...w.querySelectorAll('a[href],button:not([disabled])')];
+    if (!f.length) return;
+    const first = f[0], end = f[f.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !w.contains(document.activeElement))) { e.preventDefault(); end.focus(); }
+    else if (!e.shiftKey && (document.activeElement === end || !w.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+  });
   function open(b) {
     last = b;
     const url = b.dataset.url || location.href.split('#')[0], title = b.dataset.title || document.title, text = b.dataset.text || title, img = b.dataset.img || '';

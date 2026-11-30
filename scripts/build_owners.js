@@ -26,6 +26,8 @@ const SIGNUP_LINE = 'Free alerts and the Monday Brief, plus an occasional note f
 module.exports = function buildOwners({ page, out, esc, SITE, root, TODAY }) {
   const S = JSON.parse(fs.readFileSync(path.join(root, 'data', 'owners', 'summary.json'), 'utf8'));
   const T = S.totals;
+  // Editorial revision date for search metadata only (never shown). Change it when the owner pages' content changes.
+  const REVISED = JSON.parse(fs.readFileSync(path.join(root, 'data', 'owners', 'meta.json'), 'utf8')).revised;
   const n = v => Number(v).toLocaleString('en-US');
   const pc = v => Math.round(v * 100) + '%';
   const share = v => { // plain-English share
@@ -91,7 +93,7 @@ module.exports = function buildOwners({ page, out, esc, SITE, root, TODAY }) {
 </section>`;
   const faq = qs => `<section class="pg-sec faq"><h2>Questions</h2>${qs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}</section>`;
   const faqLd = qs => ({ '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) });
-  const article = (title, desc, url, img) => ({ '@type': 'Article', headline: title, description: desc, image: SITE + img, url: SITE + url, dateModified: TODAY, author: { '@type': 'Organization', name: 'The Smokies Brief', url: SITE }, publisher: { '@id': SITE + '#org' }, mainEntityOfPage: SITE + url });
+  const article = (title, desc, url, img) => ({ '@type': 'Article', headline: title, description: desc, image: SITE + img, url: SITE + url, dateModified: REVISED, author: { '@type': 'Organization', name: 'The Smokies Brief', url: SITE }, publisher: { '@id': SITE + '#org' }, mainEntityOfPage: SITE + url });
   const mapBox = (attrs, caption) => `<figure class="om" id="map">
   <div class="om-top"><div class="om-tog" role="group" aria-label="Show"><button type="button" class="on" data-mode="all">All out-of-state owners</button><button type="button" data-mode="cab">Likely rental cabins</button></div><p class="om-note" id="omNote" aria-live="polite"></p></div>
   <div class="om-box" ${attrs}><canvas aria-hidden="true"></canvas><div class="om-tip" hidden></div><p class="om-load">Loading the map…</p></div>
@@ -163,7 +165,7 @@ ${method}`;
       '@type': 'Dataset', name: 'Out-of-state owners of Smokies property, by home state, metro area and ZIP code',
       description: 'Counts of tax mailing addresses outside Tennessee for property in Sevier County and Townsend/Walland (Blount County), Tennessee, one per mailing address, with likely rental cabins counted separately. One snapshot of county tax records. Counts only; no names or addresses.',
       url: SITE + 'owners/', creator: { '@id': SITE + '#org' }, isAccessibleForFree: true, license: 'https://creativecommons.org/licenses/by/4.0/',
-      spatialCoverage: 'Sevier County and Blount County, Tennessee', dateModified: TODAY, keywords: ['Smoky Mountains', 'cabin owners', 'short-term rentals', 'Sevier County', 'Gatlinburg', 'Pigeon Forge'],
+      spatialCoverage: 'Sevier County and Blount County, Tennessee', dateModified: REVISED, keywords: ['Smoky Mountains', 'cabin owners', 'short-term rentals', 'Sevier County', 'Gatlinburg', 'Pigeon Forge'],
       distribution: ['state', 'metro', 'zip'].map(k => ({ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${SITE}downloads/smokies-out-of-state-owners-by-${k}.csv` }))
     }]
   }));

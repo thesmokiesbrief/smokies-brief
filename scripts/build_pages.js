@@ -39,6 +39,8 @@ const addDays = (s, n) => { const d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d
 const ext = (href, text, cls = '') => `<a href="${esc(href)}" target="_blank" rel="noopener"${cls ? ` class="${cls}"` : ''}>${text}</a>`;
 
 const BRAND_SVG = '<svg class="bm" viewBox="0 0 64 56" aria-hidden="true"><path d="M6 10 H10 V48 a3 3 0 0 1 -6 0 V12 a2 2 0 0 1 2 -2 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="10" y="4" width="50" height="47" rx="3" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M17 22.5 L26 14 L35 22.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 21 V30 H32.5 V21" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="24.2" y="24.5" width="3.6" height="5.5" fill="currentColor"/><rect x="39" y="14" width="15" height="3" rx="1.5" fill="currentColor"/><rect x="39" y="20.5" width="15" height="3" rx="1.5" fill="currentColor"/><rect x="39" y="27" width="15" height="3" rx="1.5" fill="currentColor"/><rect x="17" y="35" width="37" height="3" rx="1.5" fill="currentColor"/><rect x="17" y="41.5" width="37" height="3" rx="1.5" fill="currentColor"/></svg>';
+// Plain cross-link to the owner map and Cabin Watch on rules, market, big weekends and Brief pages.
+const OWNER_NOTE = `<aside class="pg-own"><p><b>Far from your cabin?</b> See <a href="/owners/">where Smokies cabin owners live</a>, or get a free email from <a href="/cabin-watch/">Cabin Watch</a> when a freeze, outage or storm hits your town.</p></aside>`;
 const NAV = [['owners/', 'Owner map'], ['rules/', 'STR rules'], ['market/', 'Market report'], ['big-weekends/', 'Big weekends'], ['brief/', 'Weekly archive']];
 
 function page({ file, title, desc, crumbs, body, ld = [], image = 'img/share-card.jpg', imageAlt = 'The Smokies Brief: Smokies cabin news, every morning', head = '', scripts = '' }) {
@@ -81,6 +83,7 @@ ${head}
 <main class="wrap pg">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>${crumbs.map(([n, u], i) => i === crumbs.length - 1 ? `<span aria-current="page">${esc(n)}</span>` : `<a href="/${u}">${esc(n)}</a>`).join('')}</nav>
 ${body}
+${/^(rules|market|big-weekends|brief)\//.test(file) ? OWNER_NOTE : ''}
 <aside class="pg-sub">
   <div><p class="kicker">Free every Monday</p><h2>Get the Smokies Brief in your inbox.</h2><p>Rules, numbers and news for Smoky Mountain cabin owners, in one short email.</p></div>
   <a class="btn btn-ember" href="/#subscribe">Sign up free</a>
@@ -122,7 +125,7 @@ function watchBox(key, name) {
   <h2>Rules Watch: ${esc(name)} meetings</h2>
   <p class="watch-status ${w.cls === 'ok' ? 'ok' : 'alert'}">${esc(w.status)}</p>
   ${rows ? `<table class="pg-table"><thead><tr><th>Date</th><th>Agenda</th><th>What we found</th></tr></thead><tbody>${rows}</tbody></table>` : ''}
-  <p class="pg-note">We read every ${esc(name)} meeting agenda each morning and flag short-term rental items. Last checked ${esc(checkedOn(w) || '')}.</p>
+  <p class="pg-note">We read every ${esc(name)} meeting agenda each morning and flag short-term rental items.</p>
 </section>`;
 }
 // One disclosed feeder link (AgainStay SEO-03, row F-01). Sevier County page only, after the answer.
@@ -275,7 +278,7 @@ ${mb.html}
   <p class="kicker">For pricing and minimum stays</p>
   <h1>Big weekends to price for in the Smokies</h1>
   <p class="pg-lede">Conventions, festivals and big draws that fill Gatlinburg, Pigeon Forge and Sevierville cabins. Each one has a date to review your rates and minimum stays, ${BIG.lead_days || 30} days before it starts, plus the typical nightly rate and occupancy for that month.</p>
-  <p class="pg-meta">Updated every morning. Last checked ${esc(ymd(TODAY))}.</p>
+  <p class="pg-meta">Checked every morning.</p>
 </header>
 <section class="pg-sec">
   <h2>Coming up</h2>
@@ -327,7 +330,14 @@ try { require('./build_owners.js')({ page, out, esc, SITE, root, TODAY }); } cat
 // ---------- sitemap ----------
 {
   const base = [['', 'index.html'], ['checklists.html', 'checklists.html'], ['cards.html', 'cards.html'], ['posts.html', 'posts.html'], ['privacy.html', 'privacy.html'], ['downloads/smokies-seasonal-checklists.pdf'], ['downloads/smokies-winter-guest-guide.pdf']];
-  base.forEach(([u]) => { const k = u || 'index.html'; if (!lastmod[k]) lastmod[k] = TODAY; });
+  // Hand-edited files: their sitemap date moves only when their content changes (tracked by a hash).
+  const hashPath = path.join(root, 'data', 'pages-hash.json'), hashes = read('data/pages-hash.json', {});
+  base.forEach(([u]) => {
+    const k = u || 'index.html', f = path.join(root, k);
+    if (fs.existsSync(f)) { const h = require('crypto').createHash('sha1').update(fs.readFileSync(f)).digest('hex'); if (hashes[k] && hashes[k] !== h) lastmod[k] = TODAY; hashes[k] = h; }
+    if (!lastmod[k]) lastmod[k] = TODAY;
+  });
+  fs.writeFileSync(hashPath, JSON.stringify(hashes, null, 1) + '\n');
   const urls = base.map(([u]) => [SITE + u, lastmod[u || 'index.html']]);
   for (const f of [...new Set(written)].sort()) urls.push([SITE + f.replace(/index\.html$/, ''), lastmod[f] || TODAY]);
   lastmod['index.html'] = TODAY; // the homepage changes every day
