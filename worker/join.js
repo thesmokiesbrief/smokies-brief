@@ -236,6 +236,37 @@ async function sendStep(env, c, step, lists) {
   else console.log('welcome send failed', step, r.status);
   return { ok: r.ok, status: r.status };
 }
+// Private totals for Merrell HQ. Counts only, never names or emails. Leaves out the team, Mike's own address and test contacts.
+const OWN = /^(mike\.s\.merrell(\+[^@]*)?@gmail\.com|leoraandmike@gmail\.com|hello@thesmokiesbrief\.com)$/i;
+async function stats(req, env) {
+  if (!env.STATS_KEY || req.headers.get('x-stats-key') !== env.STATS_KEY) return json({ ok: false }, 403);
+  const counts = {}; let total = 0, unsubscribed = 0, last7 = 0, pages = 0; const wk = Date.now() - 7 * 864e5;
+  let searchAfter;
+  for (; pages < 40; pages++) {
+    const body = { locationId: env.LOCATION_ID, pageLimit: 500, ...(searchAfter ? { searchAfter } : { page: 1 }) };
+    const r = await hl(env, 'POST', '/contacts/search', body);
+    if (!r.ok) return json({ ok: false, error: 'HighLevel ' + r.status }, 502);
+    const list = (r.data && r.data.contacts) || [];
+    for (const ct of list) {
+      const tags = ct.tags || [];
+      if (tags.includes('internal: team') || OWN.test(ct.email || '')) continue;
+      const lists = Object.values(LISTS).filter((t) => tags.includes(t));
+      if (!lists.length) continue;
+      if (ct.dnd || ((ct.dndSettings || {}).Email || {}).status === 'active') { unsubscribed++; continue; }
+      total++; for (const t of lists) counts[t] = (counts[t] || 0) + 1;
+      if (Date.parse(ct.dateAdded || '') > wk) last7++;
+    }
+    if (list.length < 500) break;
+    searchAfter = list[list.length - 1].searchAfter; if (!searchAfter) break;
+  }
+  let lastSend = null;
+  try {
+    const [w, a] = await Promise.all(['weekly-sent.json', 'alerts-sent.json'].map((f) => fetch('https://raw.githubusercontent.com/thesmokiesbrief/smokies-brief/main/data/' + f).then((x) => (x.ok ? x.json() : {})).catch(() => ({}))));
+    const d = [...(w.sent || []).slice(-1), (a.last || {}).date].filter(Boolean).sort().pop();
+    if (d) lastSend = d + 'T11:00:00Z';
+  } catch (e) {}
+  return json({ ok: true, provider: 'highlevel', live: env.WELCOME_MODE === 'live', total, last7, unsubscribed, tags: Object.entries(counts).map(([name, n]) => ({ name, n })), lastSend, at: new Date().toISOString() });
+}
 async function runWelcome(env) {
   const F = JSON.parse(env.FIELDS || '{}'); const byId = Object.fromEntries(Object.entries(F).map(([k, v]) => [v, k]));
   const now = Date.now(); let sent = 0;
@@ -291,6 +322,7 @@ export default {
       if (url.pathname === '/unsub-email' && req.method === 'POST') return await unsubEmail(req, env);
       if (url.pathname === '/go') return await go(req, env, url, ctx);
       if (url.pathname === '/admin/hl' && req.method === 'POST') return await admin(req, env);
+      if (url.pathname === '/stats') return await stats(req, env);
       if (url.pathname === '/health') return json({ ok: true, connected: !!env.HL_TOKEN });
       return Response.redirect(SITE + '/', 302);
     } catch (e) {
