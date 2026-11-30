@@ -25,6 +25,7 @@
 <link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <link rel="stylesheet" href="styles.css?v=20261117e">
+<link rel="stylesheet" href="owners/owners.css?v=1">
 </head>
 <body>
 
@@ -42,6 +43,7 @@
     <nav class="nav" aria-label="Sections">
       <a href="#news">News</a>
       <a href="#now">Right Now</a>
+      <a href="#owners">Owner Map</a>
       <a href="#park">Park</a>
       <a href="#cams">Live Cams</a>
       <a href="#attractions">Attractions</a>
@@ -77,9 +79,10 @@
       <p class="kicker kicker-light">Gatlinburg · Pigeon Forge · Sevierville · Wears Valley</p>
       <h1>Smokies cabin news, every morning.</h1>
       <p class="hero-dek">News, rules, roads, power, events and market numbers for Smoky Mountain cabin owners and hosts. Updated daily, and free in your inbox every Monday.</p>
-      <form class="sub-form hero-form" data-kit="weekly" novalidate>
+      <form class="sub-form hero-form" action="https://join.thesmokiesbrief.com/signup" method="post" data-signup data-done="You’re in" novalidate>
+        <input type="hidden" name="lists" value="brief"><input type="hidden" name="src" value="home-hero"><div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
         <label class="sr" for="em0">Email address</label>
-        <input id="em0" type="email" placeholder="you@email.com" required>
+        <input id="em0" name="email" type="email" placeholder="you@email.com" autocomplete="email" required>
         <button class="btn btn-ember" type="submit">Get the Monday Brief</button>
       </form>
       <p class="hero-trust">Free. Five minutes a week. Unsubscribe anytime. <a href="#subscribe">See an issue</a></p>
@@ -334,6 +337,41 @@
   </div>
 </section>
 
+<!-- OWNER MAP + CABIN WATCH (owners/, built by scripts/build_owners.js) -->
+<section id="owners" class="ownh">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title">Far from your cabin? So are most owners.</h2>
+      <p class="sec-note">The owner map</p>
+    </div>
+    <div class="ownh-grid">
+      <a class="ownh-map" href="owners/"><img src="img/owners-map.webp" alt="Map of the home ZIP codes of out-of-state Smokies property owners, with lines to Pigeon Forge" width="1200" height="760" loading="lazy"><span>See the full owner map &rarr;</span></a>
+      <div class="ownh-side">
+        <p class="ownh-lede">About 7 in 10 owners of likely rental cabins in the Smokies get their tax bill in another state.</p>
+        <div class="ownh-stats"><div><b>11,000+</b><small>out-of-state owners</small></div><div><b>55</b><small>states and territories</small></div><div><b>Nearly half</b><small>live 500+ miles away</small></div></div>
+        <div class="zb ownh-zb"><form class="zb-form" data-zipbox><label class="sr" for="zbHome">Your home ZIP code</label><input id="zbHome" name="zip" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" placeholder="Your home ZIP" autocomplete="postal-code"><button class="btn" type="submit">How far is my cabin?</button></form><div class="zb-out" aria-live="polite"></div></div>
+        <p class="ownh-links"><a class="btn btn-sm" href="owners/">See where owners live</a> <button class="sh-btn" type="button" data-share data-img="/img/share/owners.jpg" data-title="Where Smokies cabin owners live" data-text="More than 11,000 Smokies property owners live out of state. Here&rsquo;s where." data-url="https://thesmokiesbrief.com/owners/"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share</button></p>
+      </div>
+    </div>
+    <div class="ownh-watch" id="watch">
+      <div class="ownh-wl">
+        <span class="fr-tag fr-auto">Free · Automatic</span>
+        <h3>Cabin Watch</h3>
+        <p>Pick your town. We&rsquo;ll email you when a hard freeze, a power outage, a big storm, fire risk or a park road closure hits it. One email a day at most. <a href="cabin-watch/">How it works</a></p>
+      </div>
+      <form class="cw-form cw-compact" action="https://join.thesmokiesbrief.com/signup" method="post" data-signup>
+        <input type="hidden" name="lists" value="watch"><input type="hidden" name="src" value="home-watch"><input type="hidden" name="miles" value=""><input type="hidden" name="metro" value=""><div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <fieldset class="cw-towns"><legend>Where&rsquo;s your cabin?</legend><div class="cw-chips"><label class="chip"><input type="checkbox" name="towns" value="Gatlinburg"><span>Gatlinburg</span></label><label class="chip"><input type="checkbox" name="towns" value="Pigeon Forge"><span>Pigeon Forge</span></label><label class="chip"><input type="checkbox" name="towns" value="Sevierville"><span>Sevierville</span></label><label class="chip"><input type="checkbox" name="towns" value="Wears Valley"><span>Wears Valley</span></label><label class="chip"><input type="checkbox" name="towns" value="Pittman Center"><span>Pittman Center</span></label><label class="chip"><input type="checkbox" name="towns" value="Kodak"><span>Kodak</span></label><label class="chip"><input type="checkbox" name="towns" value="Townsend"><span>Townsend</span></label><label class="chip"><input type="checkbox" name="towns" value="Walland"><span>Walland</span></label></div></fieldset>
+        <div class="cw-row"><label class="cw-f"><span>Email</span><input type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label><label class="cw-f cw-zip"><span>Home ZIP <small>optional</small></span><input name="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" placeholder="e.g. 33133"></label></div>
+        <label class="cw-also"><input type="checkbox" name="lists" value="brief" checked> Also send me the Monday Brief</label>
+        <button class="btn btn-ember" type="submit">Start Cabin Watch</button>
+        <p class="cw-fine">Free alerts and the Monday Brief, plus an occasional note from our publisher&rsquo;s businesses, Againstay and The Host Builder. Unsubscribe any time.</p>
+        <p class="cw-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
 <!-- NATIONAL PARK -->
 <section id="park" class="park">
   <div class="wrap">
@@ -484,13 +522,14 @@
         <span class="fr-tag fr-auto">Free · Automatic</span>
         <h3>Big weekend alerts</h3>
         <p>Get an email 30 days before every big weekend, holiday and convention, with last year's average rate for that month and a quick pricing checklist. Only alerts, nothing else.</p>
-        <form class="bwa-form" id="bwaForm" novalidate>
+        <form class="bwa-form" id="bwaForm" action="https://join.thesmokiesbrief.com/signup" method="post" data-signup novalidate>
+          <input type="hidden" name="lists" value="weekends"><input type="hidden" name="src" value="home-weekends"><div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
           <label class="sr" for="bwaEmail">Email address</label>
           <input id="bwaEmail" name="email" type="email" placeholder="Your email" autocomplete="email" required>
           <button class="btn btn-ember" type="submit">Get alerts</button>
+          <p class="bwa-msg" id="bwaMsg" role="status"></p>
         </form>
-        <p class="bwa-msg" id="bwaMsg" role="status"></p>
-        <p class="bwa-cal">Prefer your calendar? <a id="bwaCal" href="data/big-weekends.ics">Subscribe to the alerts</a> in Google, Apple or Outlook.</p>
+                <p class="bwa-cal">Prefer your calendar? <a id="bwaCal" href="data/big-weekends.ics">Subscribe to the alerts</a> in Google, Apple or Outlook.</p>
       </div>
       <div class="bwa-r">
         <p class="bwa-h">Next alerts</p>
@@ -798,9 +837,10 @@
   <div class="wrap sub-in">
     <h2>Get the Brief every Monday.</h2>
     <p>Rules, numbers and news for your cabin, in five minutes. Free. Plus <a href="rules/">town-by-town STR rules</a> for Gatlinburg, Pigeon Forge, Sevierville and the county.</p>
-    <form class="sub-form" data-kit="weekly" novalidate>
+    <form class="sub-form" action="https://join.thesmokiesbrief.com/signup" method="post" data-signup data-done="You’re in" novalidate>
+      <input type="hidden" name="lists" value="brief"><input type="hidden" name="src" value="home-footer"><div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
       <label class="sr" for="em">Email address</label>
-      <input id="em" type="email" placeholder="you@email.com" required>
+      <input id="em" name="email" type="email" placeholder="you@email.com" autocomplete="email" required>
       <button class="btn btn-ember" type="submit">Subscribe</button>
     </form>
   </div>
@@ -834,7 +874,7 @@
       <p>Published by The Smokies Brief by Weak Things, LLC, which also offers cabin management and host websites. Market data provided by Zillow Group. Mortgage rate: Freddie Mac. Headlines link to their original publishers.</p>
       <p>PO Box 115, Alcoa, TN 37701 · <a href="privacy.html">Privacy</a> · <a href="privacy.html#unsubscribe">Unsubscribe</a></p>
     </div>
-    <nav class="foot-guides" aria-label="Guides"><a href="rules/">STR rules by area</a><a href="market/">Market report</a><a href="big-weekends/">Big weekends</a><a href="brief/">Weekly archive</a><a href="checklists.html">Seasonal checklists</a></nav>
+    <nav class="foot-guides" aria-label="Guides"><a href="owners/">Owner map</a><a href="cabin-watch/">Cabin Watch</a><a href="rules/">STR rules by area</a><a href="market/">Market report</a><a href="big-weekends/">Big weekends</a><a href="brief/">Weekly archive</a><a href="checklists.html">Seasonal checklists</a></nav>
   </div>
 </footer>
 
@@ -847,6 +887,9 @@
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <script src="free.js"></script>
 <script src="site-config.js"></script>
-<script src="alerts.js"></script>
+<script src="alerts.js?v=2"></script>
+<script src="owners/owners.js?v=1" defer></script>
+<script src="share.js?v=1" defer></script>
+<script src="signup.js?v=1" defer></script>
 </body>
 </html>

@@ -1,0 +1,52 @@
+# Cabin Watch alerts: checks weather alerts, forecast lows, power outages, burn permits and park roads
+# every 15 minutes and emails people on the Cabin Watch list for that town (scripts/send_watch.js). No AI.
+# What was already sent is kept in the Actions cache (not in this public repo), so nothing gets committed.
+# Until the repo variable WATCH_LIVE is "yes", emails only go to mike.s.merrell+ test addresses.
+name: Cabin Watch (every 15 min)
+
+on:
+  schedule:
+    - cron: "2,17,32,47 * * * *"
+  workflow_dispatch:
+    inputs:
+      fake:
+        description: "Add two made-up test items (test addresses only)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cabin-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Load what was already sent
+        uses: actions/cache/restore@v4
+        with:
+          path: .watch-state
+          key: watch-state-${{ github.run_id }}
+          restore-keys: watch-state-
+      - name: Check and send
+        env:
+          SB_ADMIN_KEY: ${{ secrets.SB_ADMIN_KEY }}
+          NPS_API_KEY: ${{ secrets.NPS_API_KEY }}
+          WATCH_STATE: .watch-state/state.json
+          TEST_TO: ${{ (vars.WATCH_LIVE == 'yes' && !inputs.fake) && '' || '^mike\.s\.merrell\+' }}
+          WATCH_FAKE: ${{ inputs.fake && '1' || '0' }}
+        run: node scripts/send_watch.js
+      - name: Save what was sent
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .watch-state
+          key: watch-state-${{ github.run_id }}

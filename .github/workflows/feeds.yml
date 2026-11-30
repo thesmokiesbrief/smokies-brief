@@ -5,7 +5,7 @@
 #   data/events.json       – Smokies events for partner sites
 #   data/attractions.json  – guest-facing Dollywood seasons, deals, tips and attraction cards
 #   data/big-weekends.*    – alert dates 30 days before each big weekend, plus a calendar feed
-# Then emails any alert that's due through Kit (free plan), once KIT_API_KEY and KIT_TAG_ID are set.
+# Then emails any alert that's due: through HighLevel when the repo variable MAIL_PROVIDER is "hl", otherwise Kit.
 # Expired items drop off automatically. The 15-minute power job redeploys Pages, so changes go live within 15 minutes.
 # GitHub Pages serves both files with CORS open (Access-Control-Allow-Origin: *).
 name: Daily feeds
@@ -51,14 +51,17 @@ jobs:
         run: node scripts/build_podcasts.js || echo "Podcast list failed; keeping yesterday's episodes."
       - name: Guide pages and sitemap (rules, market report, big weekends, weekly archive)
         run: node scripts/build_pages.js || echo "Guide pages failed; keeping yesterday's pages."
-      - name: Tag new sign-ups in Kit
+      - name: Tag new sign-ups in Kit (skipped once MAIL_PROVIDER is hl)
+        if: vars.MAIL_PROVIDER != 'hl'
         env:
           KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
           KIT_TAG_ID: ${{ vars.KIT_TAG_ID }}
           KIT_WEEKLY_TAG_ID: ${{ vars.KIT_WEEKLY_TAG_ID }}
         run: node scripts/kit_sync.js
-      - name: Send big weekend alerts (skips until Kit is connected)
+      - name: Send big weekend alerts (HighLevel when MAIL_PROVIDER is hl, otherwise Kit)
         env:
+          MAIL_PROVIDER: ${{ vars.MAIL_PROVIDER }}
+          SB_ADMIN_KEY: ${{ secrets.SB_ADMIN_KEY }}
           KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
           KIT_TAG_ID: ${{ vars.KIT_TAG_ID }}
         run: node scripts/send_alerts.js

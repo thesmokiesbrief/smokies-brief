@@ -1,0 +1,1 @@
+{"main_module":"join.js","compatibility_date":"2026-11-01","bindings":[{"type":"plain_text","name":"LOCATION_ID","text":"LdYOHzLkwCThgriL5BoY"},{"type":"plain_text","name":"ALLOWED_ORIGINS","text":"https://thesmokiesbrief.com,https://www.thesmokiesbrief.com"},{"type":"plain_text","name":"FIELDS","text":"{}"}],"keep_bindings":["secret_text"],"observability":{"enabled":true}}

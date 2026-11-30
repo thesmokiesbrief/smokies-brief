@@ -30,14 +30,17 @@ jobs:
           node scripts/build_events_feed.js
           node scripts/build_attractions_feed.js
           node scripts/build_posts.js
-      - name: Tag new sign-ups in Kit
+      - name: Tag new sign-ups in Kit (skipped once MAIL_PROVIDER is hl)
+        if: vars.MAIL_PROVIDER != 'hl'
         env:
           KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
           KIT_TAG_ID: ${{ vars.KIT_TAG_ID }}
           KIT_WEEKLY_TAG_ID: ${{ vars.KIT_WEEKLY_TAG_ID }}
         run: node scripts/kit_sync.js
-      - name: Send the Monday Brief (skips until Kit is connected)
+      - name: Send the Monday Brief (HighLevel when MAIL_PROVIDER is hl, otherwise Kit)
         env:
+          MAIL_PROVIDER: ${{ vars.MAIL_PROVIDER }}
+          SB_ADMIN_KEY: ${{ secrets.SB_ADMIN_KEY }}
           KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
           KIT_WEEKLY_TAG_ID: ${{ vars.KIT_WEEKLY_TAG_ID }}
         run: node scripts/send_weekly.js

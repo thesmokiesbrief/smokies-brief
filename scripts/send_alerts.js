@@ -1,4 +1,6 @@
-// Sends the "Big weekend in 30 days" email through Kit (free plan) when an alert date arrives.
+// Sends the "Big weekend in 30 days" email when an alert date arrives.
+// MAIL_PROVIDER (repo variable) "hl" sends through HighLevel to everyone tagged "list: big weekends" (scripts/hl_mail.js);
+// anything else keeps the old Kit path.
 // Runs every morning after build_alerts.js. No AI.
 //
 // One-time setup (then it runs on its own):
@@ -11,6 +13,7 @@ const root = path.join(__dirname, '..');
 const SITE = process.env.SITE_URL || 'https://thesmokiesbrief.com';
 const KEY = process.env.KIT_API_KEY, TAG = parseInt(process.env.KIT_TAG_ID || '', 10);
 const DRY = process.env.DRY_RUN === '1';
+const HLM = (process.env.MAIL_PROVIDER || '').toLowerCase() === 'hl';
 const iso = d => d.toISOString().slice(0, 10);
 const today = process.env.TODAY || iso(new Date());
 const daysUntil = s => Math.round((new Date(s + 'T12:00:00Z') - new Date(today + 'T12:00:00Z')) / 864e5);
@@ -23,7 +26,8 @@ const sent = fs.existsSync(sentPath) ? JSON.parse(fs.readFileSync(sentPath, 'utf
 // (so a missed morning run still sends the next day, but nothing goes out too late to help).
 const due = feed.alerts.filter(a => a.alert_on <= today && daysUntil(a.start) >= 20 && !sent.sent.includes(a.id));
 if (!due.length) { console.log('No alerts due today.'); process.exit(0); }
-if (!DRY && (!KEY || !TAG)) { console.log(`Alerts due (${due.map(a => a.title).join(', ')}) but Kit isn't connected yet. Skipping.`); process.exit(0); }
+if (!DRY && HLM && !process.env.SB_ADMIN_KEY) { console.log('Alerts due but SB_ADMIN_KEY is not set. Skipping.'); process.exit(0); }
+if (!DRY && !HLM && (!KEY || !TAG)) { console.log(`Alerts due (${due.map(a => a.title).join(', ')}) but Kit isn't connected yet. Skipping.`); process.exit(0); }
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const lead = due[0];
@@ -59,6 +63,17 @@ const content = `
 </div>`;
 
 (async () => {
+  if (HLM) {
+    const M = require('./hl_mail.js');
+    const html = `<div style="display:none;max-height:0;overflow:hidden">${esc(preview)}</div>` + content.replace(/<\/div>\s*$/, M.footer(s, 'You\u2019re getting this because you signed up for big weekend alerts at thesmokiesbrief.com.') + '</div>');
+    const list = await M.listContacts('list: big weekends');
+    if (DRY) { fs.writeFileSync(path.join(root, 'data', 'alert-preview.html'), `<!doctype html><meta charset="utf-8"><body style="margin:0;padding:24px;background:#F4EFE6"><p style="font:13px Arial;color:#7A817B">Subject: <b>${esc(subject)}</b></p>${html.replace(/\{\{C\}\}/g, 'PREVIEW')}</body>`); console.log(`DRY RUN. ${subject}. Would send to ${list.length}.`); return; }
+    const r = await M.sendAll(list, subject, html);
+    console.log(`Big weekend alert: sent ${r.sent}, failed ${r.failed}${M.testMode ? ' (test addresses only)' : ''}.`);
+    if (!M.testMode && (r.sent || !list.length)) { sent.sent.push(...due.map(a => a.id)); sent.last = { date: today, subject }; fs.writeFileSync(sentPath, JSON.stringify(sent, null, 1)); }
+    if (r.failed && !r.sent) process.exit(1);
+    return;
+  }
   if (DRY) {
     fs.writeFileSync(path.join(root, 'data', 'alert-preview.html'), `<!doctype html><meta charset="utf-8"><title>${esc(subject)}</title><body style="margin:0;padding:24px;background:#F4EFE6"><p style="font:13px Arial;color:#7A817B">Subject: <b>${esc(subject)}</b><br>Preview: ${esc(preview)}</p>${content}</body>`);
     console.log('DRY RUN. Subject:', subject); return;

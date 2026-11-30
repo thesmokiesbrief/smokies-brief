@@ -1,4 +1,6 @@
-// The Monday Brief: builds the weekly email from content.js and sends it through Kit (free plan). No AI.
+// The Monday Brief: builds the weekly email from content.js and sends it. No AI.
+// MAIL_PROVIDER (repo variable) picks the sender: "hl" sends through HighLevel (scripts/hl_mail.js) to everyone tagged
+// "list: monday brief"; anything else keeps the old Kit path, so switching back is one setting.
 // Runs Mondays after the posts job (.github/workflows/posts.yml).
 //
 // One-time setup (shared with big weekend alerts):
@@ -12,6 +14,7 @@ const K = ctx.window.CONTENT;
 const SITE = process.env.SITE_URL || 'https://thesmokiesbrief.com';
 const KEY = process.env.KIT_API_KEY, TAG = parseInt(process.env.KIT_WEEKLY_TAG_ID || '', 10);
 const DRY = process.env.DRY_RUN === '1';
+const HLM = (process.env.MAIL_PROVIDER || '').toLowerCase() === 'hl';
 // TEST_DRAFT=1 saves the email as an unsent Kit draft (no tag, no schedule, not public) so a test can be sent from Kit.
 const TEST = process.env.TEST_DRAFT === '1';
 const iso = d => d.toISOString().slice(0, 10);
@@ -24,8 +27,15 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 
 const sentPath = path.join(root, 'data', 'weekly-sent.json');
 const sent = fs.existsSync(sentPath) ? JSON.parse(fs.readFileSync(sentPath, 'utf8')) : { sent: [] };
-if (!DRY && !TEST && sent.sent.includes(today)) { console.log('Already sent today.'); process.exit(0); }
-if (!DRY && (!KEY || !TAG)) { console.log("Kit isn't connected yet. Skipping the Monday Brief."); process.exit(0); }
+if (!DRY && !TEST && !process.env.TEST_TO && sent.sent.includes(today)) { console.log('Already sent today.'); process.exit(0); }
+if (!DRY && !HLM && (!KEY || !TAG)) { console.log("Kit isn't connected yet. Skipping the Monday Brief."); process.exit(0); }
+if (!DRY && HLM && !process.env.SB_ADMIN_KEY) { console.log('SB_ADMIN_KEY is not set. Skipping the Monday Brief.'); process.exit(0); }
+// Optional feature story at the top (data/brief-feature.json), shown only between its from and to dates.
+let feature = '';
+try {
+  const F = JSON.parse(fs.readFileSync(path.join(root, 'data', 'brief-feature.json'), 'utf8'));
+  if (F.from && F.to && F.from <= today && today <= F.to) feature = F;
+} catch (e) {}
 
 // Only use the daily snapshot (week tiles, roads, busy days) if it's fresh; otherwise leave those parts out.
 const ageDays = Math.round((new Date(today + 'T12:00:00Z') - new Date((K.today || '2000-01-01') + 'T12:00:00Z')) / 864e5);
@@ -60,6 +70,7 @@ const content = `
   <a href="${SITE}" style="text-decoration:none"><img src="${SITE}/img/email-header.png" width="600" alt="The Smokies Brief" style="display:block;width:100%;max-width:600px;height:auto;border:0;border-radius:12px;margin:0 0 22px"></a>
   <p style="${s}margin:0 0 4px;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#B9572B">The Monday Brief &middot; ${fmt(today)}</p>
   <p style="${s}margin:0 0 10px;font-size:26px;line-height:1.2;font-family:Georgia,serif">This week in the Smokies</p>
+  ${feature ? `<div style="background:#1F3329;border-radius:12px;padding:18px 20px;margin:8px 0 14px"><p style="${s}margin:0 0 4px;font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:#F2C9A8">${esc(feature.kicker || 'New on the Brief')}</p><p style="${s}margin:0 0 8px;font-size:21px;line-height:1.25;font-family:Georgia,serif;color:#ffffff">${esc(feature.title)}</p><p style="${s}margin:0 0 12px;font-size:15px;line-height:1.55;color:#E8E1D4">${esc(feature.text)}</p>${btn(esc(feature.link_text || 'Read it'), feature.url)}</div>` : ''}
   ${(N.week || []).length ? `<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:separate;border-spacing:0 8px">${N.week.map(w => `<tr><td style="${s}width:92px;padding:10px 12px;background:#1F3329;color:#F2C9A8;font-family:Georgia,serif;font-size:20px;border-radius:10px 0 0 10px;white-space:nowrap">${esc(w[0]).replace(/^([A-Z][a-z])([a-z]) /, '$1&zwnj;$2&nbsp;')}</td><td style="${s}padding:10px 14px;background:#FBF8F2;border:1px solid #DCD3C3;border-left:0;border-radius:0 10px 10px 0;font-size:15px">${esc(w[1])}</td></tr>`).join('')}</table>` : ''}
   ${heads.length ? h2('Top headlines') + ul(heads.map(h => li(`<a href="${esc(h.u)}" style="color:#9A4521">${esc(h.t)}</a> <span style="color:#7A817B">(${esc(h.src)})</span>`))) : ''}
   ${thisWeek.length ? h2('On the calendar this week') + ul(thisWeek.map(e => li(`<b>${esc(range(e.d, e.e))}</b> &middot; ${e.u ? `<a href="${esc(e.u)}" style="color:#9A4521">${esc(e.t)}</a>` : esc(e.t)}${e.p ? ` <span style="color:#7A817B">(${esc(e.p)})</span>` : ''}`))) : ''}
@@ -67,6 +78,7 @@ const content = `
   ${(N.roads || []).length ? h2('Park roads') + ul([...N.roads, ...(N.roadsSoon ? [N.roadsSoon] : [])].map(r => li(esc(r)))) : ''}
   ${N.busyDays ? `<p style="${s}margin:10px 0 0;font-size:15px"><b>Busiest park days ahead:</b> ${esc(N.busyDays)}. Expect full lots and slow traffic, and give guests a heads-up.</p>` : ''}
   ${R ? h2('The market') + `<p style="${s}margin:0;font-size:15px;line-height:1.55">Last year in ${MON[m]}, the average Smokies rental got <b>$${R.adr[m]} a night</b> at <b>${R.occ[m]}% occupancy</b> (${esc(R.season[m].toLowerCase())} season).</p>` : ''}
+  <!--WATCH-->
   ${h2('Free this week')}
   ${ul([
     li(`<a href="${SITE}/posts.html" style="color:#9A4521">Ready-to-post images</a> for your Facebook page or groups`),
@@ -77,16 +89,46 @@ const content = `
   <p style="${s}margin:16px 0 0;font-size:12px;color:#7A817B;line-height:1.5">Updated every morning at ${SITE.replace(/^https?:\/\//, '')}. Market numbers: AirROI${R ? ', ' + esc(R.period) : ''}. Forward this to another host who'd want it.</p>
 </div>`;
 
+// Permanent Cabin Watch block: a thank-you line for people already on it, a short pitch for everyone else.
+const watchBlock = (towns) => towns
+  ? `<p style="${s}margin:22px 0 0;font-size:14px;line-height:1.5;color:#4A524C;border-top:1px solid #DCD3C3;padding-top:14px"><b>Cabin Watch is on for ${esc(towns)}.</b> We\u2019ll email you if a hard freeze, a power outage, a big storm, fire risk or a park road closure hits.</p>`
+  : `<div style="border:1px solid #DCD3C3;border-radius:12px;padding:16px 18px;margin:24px 0 0;background:#FBF8F2"><p style="${s}margin:0 0 4px;font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:#B9572B">Free · Cabin Watch</p><p style="${s}margin:0 0 6px;font-size:17px;font-weight:bold">Far from your cabin? Get a heads-up when your town gets hit.</p><p style="${s}margin:0 0 10px;font-size:15px;line-height:1.5">Hard freeze, power out, big storms, fire risk and park road closures, for the town you pick. One email a day at most.</p><a href="${WATCH_URL}" style="color:#9A4521;font-weight:bold">Start Cabin Watch</a></div>`;
+let WATCH_URL = SITE + '/cabin-watch/?src=brief';
+
 (async () => {
+  if (HLM) {
+    const M = require('./hl_mail.js');
+    WATCH_URL = M.link('watch', 'brief');
+    const pre = `<div style="display:none;max-height:0;overflow:hidden">${esc(preview)}</div>`;
+    const html = pre + content.replace(/<\/div>\s*$/, M.footer(s, 'You\u2019re getting this because you signed up for the Monday Brief at thesmokiesbrief.com.') + '</div>');
+    const list = await M.listContacts('list: monday brief');
+    const F = await M.api('GET', '/locations/{loc}/customFields');
+    const townsId = ((F.data && F.data.customFields) || []).find(f => f.fieldKey === 'contact.cabin_towns')?.id;
+    const personal = (c, h) => {
+      const onWatch = (c.tags || []).includes('list: cabin watch');
+      const t = onWatch ? ((c.customFields || []).find(f => f.id === townsId)?.value || 'your town') : '';
+      return h.replace('<!--WATCH-->', watchBlock(t));
+    };
+    if (DRY) {
+      fs.writeFileSync(path.join(root, 'data', 'weekly-preview.html'), `<!doctype html><meta charset="utf-8"><title>${esc(subject)}</title><body style="margin:0;padding:24px;background:#F4EFE6"><p style="font:13px Arial;color:#7A817B">Subject: <b>${esc(subject)}</b></p>${personal({ tags: [] }, html.replace(/\{\{C\}\}/g, 'PREVIEW'))}</body>`);
+      console.log(`DRY RUN. Subject: ${subject}. Would send to ${list.length} subscribers.`); return;
+    }
+    const r = await M.sendAll(list, subject, html, { personalize: personal });
+    console.log(`Monday Brief: sent ${r.sent}, failed ${r.failed}${M.testMode ? ' (test addresses only)' : ''}.`);
+    if (!M.testMode && r.sent) { sent.sent.push(today); sent.sent = sent.sent.slice(-60); fs.writeFileSync(sentPath, JSON.stringify(sent, null, 1)); }
+    if (r.failed && !r.sent) process.exit(1);
+    return;
+  }
   if (DRY) {
-    fs.writeFileSync(path.join(root, 'data', 'weekly-preview.html'), `<!doctype html><meta charset="utf-8"><title>${esc(subject)}</title><body style="margin:0;padding:24px;background:#F4EFE6"><p style="font:13px Arial;color:#7A817B">Subject: <b>${esc(subject)}</b><br>Preview: ${esc(preview)}</p>${content}</body>`);
+    fs.writeFileSync(path.join(root, 'data', 'weekly-preview.html'), `<!doctype html><meta charset="utf-8"><title>${esc(subject)}</title><body style="margin:0;padding:24px;background:#F4EFE6"><p style="font:13px Arial;color:#7A817B">Subject: <b>${esc(subject)}</b><br>Preview: ${esc(preview)}</p>${content.replace('<!--WATCH-->', watchBlock(''))}</body>`);
     console.log('DRY RUN. Subject:', subject); return;
   }
+  const kitContent = content.replace('<!--WATCH-->', watchBlock(''));
   const res = await fetch('https://api.kit.com/v4/broadcasts', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-Kit-Api-Key': KEY },
-    body: JSON.stringify(TEST ? { subject: 'TEST: ' + subject, preview_text: preview, description: 'Test draft. Delete after sending a test.', content, public: false } : {
-      subject, preview_text: preview, description: subject, content, public: true,
+    body: JSON.stringify(TEST ? { subject: 'TEST: ' + subject, preview_text: preview, description: 'Test draft. Delete after sending a test.', content: kitContent, public: false } : {
+      subject, preview_text: preview, description: subject, content: kitContent, public: true,
       published_at: new Date().toISOString(), send_at: new Date(Date.now() + 10 * 60 * 1000).toISOString(),
       subscriber_filter: [{ all: [{ type: 'tag', ids: [TAG] }] }]
     })

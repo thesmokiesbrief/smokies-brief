@@ -1,4 +1,4 @@
-/* Big weekend alerts signup + next alert dates. Data: data/big-weekends.json (rebuilt every morning). */
+/* Big weekend alerts: next alert dates and the calendar link. Data: data/big-weekends.json (rebuilt every morning). */
 (function () {
   const box = document.getElementById('bwa'); if (!box) return;
   const cfg = window.SB_CONFIG || {};
@@ -16,36 +16,5 @@
   if (/thesmokiesbrief\.com$/.test(location.hostname)) cal.href = 'webcal://' + location.host + '/data/big-weekends.ics';
   else cal.href = 'data/big-weekends.ics';
 
-  const form = document.getElementById('bwaForm'), msg = document.getElementById('bwaMsg');
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    const email = form.email.value.trim();
-    if (!/^\S+@\S+\.\S+$/.test(email)) { msg.textContent = 'Please enter a valid email address.'; msg.className = 'bwa-msg err'; return; }
-    if (!cfg.kitAlertsFormId) { msg.textContent = 'Email alerts start when the site launches. For now, add the alerts to your calendar below.'; msg.className = 'bwa-msg'; return; }
-    const btn = form.querySelector('button'); btn.disabled = true; btn.textContent = 'Signing you up\u2026';
-    try {
-      const fd = new FormData(); fd.append('email_address', email);
-      await fetch(`https://app.kit.com/forms/${cfg.kitAlertsFormId}/subscriptions`, { method: 'POST', body: fd, mode: 'no-cors' });
-      form.reset(); btn.textContent = 'You\u2019re signed up';
-      msg.textContent = 'Check your inbox to confirm. Your first alert comes 30 days before the next big weekend.'; msg.className = 'bwa-msg ok';
-    } catch (err) {
-      btn.disabled = false; btn.textContent = 'Get alerts';
-      msg.textContent = 'That didn\u2019t go through. Please try again.'; msg.className = 'bwa-msg err';
-    }
-  });
-
-  // Weekly Monday Brief forms (hero and footer)
-  document.querySelectorAll('form[data-kit="weekly"]').forEach(f => f.addEventListener('submit', async e => {
-    e.preventDefault();
-    const input = f.querySelector('input[type=email]'), btn = f.querySelector('button');
-    const email = input.value.trim();
-    if (!/^\S+@\S+\.\S+$/.test(email)) { input.focus(); return; }
-    if (!cfg.kitWeeklyFormId) { btn.textContent = 'Starts at launch'; return; }
-    btn.disabled = true;
-    try {
-      const fd = new FormData(); fd.append('email_address', email);
-      await fetch(`https://app.kit.com/forms/${cfg.kitWeeklyFormId}/subscriptions`, { method: 'POST', body: fd, mode: 'no-cors' });
-      f.reset(); btn.textContent = 'Check your inbox';
-    } catch (err) { btn.disabled = false; btn.textContent = 'Try again'; }
-  }));
+  // Signups (this form and the Monday Brief forms) are handled by signup.js, which posts to join.thesmokiesbrief.com.
 })();

@@ -1,0 +1,56 @@
+state,state_name,out_of_state_owners,likely_cabin_owners,median_miles_to_pigeon_forge,share_500_plus_miles,share_llc_or_trust
+FL,Florida,2146,1322,558,0.771,0.312
+GA,Georgia,837,460,135,0.0,0.278
+CA,California,806,653,1986,1.0,0.326
+NC,North Carolina,700,431,167,0.0,0.271
+OH,Ohio,699,459,283,0.0,0.342
+AL,Alabama,674,350,232,0.0,0.236
+TX,Texas,630,502,806,1.0,0.381
+KY,Kentucky,557,322,178,0.0,0.316
+SC,South Carolina,475,270,153,0.0,0.299
+IL,Illinois,390,277,478,0.172,0.359
+IN,Indiana,382,262,321,0.0,0.332
+VA,Virginia,360,233,368,0.003,0.283
+LA,Louisiana,288,189,555,0.997,0.333
+MI,Michigan,237,169,473,0.249,0.333
+NY,New York,232,169,627,0.996,0.315
+MS,Mississippi,191,105,428,0.058,0.356
+PA,Pennsylvania,157,116,486,0.408,0.268
+NJ,New Jersey,152,126,591,1.0,0.342
+CO,Colorado,137,114,1196,1.0,0.365
+WI,Wisconsin,129,85,585,1.0,0.364
+MD,Maryland,129,103,437,0.0,0.256
+WV,West Virginia,86,32,192,0.0,0.186
+MO,Missouri,85,67,435,0.318,0.424
+AZ,Arizona,85,62,1612,1.0,0.482
+WA,Washington,80,68,2126,1.0,0.225
+UT,Utah,77,62,1566,1.0,0.455
+NV,Nevada,61,46,1763,1.0,0.639
+MN,Minnesota,60,38,821,1.0,0.383
+MA,Massachusetts,48,36,793,1.0,0.312
+CT,Connecticut,40,32,683,1.0,0.175
+OR,Oregon,37,35,2140,1.0,0.324
+WY,Wyoming,37,36,1311,1.0,0.73
+IA,Iowa,36,23,661,1.0,0.361
+KS,Kansas,30,24,657,1.0,0.467
+AR,Arkansas,29,21,539,0.759,0.621
+OK,Oklahoma,24,16,772,1.0,0.458
+DE,Delaware,23,21,503,0.783,0.391
+ID,Idaho,17,13,1811,1.0,0.588
+NE,Nebraska,17,13,780,1.0,0.412
+MT,Montana,14,7,1587,1.0,0.214
+ME,Maine,13,9,914,1.0,0.154
+NH,New Hampshire,12,11,812,1.0,0.333
+DC,"Washington, D.C.",11,6,418,0.0,0.364
+HI,Hawaii,10,7,4510,1.0,0.1
+SD,South Dakota,9,8,879,1.0,0.444
+RI,Rhode Island,9,7,769,1.0,0.111
+NM,New Mexico,7,3,1288,1.0,0.429
+ND,North Dakota,6,5,1171,1.0,0.0
+AK,Alaska,4,1,3302,1.0,0.25
+AE,Military mail (Europe),3,3,,,0.333
+VT,Vermont,3,3,818,1.0,0.667
+PR,Puerto Rico,3,3,1586,1.0,0.667
+AP,Military mail (Pacific),2,2,,,0.0
+GU,Guam,1,1,7805,1.0,0.0
+TN,Tennessee,1,1,1,0.0,1.0

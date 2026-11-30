@@ -1,0 +1,301 @@
+// The Smokies Brief signup service (join.thesmokiesbrief.com), a Cloudflare Worker. No AI, no tracking.
+//   POST /signup        the Brief's own forms (Monday Brief, Big weekend alerts, Cabin Watch) -> HighLevel contact + tags
+//   GET|POST /u         unsubscribe from every Smokies Brief email (link in every email: /u?c=<contactId>)
+//   POST /unsub-email   the privacy page's unsubscribe form (by email address)
+//   GET /go             email link redirect: tags the reader's click in HighLevel, then sends them on (/go?c=<id>&l=<key>)
+//   POST /admin/hl      HighLevel API pass-through for the site's GitHub jobs (needs ADMIN_KEY)
+//   cron (every 15 min) Cabin Watch welcome emails on day 3 and day 7 (welcome 1 goes out right at signup)
+// When a reader clicks an Againstay or Host Builder link, the team gets an email and the reader is copied into
+// the Weak Things sub-account (once per business). Contact details never go to the logs.
+// Secrets: HL_TOKEN (the Smokies Brief sub-account's private integration key), WT_TOKEN (Weak Things key, contacts only), ADMIN_KEY.
+// Vars: LOCATION_ID, WT_LOCATION_ID, TEAM_CONTACT_ID (internal contact that gets lead alerts), FIELDS (JSON: field key -> custom field id),
+//       ALLOWED_ORIGINS (comma list), WELCOME_MODE ("live" sends to everyone; anything else only to TEST_EMAILS, a regex).
+const HL = 'https://services.leadconnectorhq.com';
+const SITE = 'https://thesmokiesbrief.com';
+const LISTS = { brief: 'list: monday brief', weekends: 'list: big weekends', watch: 'list: cabin watch' };
+const TOWNS = ['Gatlinburg', 'Pigeon Forge', 'Sevierville', 'Wears Valley', 'Pittman Center', 'Kodak', 'Townsend', 'Walland'];
+const CARE = { none: 'No one nearby', crew: 'My own cleaner and handyman', manager: 'A management company', self: 'I manage it myself' };
+const SOURCES = /^[a-z0-9-]{1,40}$/;
+// Where each email link goes, and what a click tells us. "hot" tags start the HighLevel hot-lead workflows.
+const LINKS = {
+  fullcare: { url: 'https://againstay.com/out-of-state-owners', tags: ['clicked: full care', 'hot: againstay'] },
+  cohost: { url: 'https://againstay.com/co-host', tags: ['clicked: co-host', 'hot: againstay'] },
+  switching: { url: 'https://againstay.com/switching-managers', tags: ['clicked: switching managers', 'hot: againstay'] },
+  againstay: { url: 'https://againstay.com/out-of-state-owners', tags: ['clicked: againstay', 'hot: againstay'] },
+  hostbuilder: { url: 'https://thehostbuilder.com/', tags: ['clicked: host builder', 'hot: host builder'] },
+  owners: { url: SITE + '/owners/', tags: [] },
+  power: { url: SITE + '/#power', tags: [] },
+  checklists: { url: SITE + '/checklists.html', tags: [] },
+  townsend: { url: SITE + '/owners/#far-away', tags: [] },
+  watch: { url: SITE + '/cabin-watch/', tags: [] },
+  brief: { url: SITE + '/', tags: [] }
+};
+const HOT = { 'hot: againstay': 'Againstay', 'hot: host builder': 'The Host Builder' };
+const FROM = 'The Smokies Brief <hello@thesmokiesbrief.com>';
+const JOIN = 'https://join.thesmokiesbrief.com';
+
+const json = (o, s = 200, h = {}) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json', ...h } });
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const okId = (c) => typeof c === 'string' && /^[A-Za-z0-9]{12,40}$/.test(c);
+
+async function hl(env, method, path, body, token) {
+  const r = await fetch(HL + path, { method, headers: { authorization: `Bearer ${token || env.HL_TOKEN}`, version: '2021-07-28', accept: 'application/json', ...(body ? { 'content-type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined });
+  const t = await r.text(); let d; try { d = JSON.parse(t); } catch { d = t; }
+  return { status: r.status, ok: r.ok, data: d };
+}
+
+function cors(env, req) {
+  const o = req.headers.get('origin') || '';
+  const allow = (env.ALLOWED_ORIGINS || SITE).split(',').map((s) => s.trim());
+  return allow.includes(o) ? { 'access-control-allow-origin': o, 'access-control-allow-methods': 'POST, OPTIONS', 'access-control-allow-headers': 'content-type', vary: 'origin' } : {};
+}
+
+async function readBody(req) {
+  const ct = req.headers.get('content-type') || '';
+  if (ct.includes('application/json')) return await req.json().catch(() => ({}));
+  const f = await req.formData().catch(() => null); if (!f) return {};
+  const o = {}; for (const [k, v] of f.entries()) { if (o[k] === undefined) o[k] = v; else o[k] = [].concat(o[k], v); }
+  return o;
+}
+const arr = (v) => (v === undefined || v === null || v === '' ? [] : [].concat(v)).map(String);
+
+function page(title, body) {
+  return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)} · The Smokies Brief</title>
+<style>body{margin:0;background:#F4EFE6;color:#1F2A24;font:17px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:560px;margin:12vh auto;padding:0 24px}h1{font:500 34px/1.15 Georgia,serif;margin:0 0 14px}a{color:#B4532A}button{font:600 16px system-ui;background:#1F3329;color:#fff;border:0;border-radius:999px;padding:12px 22px;cursor:pointer}.k{font:700 12px system-ui;letter-spacing:.12em;text-transform:uppercase;color:#B4532A}</style></head><body><main><p class="k">The Smokies Brief</p>${body}</main></body></html>`, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+}
+
+async function signup(req, env, ctx) {
+  const h = cors(env, req);
+  const b = await readBody(req);
+  const isForm = !(req.headers.get('content-type') || '').includes('application/json');
+  const done = (o, s = 200) => isForm ? Response.redirect(`${SITE}/thanks.html${o.ok ? '' : '?error=1'}`, 303) : json(o, s, h);
+  if (b.website) return done({ ok: true }); // honeypot: bots fill the hidden field
+  const email = String(b.email || '').trim().toLowerCase();
+  if (!/^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,24}$/.test(email)) return done({ ok: false, error: 'Please check your email address.' }, 400);
+  const lists = arr(b.lists).filter((l) => LISTS[l]);
+  if (!lists.length) lists.push('brief');
+  const towns = arr(b.towns).filter((t) => TOWNS.includes(t));
+  if (lists.includes('watch') && !towns.length) return done({ ok: false, error: 'Pick the town your cabin is in.' }, 400);
+  const care = CARE[String(b.care || '')] || '';
+  const zip = /^\d{5}$/.test(String(b.zip || '')) ? String(b.zip) : '';
+  const miles = zip && Number.isFinite(+b.miles) && +b.miles > 0 && +b.miles < 9000 ? Math.round(+b.miles) : null;
+  const metro = zip ? String(b.metro || '').slice(0, 80) : '';
+  const src = SOURCES.test(String(b.src || '')) ? String(b.src) : 'site';
+  const group = miles === null ? '' : miles < 300 ? 'Under 300 miles' : miles < 500 ? '300 to 499 miles' : miles < 1000 ? '500 to 999 miles' : '1,000+ miles';
+  const F = JSON.parse(env.FIELDS || '{}');
+  const cf = [];
+  const put = (k, v) => { if (F[k] && v !== '' && v !== null && v !== undefined) cf.push({ id: F[k], value: v }); };
+  if (towns.length) put('cabin_towns', towns.join(', '));
+  put('home_zip', zip); put('home_metro', metro); put('miles_from_cabin', miles); put('distance_group', group); put('caretaker', care); put('signup_source', src);
+  const up = await hl(env, 'POST', '/contacts/upsert', { locationId: env.LOCATION_ID, email, source: 'Smokies Brief site: ' + src, customFields: cf, dndSettings: { Email: { status: 'inactive', message: 'Signed up on thesmokiesbrief.com' } } });
+  const id = up.data && up.data.contact && up.data.contact.id;
+  const had = (up.data && up.data.contact && up.data.contact.tags) || [];
+  if (!up.ok || !id) { console.log('upsert failed', up.status); return done({ ok: false, error: 'Something went wrong. Please try again in a minute.' }, 502); }
+  const tags = [...lists.map((l) => LISTS[l]), ...towns.map((t) => 'town: ' + t.toLowerCase()), ...(care ? ['care: ' + care.toLowerCase()] : []), 'source: ' + src];
+  // The Cabin Watch welcome workflow starts on the "list: cabin watch" tag, so add it last, after the fields and other tags are saved.
+  const first = tags.filter((t) => t !== LISTS.watch);
+  const t1 = await hl(env, 'POST', `/contacts/${id}/tags`, { tags: first });
+  if (lists.includes('watch')) await hl(env, 'POST', `/contacts/${id}/tags`, { tags: [LISTS.watch] });
+  if (!t1.ok) return done({ ok: false, error: 'Something went wrong. Please try again in a minute.' }, 502);
+  // Welcome email: Cabin Watch gets the 3-part series (part 1 now); a Brief-only signup gets one short hello.
+  const c = { id, email, tags: [...had, ...tags], fields: { cabin_towns: towns.join(', '), caretaker: care } };
+  if (lists.includes('watch') && !had.includes(LISTS.watch) && !had.includes('welcome: 1')) {
+    if (F.watch_since) await hl(env, 'PUT', `/contacts/${id}`, { customFields: [{ id: F.watch_since, value: new Date().toISOString() }] });
+    ctx.waitUntil(sendStep(env, c, 1));
+  } else if (!lists.includes('watch') && !Object.values(LISTS).some((t) => had.includes(t)) && !had.includes('welcome: brief')) {
+    ctx.waitUntil(sendStep(env, c, 'brief', lists));
+  }
+  return done({ ok: true, new: !!(up.data && up.data.new) });
+}
+
+async function unsubscribeId(env, id) {
+  const r = await hl(env, 'PUT', `/contacts/${id}`, { dndSettings: { Email: { status: 'active', message: 'Unsubscribed on thesmokiesbrief.com' } } });
+  if (r.ok) await hl(env, 'DELETE', `/contacts/${id}/tags`, { tags: Object.values(LISTS) });
+  return r.ok;
+}
+
+async function unsub(req, env, url) {
+  const c = req.method === 'POST' ? (await readBody(req)).c : url.searchParams.get('c');
+  if (!okId(c)) return page('Unsubscribe', '<h1>That link is missing a piece.</h1><p>Use the unsubscribe form on our <a href="https://thesmokiesbrief.com/privacy.html#unsubscribe">privacy page</a> instead. It takes your email address.</p>');
+  if (req.method !== 'POST') return page('Unsubscribe', `<h1>Stop all Smokies Brief emails?</h1><p>This stops the Monday Brief, Big weekend alerts and Cabin Watch.</p><form method="post" action="/u"><input type="hidden" name="c" value="${esc(c)}"><button>Unsubscribe me</button></form>`);
+  const ok = await unsubscribeId(env, c);
+  return page('Unsubscribed', ok ? '<h1>You’re unsubscribed.</h1><p>You won’t get any more Smokies Brief emails. Changed your mind? <a href="https://thesmokiesbrief.com/#subscribe">Sign up again</a> any time.</p>' : '<h1>We couldn’t find that subscription.</h1><p>Try the form on our <a href="https://thesmokiesbrief.com/privacy.html#unsubscribe">privacy page</a>, or email hello@thesmokiesbrief.com and we’ll take you off by hand.</p>');
+}
+
+async function unsubEmail(req, env) {
+  const h = cors(env, req);
+  const b = await readBody(req);
+  const isForm = !(req.headers.get('content-type') || '').includes('application/json');
+  const email = String(b.email || '').trim().toLowerCase();
+  if (b.website || !email.includes('@')) return isForm ? Response.redirect(SITE + '/privacy.html?unsub=1#unsubscribe', 303) : json({ ok: true }, 200, h);
+  const s = await hl(env, 'GET', `/contacts/search/duplicate?locationId=${env.LOCATION_ID}&email=${encodeURIComponent(email)}`);
+  const id = s.data && s.data.contact && s.data.contact.id;
+  if (id) await unsubscribeId(env, id);
+  // Same answer either way, so the form can't be used to check who's subscribed.
+  return isForm ? Response.redirect(SITE + '/privacy.html?unsub=1#unsubscribe', 303) : json({ ok: true }, 200, h);
+}
+
+async function go(req, env, url, ctx) {
+  const key = url.searchParams.get('l') || 'brief';
+  const L = LINKS[key] || LINKS.brief;
+  const c = url.searchParams.get('c');
+  const src = SOURCES.test(url.searchParams.get('s') || '') ? url.searchParams.get('s') : 'brief-email';
+  const dest = new URL(L.url); dest.searchParams.set('src', src);
+  // Link checkers in some inboxes open links before a person does. Only count GETs from real browsers.
+  const ua = req.headers.get('user-agent') || '';
+  const bot = /bot|crawl|spider|preview|scanner|safelinks|proofpoint|mimecast|barracuda|python|curl|wget|headless/i.test(ua) || !/mozilla/i.test(ua);
+  if (okId(c) && L.tags.length && !bot) ctx.waitUntil(clicked(env, c, L, key));
+  return Response.redirect(dest.toString(), 302);
+}
+
+// A reader clicked a link to one of our businesses: tag it, and the first time for each business, tell the team
+// and copy the reader into the Weak Things sub-account so the follow-up happens there.
+async function clicked(env, c, L, key) {
+  const g = await hl(env, 'GET', `/contacts/${c}`);
+  const ct = g.ok && g.data && g.data.contact; if (!ct) return;
+  const before = ct.tags || [];
+  await hl(env, 'POST', `/contacts/${c}/tags`, { tags: L.tags });
+  const fresh = L.tags.filter((t) => HOT[t] && !before.includes(t));
+  if (!fresh.length || before.includes('internal: team')) return;
+  const F = JSON.parse(env.FIELDS || '{}'), byId = Object.fromEntries(Object.entries(F).map(([k, v]) => [v, k]));
+  const fv = {}; for (const f of ct.customFields || []) if (byId[f.id]) fv[byId[f.id]] = f.value;
+  const biz = HOT[fresh[0]];
+  let copied = 'not copied (no Weak Things key)';
+  if (env.WT_TOKEN && env.WT_LOCATION_ID) {
+    const towns = String(fv.cabin_towns || '').split(', ').filter(Boolean);
+    const u = await hl(env, 'POST', '/contacts/upsert', { locationId: env.WT_LOCATION_ID, email: ct.email, source: 'The Smokies Brief', tags: ['from: smokies brief', biz === 'Againstay' ? 'lead: againstay' : 'lead: host builder', ...towns.map((t) => 'cabin town: ' + t.toLowerCase())] }, env.WT_TOKEN);
+    const wid = u.ok && u.data && u.data.contact && u.data.contact.id;
+    if (wid) {
+      await hl(env, 'POST', `/contacts/${wid}/notes`, { body: `From The Smokies Brief. Clicked: ${key} (${biz}).\nCabin town: ${fv.cabin_towns || 'not given'}\nWho looks after it: ${fv.caretaker || 'not given'}\nHome ZIP: ${fv.home_zip || 'not given'}${fv.home_metro ? ' (' + fv.home_metro + ')' : ''}${fv.miles_from_cabin ? ', about ' + fv.miles_from_cabin + ' miles away' : ''}\nSigned up from: ${fv.signup_source || 'site'}\nThey agreed to an occasional note from our businesses when they signed up for the Brief. One friendly email, please.` }, env.WT_TOKEN);
+      copied = 'copied into Weak Things (tag "' + (biz === 'Againstay' ? 'lead: againstay' : 'lead: host builder') + '")';
+    } else copied = 'copy to Weak Things failed (' + u.status + ')';
+  }
+  if (env.TEAM_CONTACT_ID) {
+    const rows = [['Email', ct.email], ['Clicked', `${key} (${biz})`], ['Cabin town', fv.cabin_towns], ['Who looks after it', fv.caretaker], ['Home ZIP', fv.home_zip], ['Home metro', fv.home_metro], ['Miles from cabin', fv.miles_from_cabin], ['Signed up from', fv.signup_source], ['Weak Things', copied]];
+    const html = `<div style="font-family:Arial,sans-serif;color:#1D2420;max-width:560px"><p style="font-size:18px;font-weight:bold;margin:0 0 10px">A Smokies Brief reader clicked through to ${esc(biz)}.</p><table cellpadding="6" style="border-collapse:collapse;font-size:14px">${rows.map(([k, v]) => `<tr><td style="color:#7A817B;border-bottom:1px solid #eee">${esc(k)}</td><td style="border-bottom:1px solid #eee"><b>${esc(v || '\u2014')}</b></td></tr>`).join('')}</table><p style="font-size:13px;color:#7A817B">Sent by join.thesmokiesbrief.com. One alert per reader per business.</p></div>`;
+    await hl(env, 'POST', '/conversations/messages', { type: 'Email', contactId: env.TEAM_CONTACT_ID, emailFrom: FROM, subject: `Smokies Brief lead for ${biz}: ${fv.cabin_towns || 'town not given'}`, html });
+  }
+}
+
+// ---------- welcome emails ----------
+const golink = (c, l, s) => `${JOIN}/go?c=${c}&l=${l}&s=${s}`;
+const st = 'font-family:Arial,Helvetica,sans-serif;color:#1D2420;';
+const P = (h) => `<p style="${st}margin:0 0 14px;font-size:16px;line-height:1.6">${h}</p>`;
+const A = (href, t) => `<a href="${href}" style="color:#9A4521">${t}</a>`;
+const BTN = (href, t) => `<p style="margin:20px 0"><a href="${href}" style="${st}display:inline-block;background:#B9572B;color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px;padding:12px 22px;border-radius:999px">${t}</a></p>`;
+const LI = (items) => `<ul style="${st}margin:0 0 16px;padding-left:20px;font-size:16px;line-height:1.6">${items.map((i) => `<li style="margin:0 0 8px">${i}</li>`).join('')}</ul>`;
+function shell(c, kicker, title, inner, publisher) {
+  return `<div style="${st}max-width:600px;padding-top:18px">
+  <a href="${golink(c.id, 'brief', 'welcome')}" style="text-decoration:none"><img src="${SITE}/img/email-header.png" width="600" alt="The Smokies Brief" style="display:block;width:100%;max-width:600px;height:auto;border:0;border-radius:12px;margin:0 0 22px"></a>
+  <p style="${st}margin:0 0 6px;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:${publisher ? '#7A817B' : '#3E6B57'}">${kicker}</p>
+  <p style="${st}margin:0 0 16px;font-size:26px;line-height:1.2;font-family:Georgia,serif">${title}</p>
+  ${inner}
+  <p style="${st}margin:26px 0 0;font-size:12px;color:#7A817B;line-height:1.5">You're getting this because you signed up at thesmokiesbrief.com. ${A(`${JOIN}/u?c=${c.id}`, 'Unsubscribe')} from every Smokies Brief email. The Smokies Brief, PO Box 115, Alcoa, TN 37701.</p>
+</div>`;
+}
+const townsOf = (c) => { const t = String((c.fields && c.fields.cabin_towns) || '').split(', ').filter(Boolean); return !t.length ? 'your town' : t.length === 1 ? t[0] : t.slice(0, -1).join(', ') + ' and ' + t.at(-1); };
+function welcome(c, step, lists = []) {
+  const T = townsOf(c), care = String((c.fields && c.fields.caretaker) || '').toLowerCase(), wantsBrief = (c.tags || []).includes(LISTS.brief) || lists.includes('brief');
+  if (step === 'brief') {
+    const wk = lists.includes('weekends') && !lists.includes('brief');
+    return { subject: wk ? 'You\u2019re on the big weekend alerts' : 'Welcome to The Smokies Brief', html: shell(c, 'Welcome', wk ? 'You\u2019ll hear from us 30 days out.' : 'Thanks for signing up.', [
+      P(wk ? 'Thirty days before every big weekend, holiday and convention in the Smokies, you\u2019ll get a short email with last year\u2019s average rate for that month and a quick pricing checklist.' : 'Every Monday morning you\u2019ll get the week in the Smokies for cabin owners and hosts: the news that matters, Rules Watch, big weekends to price for and the market numbers. Five minutes, free.'),
+      P(`Add hello@thesmokiesbrief.com to your contacts so we don\u2019t land in spam. If your cabin is far from home, try ${A(golink(c.id, 'watch', 'welcome-brief'), 'Cabin Watch')}: a free heads-up when a freeze, outage or storm hits your town.`),
+      P('Mike Merrell<br><span style="color:#7A817B">The Smokies Brief</span>')
+    ].join('')) };
+  }
+  if (step === 1) return { subject: `You\u2019re on Cabin Watch for ${T}`, html: shell(c, 'Cabin Watch', 'You\u2019re on the watch list.', [
+    P(`When one of these hits ${esc(T)}, we\u2019ll send you a short email. One a day at most, only when it matters.`),
+    LI(['<b>Hard freeze:</b> a freeze warning, or a forecast low of 20\u00b0 or colder', '<b>Power out:</b> an outage near your town that lasts past one 15-minute check', '<b>Big storms:</b> severe thunderstorm, high wind, flood and winter storm warnings', '<b>Fire risk:</b> red flag warnings and burn-permit suspensions', '<b>Park roads:</b> closures on the park roads near your town']),
+    wantsBrief ? P('The Monday Brief comes every Monday morning too, with the week\u2019s news, rules and numbers for Smokies cabin owners.') : '',
+    P('Two things worth doing today:'),
+    LI(['Add hello@thesmokiesbrief.com to your contacts so an alert never lands in spam.', 'Make sure someone near the cabin has a key and knows where the water shutoff is. Our alerts are only as good as the person you can call.']),
+    P('Mike Merrell<br><span style="color:#7A817B">The Smokies Brief</span>')
+  ].join('')) };
+  if (step === 2) return { subject: 'When Cabin Watch emails you, here\u2019s what to do', html: shell(c, 'Cabin Watch', 'Save this one for the next alert.', [
+    P('Most problems at a far-away cabin aren\u2019t the storm itself. It\u2019s the days nobody knows. Here\u2019s the short version of what to ask your person on the ground to do.'),
+    LI(['<b>Hard freeze:</b> heat set to at least 55\u00b0, cabinet doors open under the sinks, a slow drip in the faucets on outside walls. If the cabin is empty for a while, shut off the water and open the taps.', '<b>Power out:</b> check the ' + A(golink(c.id, 'power', 'welcome-2'), 'outage map on the Brief') + '. Once it\u2019s back, have someone check the hot tub, the fridge and any breakers that tripped.', '<b>Big storms:</b> trees on the driveway or roof, water in the crawl space, and the gutters.', '<b>Fire risk:</b> remind guests there\u2019s no outdoor burning, and put away the fire pit if you have one.', '<b>Park roads:</b> give upcoming guests a heads-up so they plan another route.']),
+    P(`Our ${A(golink(c.id, 'checklists', 'welcome-2'), 'seasonal cabin checklists')} cover the rest, and you can send one to your cleaner or handyman in one tap.`),
+    P('Mike Merrell<br><span style="color:#7A817B">The Smokies Brief</span>')
+  ].join('')) };
+  // Day 7: one note from our publisher's businesses, matched to who looks after the cabin
+  const src = 'welcome-7';
+  const v = care.startsWith('no one') ? { s: 'No one nearby to check on your cabin?', b: [P('When you signed up, you told us no one nearby checks on your cabin. That\u2019s the most common answer we hear from owners who live far away.'), P('Leora and I live in Blount County and host six cabins of our own in Sevier County. Our business, Againstay, does full care for owners who live away: cleaning, guest messages, repairs, and freeze and storm checks. Full care starts at $549 a month.'), BTN(golink(c.id, 'fullcare', src), 'See how full care works')] }
+    : care.startsWith('my own') ? { s: 'You\u2019ve got a cleaner and a handyman. Who runs the show?', b: [P('You told us you have your own cleaner and handyman. That\u2019s a good setup. The hard part is usually everything in between: guest messages, scheduling, and checking the cabin after a storm.'), P('Our business, Againstay, has a co-host plan for exactly this: you keep your crew, and we handle guest messages, pricing, the calendar and your Airbnb and Vrbo listings. Co-host starts at $349 a month.'), BTN(golink(c.id, 'cohost', src), 'See how co-hosting works')] }
+    : care.startsWith('a management') ? { s: 'Is your management company still the right fit?', b: [P('You told us a management company looks after your cabin. If it\u2019s working, that\u2019s great, and you can skip this one.'), P('If you\u2019ve wondered whether you could do better, our business, Againstay, wrote up what switching managers involves: what to check in your contract, and how to keep your listing, reviews and future bookings.'), BTN(golink(c.id, 'switching', src), 'Read: switching managers')] }
+    : care.startsWith('i manage') ? { s: 'Tired of paying booking fees on every stay?', b: [P('You told us you manage your cabin yourself. Then you know what the Airbnb and Vrbo fees add up to.'), P('Our business, The Host Builder, builds your cabin its own booking website, so repeat guests can book with you directly. It\u2019s $799 once.'), BTN(golink(c.id, 'hostbuilder', src), 'See The Host Builder')] }
+    : { s: 'Far from your cabin? Two ways we can help.', b: [P('Our family runs two businesses for Smokies cabin owners, and this is the one email in your welcome series about them.'), P(`${A(golink(c.id, 'againstay', src), 'Againstay')} is cabin care for owners who live away. Full care, with cleaning, repairs, and freeze and storm checks, starts at $549 a month. Co-host, where you keep your own crew, starts at $349 a month.`), P(`${A(golink(c.id, 'hostbuilder', src), 'The Host Builder')} builds your cabin its own booking website for $799 once.`)] };
+  return { subject: v.s, html: shell(c, 'From our publisher', v.s, [...v.b, P('<span style="color:#7A817B;font-size:14px">Againstay and The Host Builder are run by the family that publishes The Smokies Brief. This is the only note like this in your welcome emails. Cabin Watch and the Brief stay the same either way.</span>'), P('Mike Merrell')].join(''), true) };
+}
+const isTest = (env, email) => env.WELCOME_MODE === 'live' || new RegExp(env.TEST_EMAILS || '^mike\.s\.merrell\+', 'i').test(email || '');
+async function sendStep(env, c, step, lists) {
+  if (!isTest(env, c.email)) return { skipped: 'test mode' };
+  const m = welcome(c, step, lists);
+  const r = await hl(env, 'POST', '/conversations/messages', { type: 'Email', contactId: c.id, emailFrom: FROM, subject: m.subject, html: m.html });
+  if (r.ok) await hl(env, 'POST', `/contacts/${c.id}/tags`, { tags: ['welcome: ' + step] });
+  else console.log('welcome send failed', step, r.status);
+  return { ok: r.ok, status: r.status };
+}
+async function runWelcome(env) {
+  const F = JSON.parse(env.FIELDS || '{}'); const byId = Object.fromEntries(Object.entries(F).map(([k, v]) => [v, k]));
+  const now = Date.now(); let sent = 0;
+  for (let page = 1; page <= 50; page++) {
+    const r = await hl(env, 'POST', '/contacts/search', { locationId: env.LOCATION_ID, page, pageLimit: 100, filters: [{ field: 'tags', operator: 'contains', value: LISTS.watch }] });
+    const list = (r.ok && r.data && r.data.contacts) || [];
+    for (const ct of list) {
+      const tags = ct.tags || [];
+      if (!tags.includes(LISTS.watch) || tags.includes('internal: team') || ct.dnd || ((ct.dndSettings || {}).Email || {}).status === 'active') continue;
+      const fv = {}; for (const f of ct.customFields || []) if (byId[f.id]) fv[byId[f.id]] = f.value;
+      const since = Date.parse(fv.watch_since || ct.dateAdded || '') || now;
+      const days = (now - since) / 864e5;
+      const c = { id: ct.id, email: ct.email, tags, fields: fv };
+      let step = 0;
+      if (tags.includes('welcome: 1') && !tags.includes('welcome: 2') && days >= 3) step = 2;
+      else if (tags.includes('welcome: 2') && !tags.includes('welcome: 3') && days >= 7) step = 3;
+      if (step) { const s = await sendStep(env, c, step); if (s.ok) sent++; }
+    }
+    if (list.length < 100) break;
+  }
+  return sent;
+}
+
+async function admin(req, env) {
+  if (!env.ADMIN_KEY || req.headers.get('x-admin-key') !== env.ADMIN_KEY) return json({ error: 'not allowed' }, 403);
+  const b = await req.json().catch(() => ({}));
+  const method = String(b.method || 'GET').toUpperCase();
+  const path = String(b.path || '');
+  if (!path.startsWith('/') || path.includes('..') || !['GET', 'POST', 'PUT', 'DELETE'].includes(method)) return json({ error: 'bad request' }, 400);
+  if (!env.HL_TOKEN) return json({ error: 'HL_TOKEN is not set yet' }, 503);
+  if (path === '/_welcome') { // test a welcome email: { body: { contactId, step } }
+    const g = await hl(env, 'GET', `/contacts/${b.body.contactId}`); const ct = g.data && g.data.contact; if (!ct) return json({ error: 'no contact' }, 404);
+    const F = JSON.parse(env.FIELDS || '{}'), byId = Object.fromEntries(Object.entries(F).map(([k, v]) => [v, k])); const fv = {}; for (const f of ct.customFields || []) if (byId[f.id]) fv[byId[f.id]] = f.value;
+    return json(await sendStep(env, { id: ct.id, email: ct.email, tags: ct.tags || [], fields: fv }, b.body.step, b.body.lists || []));
+  }
+  if (path === '/_welcome_run') return json({ sent: await runWelcome(env) });
+  const wt = b.account === 'wt';
+  if (wt && !env.WT_TOKEN) return json({ error: 'WT_TOKEN is not set yet' }, 503);
+  const loc = wt ? env.WT_LOCATION_ID : env.LOCATION_ID;
+  const body = b.body === undefined || b.body === null ? undefined : JSON.parse(JSON.stringify(b.body).split('{loc}').join(loc));
+  const r = await hl(env, method, path.replace('{loc}', loc), body, wt ? env.WT_TOKEN : undefined);
+  return json(r, 200);
+}
+
+export default {
+  async scheduled(event, env, ctx) { ctx.waitUntil(runWelcome(env).then((n) => console.log('welcome emails sent', n))); },
+  async fetch(req, env, ctx) {
+    const url = new URL(req.url);
+    if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(env, req) });
+    try {
+      if (url.pathname === '/signup' && req.method === 'POST') return await signup(req, env, ctx);
+      if (url.pathname === '/u') return await unsub(req, env, url);
+      if (url.pathname === '/unsub-email' && req.method === 'POST') return await unsubEmail(req, env);
+      if (url.pathname === '/go') return await go(req, env, url, ctx);
+      if (url.pathname === '/admin/hl' && req.method === 'POST') return await admin(req, env);
+      if (url.pathname === '/health') return json({ ok: true, connected: !!env.HL_TOKEN });
+      return Response.redirect(SITE + '/', 302);
+    } catch (e) {
+      console.log('error', e && e.message);
+      return json({ ok: false, error: 'Something went wrong. Please try again in a minute.' }, 500, cors(env, req));
+    }
+  }
+};

@@ -1,0 +1,383 @@
+metro_area,out_of_state_owners,likely_cabin_owners,median_miles_to_pigeon_forge,share_llc_or_trust
+"Miami-Fort Lauderdale-West Palm Beach, FL",642,438,704,0.354
+"Atlanta-Sandy Springs-Roswell, GA",505,307,134,0.313
+"Tampa-St. Petersburg-Clearwater, FL",339,204,542,0.289
+"Chicago-Naperville-Elgin, IL-IN",315,214,479,0.343
+"Cincinnati, OH-KY-IN",292,182,242,0.38
+"New York-Newark-Jersey City, NY-NJ",280,217,621,0.346
+"Charlotte-Concord-Gastonia, NC-SC",241,166,157,0.311
+Outside a metro area (KY),229,108,133,0.288
+"Los Angeles-Long Beach-Anaheim, CA",224,176,1953,0.335
+"Dallas-Fort Worth-Arlington, TX",215,172,783,0.353
+"Houston-Pasadena-The Woodlands, TX",201,170,806,0.468
+Outside a metro area (AL),193,84,208,0.233
+"Orlando-Kissimmee-Sanford, FL",192,114,513,0.38
+"Washington-Arlington-Alexandria, DC-VA-MD-WV",188,136,405,0.25
+"Birmingham, AL",162,79,243,0.235
+"San Francisco-Oakland-Fremont, CA",160,136,2122,0.3
+"Indianapolis-Carmel-Greenwood, IN",147,111,316,0.32
+Outside a metro area (NC),141,66,118,0.199
+"Greenville-Anderson-Greer, SC",141,76,96,0.298
+"Louisville/Jefferson County, KY-IN",138,94,204,0.391
+Outside a metro area (GA),134,58,123,0.269
+"North Port-Bradenton-Sarasota, FL",127,84,588,0.299
+Outside a metro area (OH),124,74,323,0.363
+"Columbus, OH",121,85,296,0.281
+"Jacksonville, FL",118,72,406,0.288
+"Detroit-Warren-Dearborn, MI",115,83,466,0.33
+Outside a metro area (MS),102,54,374,0.382
+"Austin-Round Rock-San Marcos, TX",100,72,904,0.34
+"Huntsville, AL",100,52,188,0.21
+"Riverside-San Bernardino-Ontario, CA",92,72,1913,0.304
+"San Jose-Sunnyvale-Santa Clara, CA",87,77,2118,0.345
+Outside a metro area (FL),87,41,434,0.218
+"Cape Coral-Fort Myers, FL",87,52,644,0.391
+"San Diego-Chula Vista-Carlsbad, CA",86,70,1915,0.372
+Outside a metro area (IN),84,55,291,0.417
+"Dayton-Kettering-Beavercreek, OH",82,57,273,0.28
+"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",80,65,541,0.312
+"Deltona-Daytona Beach-Ormond Beach, FL",78,41,483,0.231
+"Asheville, NC",77,39,61,0.247
+"Palm Bay-Melbourne-Titusville, FL",76,42,554,0.263
+"Raleigh-Cary, NC",73,59,276,0.315
+"Baton Rouge, LA",73,46,568,0.342
+"Slidell-Mandeville-Covington, LA",72,49,525,0.375
+"Lexington-Fayette, KY",72,49,161,0.319
+Outside a metro area (SC),70,31,136,0.257
+Outside a metro area (VA),70,37,224,0.286
+"Phoenix-Mesa-Chandler, AZ",69,51,1613,0.464
+"Denver-Aurora-Centennial, CO",68,60,1193,0.353
+"Baltimore-Columbia-Towson, MD",68,55,445,0.265
+"Pensacola-Ferry Pass-Brent, FL",61,37,419,0.246
+"St. Louis, MO-IL",61,46,423,0.344
+"New Orleans-Metairie, LA",61,46,555,0.328
+"Charleston-North Charleston, SC",59,40,283,0.39
+"Seattle-Tacoma-Bellevue, WA",55,50,2128,0.218
+Outside a metro area (WV),54,19,179,0.222
+"Lakeland-Winter Haven, FL",54,26,547,0.167
+"Las Vegas-Henderson-North Las Vegas, NV",52,41,1758,0.673
+"Sacramento-Roseville-Folsom, CA",52,46,2064,0.404
+"Minneapolis-St. Paul-Bloomington, MN-WI",49,35,819,0.388
+"Columbia, SC",48,28,179,0.271
+"Myrtle Beach-Conway-North Myrtle Beach, SC",45,26,300,0.289
+"Port St. Lucie, FL",44,27,620,0.318
+"Crestview-Fort Walton Beach-Destin, FL",44,28,406,0.341
+"Hickory-Lenoir-Morganton, NC",43,23,114,0.14
+"Huntington-Ashland, WV-KY-OH",42,20,192,0.143
+"Daphne-Fairhope-Foley, AL",40,27,441,0.25
+Outside a metro area (CT),40,32,683,0.175
+"Pittsburgh, PA",40,29,375,0.15
+"Milwaukee-Waukesha, WI",39,30,560,0.333
+"Naples-Marco Island, FL",39,23,671,0.41
+"Virginia Beach-Chesapeake-Norfolk, VA-NC",39,28,410,0.333
+Outside a metro area (IL),38,31,349,0.395
+"Cleveland, OH",38,28,395,0.263
+"Winston-Salem, NC",36,19,181,0.417
+"Mobile, AL",35,21,445,0.286
+Outside a metro area (TX),34,30,829,0.294
+"Gainesville, GA",34,19,103,0.206
+"Gulfport-Biloxi, MS",34,13,489,0.206
+"Dalton, GA",34,12,103,0.118
+"Augusta-Richmond County, GA-SC",33,18,181,0.212
+Outside a metro area (WI),32,18,636,0.438
+"Greensboro-High Point, NC",32,22,209,0.375
+"Provo-Orem-Lehi, UT",31,27,1556,0.452
+"Spartanburg, SC",31,22,103,0.355
+"Florence-Muscle Shoals, AL",31,20,237,0.387
+"Kansas City, MO-KS",30,24,647,0.467
+"Grand Rapids-Wyoming-Kentwood, MI",30,22,506,0.333
+"Durham-Chapel Hill, NC",29,21,256,0.138
+"Portland-Vancouver-Hillsboro, OR-WA",28,26,2134,0.321
+Outside a metro area (MI),28,16,499,0.357
+"Boston-Cambridge-Newton, MA-NH",27,20,809,0.259
+"Blacksburg-Christiansburg-Radford, VA",27,15,197,0.296
+"Richmond, VA",26,21,357,0.385
+"Montgomery, AL",26,18,280,0.231
+"Ocala, FL",26,15,470,0.192
+"Fort Wayne, IN",25,17,379,0.16
+"Panama City-Panama City Beach, FL",25,17,407,0.32
+"Tuscaloosa, AL",25,14,288,0.12
+"Bowling Green, KY",24,16,174,0.333
+"Punta Gorda, FL",24,13,620,0.292
+Outside a metro area (LA),23,11,509,0.174
+"Wilmington, NC",23,13,339,0.217
+"Hattiesburg, MS",23,15,457,0.478
+"Colorado Springs, CO",23,21,1183,0.304
+"Gainesville, FL",23,13,429,0.217
+"Toledo, OH",22,16,400,0.273
+Outside a metro area (MO),21,12,415,0.429
+"Gadsden, AL",21,12,182,0.333
+"Akron, OH",21,17,386,0.476
+"San Antonio-New Braunfels, TX",20,15,960,0.3
+"Savannah, GA",20,14,294,0.2
+"Roanoke, VA",20,12,225,0.2
+"Rome, GA",20,5,141,0.15
+"Lafayette, LA",19,16,629,0.316
+Outside a metro area (WY),19,19,1373,0.737
+"Chattanooga, TN-GA",19,7,108,0.053
+"Oxnard-Thousand Oaks-Ventura, CA",19,14,1993,0.368
+"Sebastian-Vero Beach-West Vero Corridor, FL",18,10,590,0.278
+Outside a metro area (NY),17,13,629,0.0
+"Madison, WI",17,8,594,0.412
+"Jackson, MS",16,10,448,0.375
+Outside a metro area (PA),16,10,444,0.312
+"Memphis, TN-MS-AR",16,13,369,0.312
+"Decatur, AL",16,8,213,0.125
+"Greeley, CO",15,11,1202,0.667
+"Worcester, MA",15,12,773,0.4
+"Salt Lake City-Murray, UT",15,13,1565,0.467
+"Hammond, LA",15,5,544,0.267
+"Ogden, UT",15,8,1572,0.267
+"Springfield, OH",15,6,289,0.133
+Outside a metro area (IA),15,11,660,0.267
+"Oklahoma City, OK",14,10,782,0.429
+"Kingsport-Bristol, TN-VA",14,3,96,0.071
+"Boise City, ID",14,11,1810,0.643
+"Omaha, NE-IA",14,12,779,0.429
+"Hilton Head Island-Bluffton-Port Royal, SC",14,7,294,0.286
+"Wildwood-The Villages, FL",14,10,489,0.357
+"Tallahassee, FL",14,6,369,0.214
+"Lafayette-West Lafayette, IN",13,9,365,0.615
+"Allentown-Bethlehem-Easton, PA-NJ",13,10,553,0.077
+"Providence-Warwick, RI-MA",13,10,775,0.231
+"Muncie, IN",13,7,322,0.154
+"Owensboro, KY",12,10,237,0.417
+"Casper, WY",12,11,1298,0.667
+"Fort Collins-Loveland, CO",12,7,1208,0.083
+"Lancaster, PA",12,11,493,0.25
+"Charlottesville, VA",11,7,319,0.364
+"Lima, OH",11,7,343,0.545
+"Evansville, IN",11,8,257,0.364
+"Fayetteville-Springdale-Rogers, AR",11,9,592,0.455
+"Pinehurst-Southern Pines, NC",11,10,239,0.364
+"Champaign-Urbana, IL",11,9,396,0.0
+"Fresno, CA",11,6,1999,0.273
+"Homosassa Springs, FL",11,7,481,0.0
+"Lynchburg, VA",10,7,263,0.4
+"Little Rock-North Little Rock-Conway, AR",10,8,505,0.8
+"Kiryas Joel-Poughkeepsie-Newburgh, NY",10,7,630,0.4
+"Peoria, IL",10,7,470,0.4
+"Houma-Bayou Cane-Thibodaux, LA",10,8,598,0.2
+Outside a metro area (CO),10,8,1320,0.3
+"Auburn-Opelika, AL",10,7,247,0.3
+"Albany, GA",10,3,295,0.4
+"Columbus, GA-AL",10,6,238,0.2
+"Anniston-Oxford, AL",9,5,192,0.111
+"Youngstown-Warren, OH",9,7,394,0.444
+"Buffalo-Cheektowaga, NY",9,6,560,0.111
+"Springfield, IL",9,5,431,0.333
+"Florence, SC",9,6,238,0.556
+"Burlington, NC",9,7,232,0.111
+"Valdosta, GA",9,4,340,0.333
+"Des Moines-West Des Moines, IA",9,5,669,0.222
+"Paducah, KY-IL",9,5,299,0.444
+"Athens-Clarke County, GA",9,7,139,0.222
+"South Bend-Mishawaka, IN-MI",9,6,432,0.0
+"Warner Robins, GA",9,6,224,0.444
+"Beaumont-Port Arthur, TX",8,8,732,0.375
+"Waco, TX",8,5,840,0.375
+"Stockton-Lodi, CA",8,7,2080,0.25
+"Rockford, IL",8,4,538,0.625
+"Canton-Massillon, OH",8,5,372,0.375
+Outside a metro area (UT),8,6,1631,0.625
+"Boulder, CO",8,6,1213,0.5
+Outside a metro area (CA),8,7,2112,0.5
+"Reading, PA",8,5,525,0.125
+"Elizabethtown, KY",8,4,183,0.125
+"Niles, MI",8,5,456,0.0
+"Santa Rosa-Petaluma, CA",8,7,2153,0.125
+"Modesto, CA",8,7,2060,0.125
+"Racine-Mount Pleasant, WI",8,7,536,0.0
+"Harrisburg-Carlisle, PA",8,5,472,0.5
+"Tucson, AZ",8,6,1579,0.625
+"Sandusky, OH",8,6,392,0.25
+"Appleton, WI",8,6,643,0.25
+"San Luis Obispo-Paso Robles, CA",7,4,2074,0.286
+"Oshkosh-Neenah, WI",7,2,629,0.714
+"Rochester, NY",7,5,601,0.286
+"Lexington Park, MD",7,7,429,0.286
+"Ann Arbor, MI",7,7,439,0.0
+"Chico, CA",7,6,2093,0.429
+"Kalamazoo-Portage, MI",7,7,460,0.429
+"Flint, MI",7,4,493,0.714
+Outside a metro area (MT),7,2,1598,0.286
+"Battle Creek, MI",7,5,457,0.429
+"Clarksville, TN-KY",7,5,230,0.143
+Outside a metro area (DE),7,5,500,0.571
+"Macon-Bibb County, GA",7,2,199,0.429
+Outside a metro area (MN),7,2,995,0.286
+"Logan, UT-ID",6,6,1575,0.833
+"Bloomington, IN",6,5,278,0.167
+"York-Hanover, PA",6,4,474,0.333
+"Bloomington, IL",6,6,440,0.667
+"Binghamton, NY",6,5,602,0.5
+"Lubbock, TX",6,5,1056,0.5
+"Reno, NV",6,4,1987,0.333
+"Terre Haute, IN",6,6,324,0.833
+"Lake Charles, LA",6,5,685,0.5
+"Urban Honolulu, HI",6,4,4513,0.167
+"Sumter, SC",6,2,223,0.167
+"Cheyenne, WY",6,6,1210,0.833
+"Santa Maria-Santa Barbara, CA",6,6,2036,0.333
+"Salinas, CA",6,3,2115,0.0
+Outside a metro area (MD),6,5,459,0.667
+"Syracuse, NY",6,5,639,0.333
+"Portland-South Portland, ME",6,3,883,0.167
+"Columbia, MO",5,5,531,1.0
+"Hagerstown-Martinsburg, MD-WV",5,3,412,0.2
+"Monroe, MI",5,3,415,0.6
+"Dothan, AL",5,2,338,0.2
+"Sebring, FL",5,4,590,0.4
+"Chambersburg, PA",5,5,427,0.4
+"Tyler, TX",5,5,715,0.4
+"Killeen-Temple, TX",5,2,869,0.0
+"Green Bay, WI",5,4,649,0.4
+"Fayetteville, NC",5,3,266,0.4
+"Vallejo, CA",5,3,2113,0.0
+"Staunton-Stuarts Draft, VA",5,2,302,0.6
+"Lansing-East Lansing, MI",5,5,480,0.6
+"Trenton-Princeton, NJ",5,5,576,0.4
+"Traverse City, MI",5,4,630,0.4
+"Midland, MI",5,2,548,0.2
+"Charleston, WV",5,1,202,0.0
+Outside a metro area (ME),5,4,995,0.0
+"Beckley, WV",5,3,201,0.0
+"Tulsa, OK",5,4,692,0.8
+"Dubuque, IA",5,2,603,0.4
+"Kenosha, WI",5,4,522,0.0
+"Spokane-Spokane Valley, WA",4,2,1904,0.25
+Outside a metro area (AR),4,2,429,0.75
+"Manchester-Nashua, NH",4,3,798,0.75
+"Corpus Christi, TX",4,3,983,0.5
+"Winchester, VA-WV",4,3,375,0.25
+"Michigan City-La Porte, IN",4,2,437,0.5
+"Kennewick-Richland, WA",4,3,1978,0.0
+"Shreveport-Bossier City, LA",4,2,624,1.0
+"Sioux Falls, SD-MN",4,3,879,0.25
+"Rocky Mount, NC",4,3,309,0.0
+Outside a metro area (WA),4,3,1989,0.0
+"Atlantic City-Hammonton, NJ",4,1,545,0.5
+"Mansfield, OH",4,2,345,0.5
+"Lebanon, PA",4,4,497,0.5
+"Muskegon-Norton Shores, MI",4,3,539,0.25
+"Albany-Schenectady-Troy, NY",4,2,710,0.25
+"Springfield, MA",4,3,735,0.0
+"Albuquerque, NM",4,2,1301,0.25
+Outside a metro area (OK),4,2,701,0.25
+"Hot Springs, AR",4,2,543,0.5
+"Gettysburg, PA",4,2,442,0.0
+"Alexandria, LA",4,1,602,0.25
+"Eugene-Springfield, OR",3,3,2152,1.0
+"Santa Cruz-Watsonville, CA",3,3,2125,0.667
+"Bend, OR",3,3,2055,0.333
+"Prescott Valley-Prescott, AZ",3,1,1628,0.333
+Outside a metro area (SD),3,3,1029,0.333
+"Dover, DE",3,3,501,0.667
+"Lincoln, NE",3,2,787,0.333
+"Billings, MT",3,3,1478,0.333
+"Kahului-Wailuku, HI",3,2,4457,0.0
+Outside a metro area (NH),3,3,811,0.0
+"Midland, TX",3,2,1090,0.667
+"Salem, OR",3,2,2150,0.0
+"Elkhart-Goshen, IN",3,3,413,0.333
+"Cape Girardeau, MO-IL",3,3,356,0.667
+"Greenville, NC",3,1,352,0.333
+"Abilene, TX",3,1,966,0.333
+"Napa, CA",3,1,2121,0.333
+"Amarillo, TX",3,2,1033,0.0
+"Kankakee, IL",3,2,444,0.667
+"Wichita, KS",3,3,764,0.333
+"Davenport-Moline-Rock Island, IA-IL",3,2,546,0.333
+"Utica-Rome, NY",3,3,674,0.333
+"Parkersburg-Vienna, WV",3,1,267,0.0
+"Columbus, IN",3,1,268,0.0
+"Longview, TX",3,1,690,0.333
+"Odessa, TX",3,2,1110,0.0
+"Rochester, MN",3,1,737,0.667
+"Eau Claire, WI",2,2,747,0.5
+"Olympia-Lacey-Tumwater, WA",2,2,2152,0.5
+Outside a metro area (NV),2,1,1938,0.5
+"Fargo, ND-MN",2,2,1027,0.0
+Outside a metro area (OR),2,2,2135,0.0
+"Goldsboro, NC",2,1,312,0.0
+"Sioux City, IA-NE-SD",2,2,834,1.0
+"Texarkana, TX-AR",2,2,625,0.5
+"Santa Fe, NM",2,1,1251,1.0
+"St. George, UT",2,2,1664,0.0
+"Erie, PA",2,2,472,0.5
+Outside a metro area (AZ),2,2,1511,0.5
+"Bellingham, WA",2,1,2157,0.5
+"St. Joseph, MO-KS",2,2,658,0.5
+Outside a metro area (AK),2,1,3281,0.5
+"Topeka, KS",2,1,709,0.5
+"Wichita Falls, TX",2,2,859,1.0
+"Scranton--Wilkes-Barre, PA",2,2,561,0.5
+"Helena, MT",2,2,1647,0.0
+"Visalia, CA",2,1,1978,0.0
+Outside a metro area (VT),2,2,797,0.5
+"Cedar Rapids, IA",2,1,616,0.5
+"Saginaw, MI",2,1,535,0.0
+"College Station-Bryan, TX",2,2,813,0.0
+"Flagstaff, AZ",2,2,1578,1.0
+"Wheeling, WV-OH",2,2,318,1.0
+"Bismarck, ND",2,2,1171,0.0
+"Sherman-Denison, TX",2,1,751,0.0
+"Kokomo, IN",2,2,357,0.5
+Outside a metro area (KS),2,2,748,0.5
+"Lewiston-Auburn, ME",2,2,915,0.5
+"Kingston, NY",2,1,654,0.0
+"Springfield, MO",2,2,557,0.5
+"Wausau, WI",2,1,711,1.0
+"Harrisonburg, VA",2,1,316,0.0
+"Minot, ND",2,1,1253,0.0
+"Duluth, MN-WI",2,1,935,0.0
+"Anchorage, AK",2,0,3302,0.0
+"Redding, CA",2,0,2114,0.0
+"Jacksonville, NC",2,0,351,0.5
+"Burlington-South Burlington, VT",1,1,818,1.0
+"Pueblo, CO",1,1,1174,1.0
+"Mayagüez, PR",1,1,1581,1.0
+"San Juan-Bayamón-Caguas, PR",1,1,1603,0.0
+"Medford, OR",1,1,2151,1.0
+"Bakersfield-Delano, CA",1,1,1987,0.0
+Outside a metro area (PR),1,1,1586,1.0
+Outside a metro area (GU),1,1,7805,0.0
+"Altoona, PA",1,1,429,1.0
+"Ames, IA",1,1,695,1.0
+"Corvallis, OR",1,1,2160,0.0
+Outside a metro area (ID),1,1,1881,0.0
+"Coeur d'Alene, ID",1,1,1877,0.0
+"Jackson, MI",1,1,453,0.0
+Outside a metro area (MA),1,1,819,1.0
+"Grants Pass, OR",1,1,2164,1.0
+"Amherst Town-Northampton, MA",1,1,748,0.0
+Outside a metro area (TN),1,1,1,1.0
+"Yakima, WA",1,1,2040,0.0
+"La Crosse-Onalaska, WI-MN",1,1,684,0.0
+"Barnstable Town, MA",1,1,811,0.0
+"Manhattan, KS",1,1,731,0.0
+"Lawrence, KS",1,1,677,0.0
+"Bay City, MI",1,1,537,0.0
+"Bremerton-Silverdale-Port Orchard, WA",1,1,2148,0.0
+"Vineland, NJ",1,1,534,1.0
+"Albany, OR",1,1,2137,0.0
+"Sheboygan, WI",1,1,595,0.0
+"Johnstown, PA",1,1,413,0.0
+Outside a metro area (HI),1,1,4571,0.0
+"Iowa City, IA",1,0,600,1.0
+Outside a metro area (NM),1,0,1154,0.0
+"Fond du Lac, WI",1,0,608,1.0
+"Laredo, TX",1,0,1084,0.0
+"Ithaca, NY",1,0,596,0.0
+"Lawton, OK",1,0,836,0.0
+"Bozeman, MT",1,0,1577,0.0
+"Lake Havasu City-Kingman, AZ",1,0,1732,0.0
+"Monroe, LA",1,0,538,0.0
+"Brunswick-St. Simons, GA",1,0,348,0.0
+"Missoula, MT",1,0,1741,0.0
+"Twin Falls, ID",1,0,1731,1.0
+"Carson City, NV",1,0,1984,1.0
+"Yuba City, CA",1,0,2093,1.0
+Outside a metro area (NE),1,0,862,1.0
+"Hinesville, GA",1,0,295,0.0
+"Mount Vernon-Anacortes, WA",1,0,2133,0.0

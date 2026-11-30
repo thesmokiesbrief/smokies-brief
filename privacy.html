@@ -50,22 +50,24 @@
   <p class="kicker">Privacy</p>
   <h1>Your privacy on The Smokies Brief</h1>
   <p class="lede">Short version: we only collect your email if you sign up, we use it only to send what you asked for, and we never sell it. There are no ads, no accounts and no tracking scripts on this site.</p>
-  <p class="upd-d">Last updated November 17, 2026</p>
+  <p class="upd-d">Last updated November 30, 2026</p>
 
   <h2>Who we are</h2>
   <p>The Smokies Brief is published by The Smokies Brief by Weak Things, LLC, PO Box 115, Alcoa, TN 37701. Questions about this page: <a href="mailto:hello@thesmokiesbrief.com">hello@thesmokiesbrief.com</a>.</p>
 
   <h2>Emails you sign up for</h2>
   <ul>
-    <li>When you sign up for the Monday Brief or big weekend alerts, your email address is stored by <a href="https://kit.com/privacy" target="_blank" rel="noopener">Kit</a>, the service that sends our emails.</li>
-    <li>We use it only to send the emails you chose. We don't sell, rent or share it with anyone else.</li>
-    <li>Like most email services, Kit records whether an email was opened and which links were clicked. We look at those totals to see what's useful.</li>
+    <li>When you sign up for the Monday Brief, big weekend alerts or Cabin Watch, we save your email address and the choices you made in <a href="https://www.gohighlevel.com/privacy-policy" target="_blank" rel="noopener">HighLevel</a>, the service that sends our emails. For Cabin Watch that's your cabin's town, plus your home ZIP code and who looks after your cabin if you tell us.</li>
+    <li>We use it to send what you chose, plus an occasional note from our publisher's own businesses, <a href="https://againstay.com" target="_blank" rel="noopener">Againstay</a> (cabin care) and <a href="https://thehostbuilder.com" target="_blank" rel="noopener">The Host Builder</a> (booking websites). We don't sell, rent or share your information with anyone else.</li>
+    <li>Links in our emails pass through join.thesmokiesbrief.com on the way, so we can see which links get clicked. If you click a link about Againstay or The Host Builder, that business may reach out to you once by email. HighLevel also records whether an email was opened.</li>
+    <li>Unsubscribing stops every Smokies Brief email at once.</li>
   </ul>
 
   <h2>Using the site</h2>
   <ul>
     <li><strong>No tracking.</strong> We don't use analytics, ad pixels or tracking cookies.</li>
     <li><strong>Power checker.</strong> Addresses you type are looked up with free public geocoders (the U.S. Census, with Photon as a backup) to place them on the map. This site doesn't save them.</li>
+    <li><strong>Owner map.</strong> ZIP codes you type into the map are looked up in a file on this site. Nothing is sent to us unless you sign up.</li>
     <li><strong>Checklists.</strong> Your checkmarks are saved in a small cookie on your own device. Nothing is sent to us.</li>
     <li><strong>Outside services.</strong> Fonts (Fontshare), maps (OpenFreeMap), chart and map code (jsDelivr, unpkg), park webcam images (National Park Service) and videos (YouTube, privacy-enhanced mode, only after you press play) load from their own servers. Like any website, they can see your IP address.</li>
     <li><strong>Hosting.</strong> The site is hosted on GitHub Pages. GitHub may keep standard server logs, including IP addresses, for security.</li>
@@ -81,10 +83,11 @@
   <section class="unsub" id="unsubscribe">
     <h2>Unsubscribe</h2>
     <p>Every email we send has an <strong>Unsubscribe</strong> link at the bottom. One click and you're off.</p>
-    <p>Can't find it? Enter your email below and we'll remove you from all Smokies Brief emails within a day.</p>
-    <form id="unsubForm" novalidate>
+    <p>Can't find it? Enter your email below and we'll remove you from all Smokies Brief emails right away.</p>
+    <form id="unsubForm" action="https://join.thesmokiesbrief.com/unsub-email" method="post" data-unsub novalidate>
+      <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
       <label class="sr" for="unsubEmail">Email address</label>
-      <input id="unsubEmail" type="email" placeholder="you@example.com" autocomplete="email" required>
+      <input id="unsubEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
       <button class="btn" type="submit">Unsubscribe me</button>
     </form>
     <p class="msg" id="unsubMsg" role="status"></p>
@@ -111,24 +114,7 @@
     </div>
   </div>
 </footer>
-<script src="site-config.js"></script>
-<script>
-(function(){
-  const f = document.getElementById('unsubForm'), msg = document.getElementById('unsubMsg');
-  const cfg = window.SB_CONFIG || {};
-  f.addEventListener('submit', async e => {
-    e.preventDefault();
-    const input = document.getElementById('unsubEmail'), btn = f.querySelector('button'), email = input.value.trim();
-    if (!/^\S+@\S+\.\S+$/.test(email)) { input.focus(); msg.style.color = 'var(--neg)'; msg.textContent = 'Please enter the email address you signed up with.'; return; }
-    btn.disabled = true; msg.style.color = '';
-    try {
-      const fd = new FormData(); fd.append('email_address', email);
-      await fetch('https://app.kit.com/forms/' + cfg.kitUnsubFormId + '/subscriptions', { method: 'POST', body: fd, mode: 'no-cors' });
-      f.reset(); btn.textContent = 'Request received';
-      msg.textContent = "Got it. You'll stop getting Smokies Brief emails within a day.";
-    } catch (err) { btn.disabled = false; msg.style.color = 'var(--neg)'; msg.textContent = "That didn't go through. Use the Unsubscribe link in any of our emails, or try again."; }
-  });
-})();
-</script>
+<script src="signup.js?v=1"></script>
+<script>if (/[?&]unsub=1/.test(location.search)) document.getElementById('unsubMsg').textContent = 'Done. If that address was on any of our lists, it\u2019s off all of them now.';</script>
 </body>
 </html>

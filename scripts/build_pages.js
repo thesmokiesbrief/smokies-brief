@@ -39,9 +39,9 @@ const addDays = (s, n) => { const d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d
 const ext = (href, text, cls = '') => `<a href="${esc(href)}" target="_blank" rel="noopener"${cls ? ` class="${cls}"` : ''}>${text}</a>`;
 
 const BRAND_SVG = '<svg class="bm" viewBox="0 0 64 56" aria-hidden="true"><path d="M6 10 H10 V48 a3 3 0 0 1 -6 0 V12 a2 2 0 0 1 2 -2 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="10" y="4" width="50" height="47" rx="3" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M17 22.5 L26 14 L35 22.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 21 V30 H32.5 V21" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="24.2" y="24.5" width="3.6" height="5.5" fill="currentColor"/><rect x="39" y="14" width="15" height="3" rx="1.5" fill="currentColor"/><rect x="39" y="20.5" width="15" height="3" rx="1.5" fill="currentColor"/><rect x="39" y="27" width="15" height="3" rx="1.5" fill="currentColor"/><rect x="17" y="35" width="37" height="3" rx="1.5" fill="currentColor"/><rect x="17" y="41.5" width="37" height="3" rx="1.5" fill="currentColor"/></svg>';
-const NAV = [['rules/', 'STR rules'], ['market/', 'Market report'], ['big-weekends/', 'Big weekends'], ['brief/', 'Weekly archive']];
+const NAV = [['owners/', 'Owner map'], ['rules/', 'STR rules'], ['market/', 'Market report'], ['big-weekends/', 'Big weekends'], ['brief/', 'Weekly archive']];
 
-function page({ file, title, desc, crumbs, body, ld = [] }) {
+function page({ file, title, desc, crumbs, body, ld = [], image = 'img/share-card.jpg', imageAlt = 'The Smokies Brief: Smokies cabin news, every morning', head = '', scripts = '' }) {
   const url = SITE + file.replace(/index\.html$/, '');
   const bc = { '@type': 'BreadcrumbList', itemListElement: [['The Smokies Brief', SITE], ...crumbs].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: u.startsWith('http') ? u : SITE + u })) };
   const graph = { '@context': 'https://schema.org', '@graph': [{ '@type': 'WebPage', '@id': url, url, name: title, description: desc, inLanguage: 'en-US', isPartOf: { '@id': SITE + '#website' }, publisher: { '@id': SITE + '#org' } }, bc, ...ld] };
@@ -62,17 +62,19 @@ function page({ file, title, desc, crumbs, body, ld = [] }) {
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}img/share-card.jpg">
+<meta property="og:image" content="${SITE}${image}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Smokies Brief: Smokies cabin news, every morning">
+<meta property="og:image:alt" content="${esc(imageAlt)}">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${SITE}${image}">
 <script type="application/ld+json">${JSON.stringify(graph)}</script>
 <link rel="preconnect" href="https://api.fontshare.com">
 <link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/pages.css">
+${head}
 </head>
 <body>
 <header class="masthead" style="position:static"><div class="wrap mast-in"><a href="/" class="wordmark wordmark-sm" aria-label="The Smokies Brief home"><span class="brand">${BRAND_SVG}<span class="bt">The Smokies Brief</span></span></a><nav class="pg-nav" aria-label="Guides">${NAV.map(([h, t]) => `<a href="/${h}"${h === cur ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav></div></header>
@@ -86,9 +88,10 @@ ${body}
 </main>
 <footer class="pg-foot"><div class="wrap pg-foot-in">
   <div class="foot-social pg-social"><span>Follow the Brief</span><a href="https://www.facebook.com/thesmokiesbrief" target="_blank" rel="noopener" aria-label="The Smokies Brief on Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a></div>
-  <nav aria-label="More from the Brief"><a href="/">Today's Brief</a>${NAV.map(([h, t]) => `<a href="/${h}">${t}</a>`).join('')}<a href="/checklists.html">Seasonal checklists</a><a href="/privacy.html">Privacy</a></nav>
+  <nav aria-label="More from the Brief"><a href="/">Today's Brief</a>${NAV.map(([h, t]) => `<a href="/${h}">${t}</a>`).join('')}<a href="/cabin-watch/">Cabin Watch</a><a href="/checklists.html">Seasonal checklists</a><a href="/privacy.html">Privacy</a></nav>
   <p>Independent news for Smoky Mountain cabin owners and investors. Published by The Smokies Brief by Weak Things, LLC. Market data provided by Zillow Group. Mortgage rate: Freddie Mac. Nightly rates: AirROI.</p>
 </div></footer>
+${scripts}
 </body>
 </html>
 `;
@@ -317,6 +320,9 @@ ${mb ? `<section class="pg-sec"><h2>Market</h2><p>Typical higher-priced home val
   weeks.forEach(w => written.includes(`brief/${w}.html`) || written.push(`brief/${w}.html`));
   out('brief/index.html', page({ file: 'brief/index.html', title: 'The Smokies Brief weekly archive', desc: 'Every week of The Smokies Brief: Smoky Mountain cabin owner news, Rules Watch, big weekends and market numbers.', crumbs: [['Weekly archive', 'brief/']], body: `<header class="pg-head"><p class="kicker">Weekly archive</p><h1>The Smokies Brief, every week</h1><p class="pg-lede">News, rules and numbers for Smoky Mountain cabin owners, saved one week at a time.</p></header><section class="pg-sec"><ul class="pg-links">${weeks.map(w => `<li><a href="/brief/${w}.html"><b>Week of ${esc(ymd(w))}</b><span>${w === wk ? 'This week, updated every morning' : 'Saved'}</span></a></li>`).join('')}</ul></section>` }));
 }
+
+// ---------- owner map and Cabin Watch (scripts/build_owners.js) ----------
+try { require('./build_owners.js')({ page, out, esc, SITE, root, TODAY }); } catch (e) { console.log('Owner pages failed: ' + e.message); }
 
 // ---------- sitemap ----------
 {
