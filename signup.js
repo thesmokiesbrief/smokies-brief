@@ -29,6 +29,10 @@
     if (!m) { m = document.createElement('p'); m.className = 'sub-msg'; m.setAttribute('role', 'status'); f.appendChild(m); }
     m.textContent = text; m.className = m.className.replace(/\s*(ok|err)\b/g, '') + (cls ? ' ' + cls : '');
   }
+  // A ?src= on the landing URL (postcard, Host Builder, Againstay) wins over the form's own source for this visit.
+  const SRC_RE = /^[a-z0-9-]{2,40}$/;
+  try { const q = new URLSearchParams(location.search).get('src'); if (q && SRC_RE.test(q)) sessionStorage.setItem('sb_src', q); } catch (e) {}
+  function visitSrc() { try { const v = sessionStorage.getItem('sb_src'); return v && SRC_RE.test(v) ? v : ''; } catch (e) { return ''; } }
   document.querySelectorAll('form[data-signup]').forEach(f => {
     const zip = f.querySelector('input[name=zip]');
     if (zip) zip.addEventListener('input', () => { zip.value = zip.value.replace(/\D/g, '').slice(0, 5); });
@@ -43,7 +47,7 @@
       if (lists.includes('watch') && !towns.length) { setMsg(f, 'Pick the town your cabin is in.', 'err'); return; }
       const btn = f.querySelector('button[type=submit], button:not([type])'), label = btn ? btn.textContent : '';
       if (btn) { btn.disabled = true; btn.textContent = 'Signing you up\u2026'; }
-      const body = { email, lists, towns, care: fd.get('care') || '', zip: '', src: fd.get('src') || 'site', website: fd.get('website') || '' };
+      const body = { email, lists, towns, care: fd.get('care') || '', zip: '', src: visitSrc() || fd.get('src') || 'site', website: fd.get('website') || '' };
       const z = String(fd.get('zip') || '').trim();
       if (/^\d{5}$/.test(z)) Object.assign(body, { zip: z }, await zipInfo(z));
       try {
