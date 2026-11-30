@@ -74,8 +74,8 @@ function page({ file, title, desc, crumbs, body, ld = [], image = 'img/share-car
 <script type="application/ld+json">${JSON.stringify(graph)}</script>
 <link rel="preconnect" href="https://api.fontshare.com">
 <link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css">
-<link rel="stylesheet" href="/pages.css">
+<link rel="stylesheet" href="/styles.css?v=20261130a">
+<link rel="stylesheet" href="/pages.css?v=20261130a">
 ${head}
 </head>
 <body>

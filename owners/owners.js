@@ -155,11 +155,11 @@
       const pct = Math.round(closer / tot * 100);
       const bits = [here];
       if (met) bits.push(`<b>${fmt(met[1])}</b> ${met[1] === 1 ? 'is' : 'are'} in the ${metroShort(met[0])} area`);
-      let h = `<p class="zb-big"><b>${fmt(mi)} miles</b> from Pigeon Forge${NO_DRIVE.includes(st) ? ' in a straight line.' : mi < 60 ? '.' : `, ${hours(mi)} by car.`}</p>`;
+      let h = `<p class="zb-big"><b>${fmt(mi)} mile${mi === 1 ? '' : 's'}</b> from Pigeon Forge${NO_DRIVE.includes(st) ? ' in a straight line.' : mi < 60 ? '.' : `, ${hours(mi)} by car.`}</p>`;
       if (st === 'TN') h += `<p>This map only counts owners whose tax mailing address is outside Tennessee, so Tennessee ZIP codes show the distance only.</p>`;
       else {
         h += `<p>${bits.join(', and ')}.</p>`;
-        h += mi < 60 ? `<p>You\u2019re close. Most out-of-state owners aren\u2019t: half are more than 460 miles away.</p>` : `<p>You\u2019re farther from the Smokies than <b>${pct}%</b> of out-of-state owner addresses.</p>`;
+        h += mi < 60 ? `<p>You\u2019re close. Most out-of-state owners aren\u2019t: half are more than 460 miles away.</p>` : pct >= 99 ? `<p>You\u2019re farther from the Smokies than almost every out-of-state owner address.</p>` : `<p>You\u2019re farther from the Smokies than <b>${pct}%</b> of out-of-state owner addresses.</p>`;
       }
       h += `<p class="zb-cta"><a class="btn btn-ember" href="#watch" data-zipfill="${z}">Watch my cabin's town</a></p>`;
       outEl.innerHTML = h;

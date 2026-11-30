@@ -104,8 +104,8 @@ module.exports = function buildOwners({ page, out, esc, SITE, root, TODAY }) {
   <form class="zb-form" data-zipbox><label class="sr" for="zbZip-${src}">Home ZIP code</label><input id="zbZip-${src}" name="zip" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" placeholder="Home ZIP" autocomplete="postal-code"><button class="btn" type="submit">Show me</button></form>
   <div class="zb-out" aria-live="polite"></div></div>
 </section>`;
-  const scripts = '<script src="/owners/d3.min.js" defer></script><script src="/owners/owners.js?v=1" defer></script><script src="/share.js?v=1" defer></script><script src="/signup.js?v=1" defer></script>';
-  const head = '<link rel="stylesheet" href="/owners/owners.css?v=1">';
+  const scripts = '<script src="/owners/d3.min.js" defer></script><script src="/owners/owners.js?v=3" defer></script><script src="/share.js?v=3" defer></script><script src="/signup.js?v=3" defer></script>';
+  const head = '<link rel="stylesheet" href="/owners/owners.css?v=3">';
 
   // ---------- /owners/ ----------
   const B = S.buckets_cab, yrs = S.years_cab;

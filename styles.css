@@ -1017,3 +1017,4 @@ button,input,select{font:inherit;color:inherit}
 .free-tools>*,.foot-in>*{min-width:0}
 @media (max-width:360px){.tool{padding:var(--s3)}.foot-guides{gap:var(--s2) var(--s4)}}
 @media (max-width:400px){.topbar-guides{flex-wrap:wrap;row-gap:.35rem;white-space:normal}}
+@media (max-width:360px){.sl-form{grid-template-columns:1fr}.sl-form>*{min-width:0}}
