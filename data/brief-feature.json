@@ -1,10 +1,10 @@
 {
   "_note": "Optional feature story at the top of the Monday Brief (scripts/send_weekly.js). Shown only on Mondays between from and to (YYYY-MM-DD). Leave from/to empty to turn it off.",
-  "from": "",
-  "to": "",
+  "from": "2026-12-07",
+  "to": "2026-12-07",
   "kicker": "New on the Brief",
   "title": "Where Smokies cabin owners live",
-  "text": "About 7 in 10 owners of likely rental cabins here live in another state, and half of them are more than 460 miles away. See the map, look up your ZIP code, and find out how far you are from your cabin.",
+  "text": "About 7 in 10 owner mailing addresses for likely rental cabins here are in another state, and half of those are more than 490 miles away. See the map, look up your ZIP code, and find out how far you are from your cabin.",
   "url": "https://thesmokiesbrief.com/owners/?src=brief",
   "link_text": "See the owner map"
 }
