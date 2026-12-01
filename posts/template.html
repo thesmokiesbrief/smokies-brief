@@ -77,7 +77,7 @@
     const fri = new Date(today); fri.setDate(fri.getDate() + ((5 - fri.getDay() + 7) % 7)); const sun = new Date(fri); sun.setDate(sun.getDate() + 2);
     const ev = K.events.filter(e => e.c !== 'meet' && day(e.e||e.d) >= fri && day(e.d) <= sun).slice(0,3);
     const run = K.spans.filter(s => day(s.s) <= sun && day(s.e) >= fri);
-    html = frame('cabin', `This weekend · ${MON[fri.getMonth()]} ${fri.getDate()}–${sun.getDate()}`, 'What’s happening in the Smokies', `<div class="rows">${ev.map(e=>{const d=day(e.d);return `<div class="row"><p class="d">${WD[d.getDay()]}<small>${MON[d.getMonth()]} ${d.getDate()}</small></p><p class="t">${strip(e.t)}<small>${e.p}</small></p></div>`}).join('')}</div><p class="note"><b>Also running:</b> ${run.map(s=>s.sh||s.t).join(' · ')}</p>`);
+    html = frame('cabin', `This weekend · ${MON[fri.getMonth()]} ${fri.getDate()}–${sun.getDate()}`, 'What’s happening in the Smokies', `<div class="rows">${ev.map(e=>{const d=day(e.d), x=e.e?day(e.e):d;return `<div class="row"><p class="d">${d < fri ? `Now<small>thru ${MON[x.getMonth()]} ${x.getDate()}</small>` : `${WD[d.getDay()]}<small>${MON[d.getMonth()]} ${d.getDate()}</small>`}</p><p class="t">${strip(e.t)}<small>${e.p}</small></p></div>`}).join('')}</div><p class="note"><b>Also running:</b> ${run.map(s=>s.sh||s.t).join(' · ')}</p>`);
   } else if (t === 'busy'){
     const ev = K.events.filter(e => e.c==='big' && day(e.e||e.d) >= today).slice(0,5);
     html = frame('interior', 'Busy dates ahead', 'Price these dates before they book', `<div class="rows">${ev.map(e=>`<div class="row"><p class="d">${range(e)}</p><p class="t">${strip(e.t)}<small>${e.p}</small></p></div>`).join('')}</div>`);
@@ -91,6 +91,17 @@
   } else if (t === 'market'){
     const DM = window.DATA, g = DM.heat.values[DM.heat.values.length-1], mos = DM.mos.values[DM.mos.values.length-1]; const a = Math.PI * (1 - g/100); const x = 210 + 170*Math.cos(a), y = 220 - 170*Math.sin(a);
     html = frame('development', 'Monthly market check', `It’s ${g < 45 ? 'a buyer’s' : g > 55 ? 'a seller’s' : 'a balanced'} market in Sevier County`, `<div class="gauge"><svg viewBox="0 0 420 250"><path d="M40 220 A170 170 0 0 1 380 220" fill="none" stroke="#ECE5D8" stroke-width="36" stroke-linecap="round"/><path d="M40 220 A170 170 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="#B9572B" stroke-width="36" stroke-linecap="round"/><text x="210" y="205" text-anchor="middle" font-family="Zodiak" font-size="96" fill="#1D2420">${g}</text><text x="210" y="244" text-anchor="middle" font-family="Satoshi" font-weight="700" font-size="22" fill="#7A817B">OUT OF 100</text></svg><div><p class="big" style="font-size:56px">${mos} months</p><p class="sub">of homes for sale at today’s pace. Under 6 favors sellers; over 6 favors buyers.</p></div></div>`, 'Data Provided by Zillow Group (market heat index and inventory)');
+  } else if (t === 'alert'){
+    // Alert cards from scripts/facebook_post.js. The script escapes all text before it gets here.
+    // a = {img, kick, h1, rows:[[tag, text, small, tone]], note, credit}; tone 'ok' = green tag, 'warn' = gold tag.
+    const A = JSON.parse(q.get('a') || '{}');
+    const tone = x => x === 'ok' ? ' ok' : x === 'warn' ? '" style="background:rgba(201,166,90,.22);color:#7A6127' : '';
+    const rows = (A.rows||[]).map(r=>`<div class="row" style="grid-template-columns:${A.tagw||200}px 1fr"><p><span class="tag${tone(r[3])}">${r[0]}</span></p><p class="t" style="font-weight:600;font-size:31px">${r[1]}${r[2] ? `<small>${r[2]}</small>` : ''}</p></div>`).join('');
+    html = frame(A.img || 'winter', A.kick || 'Smokies alert', A.h1 || '', `<div class="rows">${rows}</div>${A.note ? `<p class="note">${A.note}</p>` : ''}`, A.credit);
+    document.getElementById('post').innerHTML = html;
+    document.querySelector('.kick i').style.background = '#F08A5D';
+    document.fonts.ready.then(()=> setTimeout(()=> document.body.dataset.ready = '1', 300));
+    return;
   }
   document.getElementById('post').innerHTML = html;
   document.fonts.ready.then(()=> setTimeout(()=> document.body.dataset.ready = '1', 300));

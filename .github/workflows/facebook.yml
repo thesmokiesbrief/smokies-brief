@@ -1,0 +1,52 @@
+# Posts to The Smokies Brief Facebook Page through HighLevel's Social Planner. No AI. See scripts/facebook_post.js.
+#   Daily post from 6:25 a.m. Eastern: Mon this week · Tue park roads · Wed rates · Thu busy dates · Fri this weekend · 1st Sat market
+#   Alert posts 6 a.m.–10 p.m. Eastern, one a day at most: hard freeze, big power outage, rental item on a city or county agenda
+# Checks every 15 minutes. Most runs find nothing due and finish in seconds; the browser is only set up when a card is due.
+# Public posts only go out when the repo variable FB_LIVE is "yes". A failed post fails the job, and GitHub emails the failure.
+name: Facebook posts
+
+on:
+  schedule:
+    - cron: "11,26,41,56 * * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check = list connected accounts · draft = HighLevel draft only · live = post publicly"
+        default: check
+        type: choice
+        options: [check, draft, live]
+      force:
+        description: "Build this card now (week, weekend, busy, roads, rates, market, freeze, outage, rules). Blank = normal schedule."
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: facebook
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SB_ADMIN_KEY: ${{ secrets.SB_ADMIN_KEY }}
+      FB_LIVE: ${{ vars.FB_LIVE }}
+      FB_MODE: ${{ github.event_name == 'schedule' && 'live' || inputs.mode }}
+      FB_FORCE: ${{ github.event_name == 'schedule' && '' || inputs.force }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: What's due
+        id: plan
+        run: node scripts/facebook_post.js plan
+      - name: Set up the card renderer
+        if: steps.plan.outputs.need == '1'
+        run: npm i --no-save --no-audit --no-fund playwright@1 && npx playwright install --with-deps chromium
+      - name: Draw and post
+        if: steps.plan.outputs.need == '1'
+        run: node scripts/facebook_post.js post
