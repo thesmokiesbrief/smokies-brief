@@ -69,7 +69,7 @@ jobs:
         run: |
           git config user.name "smokies-brief-bot"
           git config user.email "bot@thesmokiesbrief.com"
-          git add content.js data.js index.html sitemap.xml rules market big-weekends brief data/pages-lastmod.json data/rules.json data/events.json data/attractions.json data/big-weekends.json data/big-weekends.ics data/alerts-sent.json data/unsub-done.json
+          git add content.js data.js index.html sitemap.xml rules market big-weekends brief data/pages-lastmod.json data/pages-hash.json data/rules.json data/events.json data/attractions.json data/big-weekends.json data/big-weekends.ics data/alerts-sent.json data/unsub-done.json
           git commit -m "Daily feeds for $(date +%F)" || echo "No changes"
           git pull --rebase -X theirs origin main
           git push
