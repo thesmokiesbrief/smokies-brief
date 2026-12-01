@@ -1,0 +1,172 @@
+{
+ "sources": {
+  "airbnb": {
+   "ok": "2026-12-01",
+   "n": 6
+  },
+  "vrbo": {
+   "ok": "2026-12-01",
+   "n": 4
+  },
+  "hospitable": {
+   "ok": "2026-12-01",
+   "n": 10
+  }
+ },
+ "items": [
+  {
+   "p": "hospitable",
+   "t": "Guest Damage Insurance goes worldwide, plus owner payment and Knowledge Hub upgrades!",
+   "d": "2026-11-27",
+   "u": "https://community.hospitable.com/product-updates-3/guest-damage-insurance-goes-worldwide-plus-owner-payment-and-knowledge-hub-upgrades-november-27-2026-2683",
+   "s": "You can now add Guest Damage Insurance to properties in every country! We’ve also made it easier to split pass-through taxes with owners and pay your team from an owner’s bank account, plus updates to the Knowledge Hub,…",
+   "tag": "Protection",
+   "seen": "2026-12-01"
+  },
+  {
+   "p": "hospitable",
+   "t": "Guest Damage Insurance expands, plus security and Guest Portal upgrades!",
+   "d": "2026-11-20",
+   "u": "https://community.hospitable.com/product-updates-3/guest-damage-insurance-expands-plus-security-and-guest-portal-upgrades-november-20-2026-2653",
+   "s": "You can now add Guest Damage Insurance to properties in the United Kingdom, Australia, and Canada, alongside the United States!",
+   "tag": "Protection",
+   "seen": "2026-12-01"
+  },
+  {
+   "p": "hospitable",
+   "t": "Find Hospitable in Claude and Airbnb mobile discounts!",
+   "d": "2026-11-13",
+   "u": "https://community.hospitable.com/product-updates-3/find-hospitable-in-claude-and-airbnb-mobile-discounts-november-13-2026-2614",
+   "s": "You can now find and install Hospitable right from the Claude directory, and turn on Airbnb’s Mobile discount without leaving Hospitable!",
+   "tag": "New tools",
+   "seen": "2026-12-01"
+  },
+  {
+   "p": "hospitable",
+   "t": "Meet Hospitable Protect and more accurate Booking.com payouts!",
+   "d": "2026-11-06",
+   "u": "https://community.hospitable.com/product-updates-3/meet-hospitable-protect-and-more-accurate-booking-com-payouts-november-6-2026-2574",
+   "s": "We’ve brought your property protection tools together in one place with Hospitable Protect, from security deposits to guest damage insurance!",
+   "tag": "Protection",
+   "seen": "2026-12-01"
+  },
+  {
+   "p": "airbnb",
+   "t": "House rules: Answering your questions about why and how we’re making these changes",
+   "d": "2026-11-04",
+   "u": "https://communitycenter.airbnb.com/forum/ae26c59b-17b5-4904-af06-3212bff8d693/post/9e7ae682-1eda-4857-b656-1d7c12f021bf",
+   "s": "Since we announced changes to house rules on October 20, we’ve heard from many hosts. Some of you are concerned about losing control over the rules you set for your home. We understand why.",
+   "tag": "Policy",
+   "seen": "2026-12-01"
+  },
+  {
+   "p": "hospitable",
+   "t": "Pay your team with credit cards and updates to Airbnb discounts!",
+   "d": "2026-10-30",
+   "u": "https://community.hospitable.com/product-updates-3/pay-your-team-with-credit-cards-and-updates-to-airbnb-discounts-october-30-2026-2528",
+   "s": "You can now use your credit card for Hospitable Tasks payments, from paying your cleaners to reimbursing inventory purchases, and earn card rewards along the way!",
+   "tag": "Fees and pay",
+   "seen": "2026-12-01"
+  },
+  {
+   "p": "vrbo",
+   "t": "How Vrbo is Elevating Quality and Visibility for Partners",
+   "d": "2026-10-28",
+   "u": "https://partner.expediagroup.com/en-us/resources/blog/how-vrbo-is-elevating-quality-and-visibility-for-partners",
+   "s": "Discover new tools and metrics that elevate the Vrbo hosting experience. Learn how partners can refine offerings, ensure properties get the attention they deserve, and more.",
+   "tag": "Policy",
+   "seen": "2026-12-01"
+  },
+  {
+   "p": "hospitable",
+   "t": "Navigate easier with an upgraded Calendar and new MCP capabilities!",
+   "d": "2026-10-23",
+   "u": "https://community.hospitable.com/product-updates-3/navigate-easier-with-an-upgraded-calendar-and-new-mcp-capabilities-october-23-2026-2483",
+   "s": "We have rolled out a brand new version of the Calendar that is smoother, quicker, and easier to navigate, especially if you have a larger portfolio of properties!",
+   "tag": "New tools",
+   "seen": "2026-12-01"
+  },
+  {
+   "p": "airbnb",
+   "t": "Important changes to house rules",
+   "d": "2026-10-20",
+   "u": "https://communitycenter.airbnb.com/forum/ae26c59b-17b5-4904-af06-3212bff8d693/post/c8e08042-b72c-474b-8fd6-22acba6585a4",
+   "s": "House rules help guests understand your expectations. Starting today, we’re making house rules easier for you to set and for guests to read and follow.",
+   "tag": "Policy",
+   "seen": "2026-12-01"
+  },
+  {
+   "p": "hospitable",
+   "t": "Manage all of your booking channels and owner relations more easily!",
+   "d": "2026-10-16",
+   "u": "https://community.hospitable.com/product-updates-3/manage-all-of-your-booking-channels-and-owner-relations-more-easily-october-16-2026-2439",
+   "s": "We’ve made some great improvements to help you manage all the different channels you’re listed on! We also made it easier to manage your owner relations and gave you more capabilities when using our MCP and API!",
+   "tag": "New tools",
+   "seen": "2026-12-01"
+  },
+  {
+   "p": "hospitable",
+   "t": "Guest Portal updates to help guests access your property at check-in!",
+   "d": "2026-10-09",
+   "u": "https://community.hospitable.com/product-updates-3/guest-portal-updates-to-help-guests-access-your-property-at-check-in-october-9-2026-2418",
+   "s": "We’ve made some exciting improvements to help guests easily access your property straight from their Guest Portal! You’ll also see more control when managing your owner statements and calendar rulesets.",
+   "tag": "New tools",
+   "seen": "2026-12-01"
+  },
+  {
+   "p": "hospitable",
+   "t": "Seamless tasks with backup teammates and Inbox improvements!",
+   "d": "2026-10-02",
+   "u": "https://community.hospitable.com/product-updates-3/seamless-tasks-with-backup-teammates-and-inbox-improvements-october-2-2026-2377",
+   "s": "We have lots of updates this week, helping you effortlessly manage your turnovers and improve your guest experience through the Inbox and Guest Portal!",
+   "tag": "New tools",
+   "seen": "2026-12-01"
+  },
+  {
+   "p": "airbnb",
+   "t": "New tools to host smarter, not harder",
+   "d": "2026-09-30",
+   "u": "https://communitycenter.airbnb.com/forum/ae26c59b-17b5-4904-af06-3212bff8d693/post/bGVnYWN5X2Nj_2302478",
+   "s": "Airbnb announced new tools to help you price dynamically, grow your earnings, and manage multiple listings. Plus, now you can easily create interactive 3D floor plans to let guests explore your home before booking.",
+   "tag": "New tools",
+   "seen": "2026-12-01"
+  },
+  {
+   "p": "vrbo",
+   "t": "Vacation Rental Partners: Vrbo Feature Launches in Fall 2026",
+   "d": "2026-09-01",
+   "u": "https://partner.expediagroup.com/en-us/resources/blog/vrbo-feature-launches-2026",
+   "s": "Discover the latest Vrbo and Escapia features — from sponsored listings and dynamic pricing tools to streamlined guest communication and simplified payments.",
+   "tag": "New tools",
+   "seen": "2026-12-01"
+  },
+  {
+   "p": "vrbo",
+   "t": "Vrbo Sponsored Listings: Fill calendar gaps faster",
+   "d": "2026-08-06",
+   "u": "https://partner.expediagroup.com/en-us/resources/blog/top-of-search-top-of-mind-guide-to-vrbo-sponsored-listings",
+   "s": "Learn how Vrbo Sponsored Listings can boost visibility, fill calendar gaps, and help drive bookings with a pay-per-booked-night model",
+   "tag": "New tools",
+   "seen": "2026-12-01"
+  },
+  {
+   "p": "airbnb",
+   "t": "Simplifying service fees on Airbnb",
+   "d": "2026-07-07",
+   "u": "https://communitycenter.airbnb.com/forum/ae26c59b-17b5-4904-af06-3212bff8d693/post/bGVnYWN5X2Nj_2269326",
+   "s": "Today, hosts and guests both pay service fees. As a result, you set one price but your guests see a higher price that includes their service fee. Many hosts tell us this makes pricing difficult.",
+   "tag": "Fees and pay",
+   "seen": "2026-12-01"
+  },
+  {
+   "p": "hospitable",
+   "t": "Connect with top-rated managers and submit damage claims effortlessly!",
+   "d": "2026-04-17",
+   "u": "https://community.hospitable.com/product-updates-3/connect-with-top-rated-managers-and-submit-damage-claims-effortlessly-april-17-2026-1499",
+   "s": "This week we introduced the Property Manager Marketplace, a features designed to connect quality homeowners with top-performing managers in their area!",
+   "tag": "Protection",
+   "seen": "2026-12-01"
+  }
+ ],
+ "updated": "2026-12-01T13:57:35.587Z"
+}

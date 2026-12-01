@@ -5,6 +5,7 @@
 #   data/events.json       – Smokies events for partner sites
 #   data/attractions.json  – guest-facing Dollywood seasons, deals, tips and attraction cards
 #   data/big-weekends.*    – alert dates 30 days before each big weekend, plus a calendar feed
+#   data/platforms.json    – Platform Watch: Airbnb, Vrbo and Hospitable host updates (platforms/ page + homepage block)
 # Then emails any alert that's due: through HighLevel when the repo variable MAIL_PROVIDER is "hl", otherwise Kit.
 # Expired items drop off automatically. The 15-minute power job redeploys Pages, so changes go live within 15 minutes.
 # GitHub Pages serves both files with CORS open (Access-Control-Allow-Origin: *).
@@ -49,6 +50,8 @@ jobs:
           node scripts/build_alerts.js
       - name: Newest from host podcasts (public RSS feeds)
         run: node scripts/build_podcasts.js || echo "Podcast list failed; keeping yesterday's episodes."
+      - name: Platform Watch (Airbnb, Vrbo and Hospitable update pages)
+        run: node scripts/build_platforms.js || echo "Platform Watch failed; keeping yesterday's updates."
       - name: Guide pages and sitemap (rules, market report, big weekends, weekly archive)
         run: node scripts/build_pages.js || echo "Guide pages failed; keeping yesterday's pages."
       - name: Tag new sign-ups in Kit (skipped once MAIL_PROVIDER is hl)
@@ -69,7 +72,9 @@ jobs:
         run: |
           git config user.name "smokies-brief-bot"
           git config user.email "bot@thesmokiesbrief.com"
-          git add content.js data.js index.html sitemap.xml rules market big-weekends brief data/pages-lastmod.json data/pages-hash.json data/rules.json data/events.json data/attractions.json data/big-weekends.json data/big-weekends.ics data/alerts-sent.json data/unsub-done.json
+          git add content.js data.js index.html sitemap.xml rules market big-weekends brief data/pages-lastmod.json data/pages-hash.json data/platforms.json platforms hiring owners cabin-watch data/rules.json data/events.json data/attractions.json data/big-weekends.json data/big-weekends.ics data/alerts-sent.json data/unsub-done.json
           git commit -m "Daily feeds for $(date +%F)" || echo "No changes"
-          git pull --rebase -X theirs origin main
+          git pull --rebase --autostash -X theirs origin main
           git push
+      - name: Platform Watch sources still readable (fails, and GitHub emails you, if one goes quiet for 3 days)
+        run: node scripts/build_platforms.js --check

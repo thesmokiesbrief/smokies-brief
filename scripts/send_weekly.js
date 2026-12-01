@@ -59,6 +59,13 @@ try {
   const recent = (H.items || []).filter(x => x.d >= addDays(today, -7) && x.d <= today);
   heads = [...(H.top || []).map(u => recent.find(x => x.u === u)).filter(Boolean), ...recent].filter((x, i, a) => a.indexOf(x) === i).slice(0, 5);
 } catch (e) { console.log('No headlines file; skipping that section.'); }
+// Platform Watch (scripts/build_platforms.js): Airbnb, Vrbo and Hospitable updates from the last week
+let plats = [];
+try {
+  const P = JSON.parse(fs.readFileSync(path.join(root, 'data', 'platforms.json'), 'utf8'));
+  plats = (P.items || []).filter(x => x.d >= addDays(today, -7) && x.d <= today).slice(0, 4);
+} catch (e) { console.log('No Platform Watch file; skipping that section.'); }
+const PNAME = { airbnb: 'Airbnb', vrbo: 'Vrbo', hospitable: 'Hospitable' };
 // "This week" boxes are hand-picked; drop any whose date label has already passed
 const MONS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const past = lbl => { const m = /^([A-Z][a-z]{2}) (\d{1,2})$/.exec(lbl || ''); if (!m || !MONS.includes(m[1])) return false; const y = +today.slice(0, 4), mo = MONS.indexOf(m[1]); let d = `${y}-${String(mo + 1).padStart(2, '0')}-${m[2].padStart(2, '0')}`; if (d > addDays(today, 200)) d = `${y - 1}${d.slice(4)}`; return d < today; };
@@ -73,6 +80,7 @@ const content = `
   ${feature ? `<div style="background:#1F3329;border-radius:12px;padding:18px 20px;margin:8px 0 14px"><p style="${s}margin:0 0 4px;font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:#F2C9A8">${esc(feature.kicker || 'New on the Brief')}</p><p style="${s}margin:0 0 8px;font-size:21px;line-height:1.25;font-family:Georgia,serif;color:#ffffff">${esc(feature.title)}</p><p style="${s}margin:0 0 12px;font-size:15px;line-height:1.55;color:#E8E1D4">${esc(feature.text)}</p>${btn(esc(feature.link_text || 'Read it'), feature.url)}</div>` : ''}
   ${(N.week || []).length ? `<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:separate;border-spacing:0 8px">${N.week.map(w => `<tr><td style="${s}width:92px;padding:10px 12px;background:#1F3329;color:#F2C9A8;font-family:Georgia,serif;font-size:20px;border-radius:10px 0 0 10px;white-space:nowrap">${esc(w[0]).replace(/^([A-Z][a-z])([a-z]) /, '$1&zwnj;$2&nbsp;')}</td><td style="${s}padding:10px 14px;background:#FBF8F2;border:1px solid #DCD3C3;border-left:0;border-radius:0 10px 10px 0;font-size:15px">${esc(w[1])}</td></tr>`).join('')}</table>` : ''}
   ${heads.length ? h2('Top headlines') + ul(heads.map(h => li(`<a href="${esc(h.u)}" style="color:#9A4521">${esc(h.t)}</a> <span style="color:#7A817B">(${esc(h.src)})</span>`))) : ''}
+  ${plats.length ? h2('Platform changes this week') + ul(plats.map(x => li(`<b>${PNAME[x.p] || ''}:</b> <a href="${esc(x.u)}" style="color:#9A4521">${esc(x.t)}</a> <span style="color:#7A817B">(${esc(x.tag)})</span>`))) + `<p style="${s}margin:6px 0 0;font-size:13px"><a href="${SITE}/platforms/" style="color:#9A4521">Every platform update &rarr;</a></p>` : ''}
   ${thisWeek.length ? h2('On the calendar this week') + ul(thisWeek.map(e => li(`<b>${esc(range(e.d, e.e))}</b> &middot; ${e.u ? `<a href="${esc(e.u)}" style="color:#9A4521">${esc(e.t)}</a>` : esc(e.t)}${e.p ? ` <span style="color:#7A817B">(${esc(e.p)})</span>` : ''}`))) : ''}
   ${bigAhead.length ? h2('Big weekends to price now') + ul(bigAhead.map(e => li(`<b>${esc(range(e.d, e.e))}</b> &middot; ${esc(e.t)}`))) : ''}
   ${(N.roads || []).length ? h2('Park roads') + ul([...N.roads, ...(N.roadsSoon ? [N.roadsSoon] : [])].map(r => li(esc(r)))) : ''}

@@ -41,7 +41,7 @@ const ext = (href, text, cls = '') => `<a href="${esc(href)}" target="_blank" re
 const BRAND_SVG = '<svg class="bm" viewBox="0 0 64 56" aria-hidden="true"><path d="M6 10 H10 V48 a3 3 0 0 1 -6 0 V12 a2 2 0 0 1 2 -2 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="10" y="4" width="50" height="47" rx="3" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M17 22.5 L26 14 L35 22.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 21 V30 H32.5 V21" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="24.2" y="24.5" width="3.6" height="5.5" fill="currentColor"/><rect x="39" y="14" width="15" height="3" rx="1.5" fill="currentColor"/><rect x="39" y="20.5" width="15" height="3" rx="1.5" fill="currentColor"/><rect x="39" y="27" width="15" height="3" rx="1.5" fill="currentColor"/><rect x="17" y="35" width="37" height="3" rx="1.5" fill="currentColor"/><rect x="17" y="41.5" width="37" height="3" rx="1.5" fill="currentColor"/></svg>';
 // Plain cross-link to the owner map and Cabin Watch on rules, market, big weekends and Brief pages.
 const OWNER_NOTE = `<aside class="pg-own"><p><b>Far from your cabin?</b> See <a href="/owners/">where Smokies cabin owners live</a>, or get a free email from <a href="/cabin-watch/">Cabin Watch</a> when a freeze, outage or storm hits your town.</p></aside>`;
-const NAV = [['owners/', 'Owner map'], ['rules/', 'STR rules'], ['market/', 'Market report'], ['big-weekends/', 'Big weekends'], ['brief/', 'Weekly archive']];
+const NAV = [['owners/', 'Owner map'], ['rules/', 'STR rules'], ['market/', 'Market report'], ['big-weekends/', 'Big weekends'], ['platforms/', 'Platform Watch'], ['hiring/', 'Hiring help'], ['brief/', 'Weekly archive']];
 
 function page({ file, title, desc, crumbs, body, ld = [], image = 'img/share-card.jpg', imageAlt = 'The Smokies Brief: Smokies cabin news, every morning', head = '', scripts = '' }) {
   const url = SITE + file.replace(/index\.html$/, '');
@@ -74,8 +74,8 @@ function page({ file, title, desc, crumbs, body, ld = [], image = 'img/share-car
 <script type="application/ld+json">${JSON.stringify(graph)}</script>
 <link rel="preconnect" href="https://api.fontshare.com">
 <link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=20261130a">
-<link rel="stylesheet" href="/pages.css?v=20261130a">
+<link rel="stylesheet" href="/styles.css?v=20261201a">
+<link rel="stylesheet" href="/pages.css?v=20261201a">
 ${head}
 </head>
 <body>
@@ -322,6 +322,121 @@ ${mb ? `<section class="pg-sec"><h2>Market</h2><p>Typical higher-priced home val
   const weeks = fs.readdirSync(path.join(root, 'brief')).filter(f => /^\d{4}-\d{2}-\d{2}\.html$/.test(f)).map(f => f.slice(0, 10)).sort().reverse();
   weeks.forEach(w => written.includes(`brief/${w}.html`) || written.push(`brief/${w}.html`));
   out('brief/index.html', page({ file: 'brief/index.html', title: 'The Smokies Brief weekly archive', desc: 'Every week of The Smokies Brief: Smoky Mountain cabin owner news, Rules Watch, big weekends and market numbers.', crumbs: [['Weekly archive', 'brief/']], body: `<header class="pg-head"><p class="kicker">Weekly archive</p><h1>The Smokies Brief, every week</h1><p class="pg-lede">News, rules and numbers for Smoky Mountain cabin owners, saved one week at a time.</p></header><section class="pg-sec"><ul class="pg-links">${weeks.map(w => `<li><a href="/brief/${w}.html"><b>Week of ${esc(ymd(w))}</b><span>${w === wk ? 'This week, updated every morning' : 'Saved'}</span></a></li>`).join('')}</ul></section>` }));
+}
+
+// ---------- Platform Watch (data/platforms.json, from scripts/build_platforms.js) ----------
+{
+  const P = read('data/platforms.json', { items: [] });
+  const NAMES = { airbnb: 'Airbnb', vrbo: 'Vrbo', hospitable: 'Hospitable' };
+  const SRC = { airbnb: ['Airbnb Community Center, Airbnb updates', 'https://communitycenter.airbnb.com/forum/ae26c59b-17b5-4904-af06-3212bff8d693'], vrbo: ['Expedia Group partner blog', 'https://partner.expediagroup.com/en-us/resources/blog'], hospitable: ['Hospitable product updates', 'https://community.hospitable.com/product-updates-3'] };
+  const items = (P.items || []).filter(i => i.d <= TODAY);
+  const tags = [...new Set(items.map(i => i.tag))];
+  const groups = []; for (const i of items) { const k = i.d.slice(0, 7); let g = groups.find(x => x.k === k); if (!g) groups.push(g = { k, list: [] }); g.list.push(i); }
+  const chip = (attr, val, label, on) => `<button type="button" class="pw-chip" data-${attr}="${esc(val)}" aria-pressed="${on ? 'true' : 'false'}">${esc(label)}</button>`;
+  const body = `<header class="pg-head">
+  <p class="kicker">Platform Watch</p>
+  <h1>What's changing on Airbnb, Vrbo and Hospitable</h1>
+  <p class="pg-lede">Policy changes, fees, protection programs and new host tools, straight from each company's own update pages. Each one shows the company's headline and first line, linked to the full post. Checked every morning.</p>
+</header>
+<section class="pg-sec">
+  <div class="pw-filters" role="group" aria-label="Filter updates">
+    <div class="pw-row">${chip('p', 'all', 'All platforms', true)}${Object.entries(NAMES).map(([k, n]) => chip('p', k, n, false)).join('')}</div>
+    <div class="pw-row">${chip('tag', 'all', 'Every kind', true)}${tags.map(t => chip('tag', t, t, false)).join('')}</div>
+  </div>
+  ${groups.length ? groups.map(g => `<div class="pw-month" data-month><h2>${esc(ym(g.k))}</h2><ol class="pw-list">${g.list.map(i => `<li data-p="${i.p}" data-tag="${esc(i.tag)}"><a href="${esc(i.u)}" target="_blank" rel="noopener"><span class="pw-meta"><span class="pw-badge pw-${i.p}">${NAMES[i.p]}</span><span class="pw-tag">${esc(i.tag)}</span><time datetime="${i.d}">${esc(md(i.d))}</time></span><b>${esc(i.t)}</b>${i.s ? `<span class="pw-s">${esc(i.s)}</span>` : ''}</a></li>`).join('')}</ol></div>`).join('') : '<p>No updates collected yet. Check back tomorrow morning.</p>'}
+  <p class="pw-empty" hidden>Nothing matches those filters yet.</p>
+</section>
+<section class="pg-sec">
+  <h2>Where these come from</h2>
+  <ul class="srcs">${Object.entries(SRC).map(([k, [n, u]]) => `<li><b>${NAMES[k]}:</b> ${ext(u, esc(n))}</li>`).join('')}</ul>
+  <p class="pg-note">Headlines and first lines are the companies' own words. Community chatter, awards and travel-trend posts are left out. The Brief has a Hospitable referral link elsewhere on the site; it doesn't decide what shows up here.</p>
+</section>`;
+  const scripts = `<script>
+(function(){var f={p:'all',tag:'all'};var chips=document.querySelectorAll('.pw-chip');
+function run(){var any=false;document.querySelectorAll('.pw-month').forEach(function(m){var n=0;m.querySelectorAll('li').forEach(function(li){var ok=(f.p==='all'||li.dataset.p===f.p)&&(f.tag==='all'||li.dataset.tag===f.tag);li.hidden=!ok;if(ok)n++;});m.hidden=!n;if(n)any=true;});document.querySelector('.pw-empty').hidden=any;}
+chips.forEach(function(c){c.addEventListener('click',function(){var k=c.dataset.p!==undefined?'p':'tag';f[k]=c.dataset[k];document.querySelectorAll('.pw-chip[data-'+k+']').forEach(function(o){o.setAttribute('aria-pressed',o===c?'true':'false');});run();});});})();
+</script>`;
+  out('platforms/index.html', page({ file: 'platforms/index.html', title: 'Platform Watch: Airbnb, Vrbo and Hospitable updates for hosts', desc: 'Policy changes, fees, protection programs and new host tools from Airbnb, Vrbo and Hospitable, collected every morning from each company’s own update pages.', crumbs: [['Platform Watch', 'platforms/']], body, scripts }));
+}
+
+// ---------- Hiring an agent or builder (hand-written guide; no listings, nobody pays to appear) ----------
+{
+  const q = (id, items) => `<ul class="hb-list">${items.map(([b, t], i) => `<li><label><input type="checkbox" data-k="${id}-${i}"><span><b>${b}</b> ${t}</span></label></li>`).join('')}</ul>`;
+  const body = `<header class="pg-head">
+  <p class="kicker">Owner's guide</p>
+  <h1>Hiring a real estate agent or cabin builder in the Smokies</h1>
+  <p class="pg-lede">The Brief doesn't list or recommend agents or builders, and nobody pays to appear here. This page gives you the official lookups, the questions worth asking and the warning signs, so you can vet anyone yourself. Tick the questions as you go; your checks stay on this device.</p>
+</header>
+<section class="pg-sec">
+  <h2>Check a license first</h2>
+  <div class="hb-cards">
+    <div><span>Agents</span><b>Real estate license</b><p>Search the state's ${ext('https://verify.tn.gov/', 'Verify a License')} tool under the Real Estate Commission. It shows license status, the firm they work under and any public discipline.</p></div>
+    <div><span>Agents</span><b>Local Realtors</b><p>The ${ext('https://members.gsmar.org/realtor-directory', 'Great Smoky Mountains Association of REALTORS® directory')} lists local members and their firms.</p></div>
+    <div><span>Builders</span><b>Contractor license</b><p>In Tennessee, a ${ext('https://www.tn.gov/commerce/regboards/contractors.html', 'contractor license')} is required before bidding on a job of $25,000 or more. Check it on ${ext('https://verify.tn.gov/', 'Verify a License')} under the Board for Licensing Contractors.</p></div>
+    <div><span>Builders</span><b>Classification and limit</b><p>Look for a residential classification (BC-A or BC-A/r) or a broader building one. Every license carries a ${ext('https://preprod.tn.gov/commerce/regboards/contractor/how-to-become-a-licensed-contractor.html', 'monetary limit')}; your project should fit under it.</p></div>
+  </div>
+</section>
+<section class="pg-sec">
+  <h2>Questions for an agent</h2>
+  ${q('agent', [
+    ['How many cabins have you sold here in the last two years?', 'Ask for a few addresses or MLS numbers. Cabins sell differently from houses in town.'],
+    ['Can you get the seller\'s actual rental income?', 'Booking statements or tax records from the platform, not a projection or a management company\'s estimate.'],
+    ['Does the rental permit transfer to me?', 'It depends on the area. In Pigeon Forge\'s R-1 zone, it doesn\'t. Check our <a href="/rules/">rules by area</a>.'],
+    ['Is it inside city limits or in the county?', 'The mailing address can say Sevierville or Pigeon Forge when the cabin sits outside the city.'],
+    ['Are there HOA or POA rules on rentals?', 'Some communities limit rentals or charge extra dues. Ask for the documents before you go under contract.'],
+    ['What do the driveway, septic and access look like in winter?', 'Steep drives and old septic systems are the common surprises.'],
+    ['What does the buyer agreement say about your pay?', 'Realtors now ask buyers to sign a ' + ext('https://www.nar.realtor/node/200313', 'written buyer agreement') + ' before touring. Read the compensation line.']
+  ])}
+</section>
+<section class="pg-sec">
+  <h2>Questions for a builder</h2>
+  ${q('builder', [
+    ['What\'s your license number?', 'Then check it yourself, including the monetary limit.'],
+    ['How many cabins have you built on lots like mine?', 'Steep lots, long driveways and retaining walls change the cost. Ask to see one finished cabin and one under way.'],
+    ['Who pulls the building permit?', 'The builder should, in their own name, with the county or city building office for your lot.'],
+    ['Has the lot passed a soil test for septic?', 'Without city sewer, a ' + ext('https://www.tn.gov/environment/permits/water/septic-systems-permits.html', 'state septic permit') + ' comes first, and the soil decides what you can build.'],
+    ['What\'s the draw schedule?', 'Payments should follow finished stages and passed inspections, all in a written contract.'],
+    ['Will you give me lien waivers with each payment?', 'On a rental that isn\'t your main home, subcontractors and suppliers can usually ' + ext('https://www.mechanicslien.com/tennessee', 'file a lien') + ' if they go unpaid, even after you\'ve paid the builder.'],
+    ['What insurance do you carry?', 'Ask for certificates for general liability and workers\' comp.'],
+    ['Can I talk to owners who rent out cabins you built?', 'They\'ll tell you how it held up after a few seasons of guests.']
+  ])}
+</section>
+<section class="pg-sec">
+  <h2>Warning signs</h2>
+  <ul class="hb-flags">
+    <li>No license number, or a name that doesn't match the state record</li>
+    <li>A large cash deposit before any work or paperwork</li>
+    <li>Asking you to pull the permit in your name</li>
+    <li>No written contract, or change orders that are never written down</li>
+    <li>Rental income shown only as a projection, never as statements</li>
+    <li>Pressure to decide before you've checked anything on this page</li>
+  </ul>
+  <button type="button" class="btn btn-sm hb-print">Print these questions</button>
+</section>
+<section class="pg-sec">
+  <h2>Building offices</h2>
+  <ul class="srcs">
+    <li><b>Outside city limits:</b> ${ext('https://www.seviercountytn.gov/government/departments/services/building_inspections.php', 'Sevier County Building Inspections')}</li>
+    <li><b>Gatlinburg:</b> ${ext('https://www.gatlinburgtn.gov/page/codes-and-permits', 'Codes and Permits')}</li>
+    <li><b>Pigeon Forge:</b> ${ext('https://www.cityofpigeonforgetn.gov/226/Building-Department', 'Building Department')}</li>
+    <li><b>Sevierville:</b> ${ext('https://www.seviervilletn.org/240/Building-Development-Information', 'Building and Development')}</li>
+  </ul>
+</section>
+<section class="pg-sec">
+  <h2>Check what you're told</h2>
+  <div class="pg-links-wrap"><ul class="pg-links">
+    <li><a href="/rules/"><b>STR rules by area</b><span>Permits, fees, inspections and whether a permit transfers</span></a></li>
+    <li><a href="/market/"><b>Market report</b><span>Home values, months of supply and nightly rates</span></a></li>
+    <li><a href="/big-weekends/"><b>Big weekends</b><span>The dates that drive a cabin's year</span></a></li>
+    <li><a href="/owners/"><b>Owner map</b><span>Where Smokies cabin owners live</span></a></li>
+  </ul></div>
+</section>`;
+  const scripts = `<script>
+(function(){var K='sb-hiring';var s={};try{s=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+document.querySelectorAll('.hb-list input').forEach(function(b){b.checked=!!s[b.dataset.k];b.addEventListener('change',function(){s[b.dataset.k]=b.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}});});
+var p=document.querySelector('.hb-print');if(p)p.addEventListener('click',function(){window.print()});})();
+</script>`;
+  out('hiring/index.html', page({ file: 'hiring/index.html', title: 'Hiring a real estate agent or cabin builder in the Smokies', desc: 'How to check a Tennessee real estate or contractor license, the questions to ask an agent or cabin builder in Sevier County, and the warning signs to watch for.', crumbs: [['Hiring help', 'hiring/']], body, scripts }));
 }
 
 // ---------- owner map and Cabin Watch (scripts/build_owners.js) ----------

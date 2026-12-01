@@ -1018,3 +1018,6 @@ button,input,select{font:inherit;color:inherit}
 @media (max-width:360px){.tool{padding:var(--s3)}.foot-guides{gap:var(--s2) var(--s4)}}
 @media (max-width:400px){.topbar-guides{flex-wrap:wrap;row-gap:.35rem;white-space:normal}}
 @media (max-width:360px){.sl-form{grid-template-columns:1fr}.sl-form>*{min-width:0}}
+/* Platform Watch homepage block */
+.pw-ico{font-family:var(--font-display);font-size:1rem;font-weight:700;color:#fff}
+.pw-ico.pw-airbnb{background:#B23A48}.pw-ico.pw-vrbo{background:#1F4E8C}.pw-ico.pw-hospitable{background:#6B3FA0}
