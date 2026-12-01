@@ -1132,3 +1132,18 @@ html.sh-open{overflow:hidden}
 @media (max-width:600px){ .shelf-grid,.pub-grid{grid-template-columns:1fr} .hero-acts .btn{flex:1 1 100%} }
 @media (max-width:420px){ .mk-row{grid-template-columns:1fr} }
 .sub p a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sub-form .btn{white-space:nowrap}
+.sub-msg{font-size:var(--text-sm);margin-top:.5rem}
+.pg-sub .sub-msg,.after-copy .sub-msg{color:#F2C9A8}
+/* legibility floor (12px for tags and labels) and contrast fixes */
+.fr-tag{font-size:.75rem}
+.st-b{font-size:.7rem}
+.new-key{font-size:.7rem}
+.al-cat{font-size:.72rem}
+.season span{font-size:.72rem}
+.al-closed .al-cat{color:#93391D}
+.brief60 li::before{color:var(--ember-d)}
+.bwa-form input::placeholder,.inv-form input::placeholder{color:rgba(29,36,32,.62)}
+.bwa-form input::placeholder{color:rgba(244,239,230,.78)}
+.upd{color:#2F5544}
