@@ -1,6 +1,11 @@
 /* Free tools: check-in message builder, share-card maker, calendar button. All client-side, no storage. */
 (function(){
   const K = window.CONTENT; if (!K) return;
+  // Site root, worked out from this script's own address, so links work from any page.
+  const ROOT = ((document.currentScript && document.currentScript.src) || location.href).split('?')[0].replace(/[^/]*$/, '');
+  // After a host copies something, show the short Monday Brief invite that sits next to that tool.
+  const invite = el => { const box = el && el.closest('.tool, .tool-page') && el.closest('.tool, .tool-page').querySelector('[data-after-copy]'); if (box) box.hidden = false; };
+  async function copyText(text, fallbackEl){ try { await navigator.clipboard.writeText(text); return true; } catch(e){ if (fallbackEl){ fallbackEl.focus(); fallbackEl.select(); try { return document.execCommand('copy'); } catch(_){} } return false; } }
   const N = K.now; const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const day = s => new Date(s + 'T12:00:00'); const today = day(K.today);
   const fmt = d => `${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]}, ${MON[d.getMonth()]} ${d.getDate()}`;
@@ -11,52 +16,74 @@
   if (b2 && b1) b2.addEventListener('click', ()=> b1.click());
 
   // ---------- check-in message builder ----------
-  const opts = document.getElementById('ciOpts'), ta = document.getElementById('ciText');
-  function build(){
-    const on = new Set([...opts.querySelectorAll('input:checked')].map(i=>i.value));
+  function message(on, stayUrl){
     const L = ["Hi! We're looking forward to your stay. A few things to know before you head up the mountain:", ''];
     if (on.has('weather')) L.push('Weather: ' + N.weather.slice(0,3).map(w=>`${w[0]} ${w[1]}°, ${w[2].toLowerCase()}`).join(' · ') + '.', '');
     if (on.has('roads')) { L.push('National park roads right now:'); N.roads.slice(0,2).forEach(r=> L.push('• ' + r)); if (N.roadsSoon) L.push('• ' + N.roadsSoon); L.push('Newfound Gap Road can close quickly in snow. Park road line: 865-436-1200, ext. 631.', ''); }
     if (on.has('events')) { const ev = K.events.filter(e=> within(e,7) && e.c!=='meet').slice(0,4); if (ev.length){ L.push('Happening this week:'); ev.forEach(e=> L.push(`• ${fmt(day(e.d))}: ${e.t}`)); L.push(''); } }
     if (on.has('parking')) L.push('Parking anywhere in the national park for more than 15 minutes needs a parking tag: $5 a day or $15 a week. Buy it at a visitor center, or online at recreation.gov and print it (phone screens are not accepted).', '');
     if (on.has('power')) L.push('If the power goes out, call Sevier County Electric at 865-774-6300 and let us know.', '');
+    if (stayUrl) L.push('Your stay page, with events, weather and park updates for your dates (it updates every morning):', stayUrl, '');
     L.push('Message us anytime if you need anything. Enjoy the Smokies!');
-    ta.value = L.join('\n');
+    return L.join('\n');
   }
+  const opts = document.getElementById('ciOpts'), ta = document.getElementById('ciText');
+  function build(){ ta.value = message(new Set([...opts.querySelectorAll('input:checked')].map(i=>i.value))); }
   if (opts && ta){
     opts.addEventListener('change', build); build();
-    document.getElementById('ciCopy').addEventListener('click', async ()=>{
+    const ciCopy = document.getElementById('ciCopy');
+    ciCopy.addEventListener('click', async ()=>{
       const note = document.getElementById('ciNote');
-      try { await navigator.clipboard.writeText(ta.value); note.textContent = 'Copied. Paste it into your guest message.'; }
-      catch(e){ ta.focus(); ta.select(); try { document.execCommand('copy'); note.textContent = 'Copied. Paste it into your guest message.'; } catch(_){ note.textContent = 'Text selected. Press Ctrl+C or Cmd+C to copy.'; } }
+      const ok = await copyText(ta.value, ta);
+      note.textContent = ok ? 'Copied. Paste it into your guest message.' : 'Text selected. Press Ctrl+C or Cmd+C to copy.';
+      invite(ciCopy);
     });
   }
 
-
-  // ---------- guest stay link builder ----------
+  // ---------- guest guide (stay link) builder ----------
   const sf = document.getElementById('slForm');
   if (sf){
     const iso = x => x.toISOString().slice(0,10);
     const ci = new Date(today); ci.setDate(ci.getDate() + ((5 - ci.getDay() + 7) % 7 || 7)); const co = new Date(ci); co.setDate(co.getDate() + 3);
     document.getElementById('slIn').value = iso(ci); document.getElementById('slOut').value = iso(co);
-    const base = () => { const u = new URL('stay.html', location.href); return u.href.split('?')[0]; };
+    const base = () => ROOT + 'stay.html';
+    const modeOf = () => { const m = sf.querySelector('input[name=slMode]:checked'); return m ? m.value : 'stay'; };
     function upd(){
       const p = new URLSearchParams(); const v = id => document.getElementById(id).value.trim();
+      const always = modeOf() === 'always';
+      sf.classList.toggle('is-always', always);
+      ['slIn','slOut'].forEach(id => { const el = document.getElementById(id); el.disabled = always; el.required = !always; });
       if (v('slCabin')) p.set('c', v('slCabin')); if (v('slHost')) p.set('h', v('slHost'));
-      if (v('slIn')) p.set('a', v('slIn')); if (v('slOut')) p.set('d', v('slOut')); if (v('slNote')) p.set('n', v('slNote'));
-      const url = base() + '?' + p.toString(); document.getElementById('slUrl').value = url; document.getElementById('slOpen').href = url;
+      if (!always){ if (v('slIn')) p.set('a', v('slIn')); if (v('slOut')) p.set('d', v('slOut')); }
+      if (v('slNote')) p.set('n', v('slNote'));
+      const qs = p.toString(); const url = base() + (qs ? '?' + qs : '');
+      document.getElementById('slUrl').value = url; document.getElementById('slOpen').href = url;
+      const hint = document.getElementById('slHint');
+      if (hint) hint.textContent = always ? 'Always current: this link never expires. It always shows the next 30 days, so it works on a printed card or a frame in the cabin.' : 'For this stay: shows events, weather and park updates for these dates. Send it with your check-in message.';
       const box = document.getElementById('slQr');
       if (window.qrcode){ const qr = qrcode(0, 'M'); qr.addData(url); qr.make(); box.innerHTML = qr.createSvgTag({cellSize:3, margin:2, scalable:true}); } else box.textContent = '';
     }
-    sf.addEventListener('input', upd); upd();
-    document.getElementById('slCopy').addEventListener('click', async ()=>{ const el = document.getElementById('slUrl'); const m = document.getElementById('slMsg');
-      try { await navigator.clipboard.writeText(el.value); m.textContent = 'Copied. Paste it into your guest message.'; } catch(e){ el.select(); try { document.execCommand('copy'); m.textContent = 'Copied.'; } catch(_){ m.textContent = 'Select the link and copy it.'; } } });
+    sf.addEventListener('input', upd); sf.addEventListener('change', upd); upd();
+    const m = document.getElementById('slMsg');
+    const slCopy = document.getElementById('slCopy');
+    slCopy.addEventListener('click', async ()=>{ const el = document.getElementById('slUrl');
+      const ok = await copyText(el.value, el); m.textContent = ok ? 'Copied. Paste it into your guest message.' : 'Select the link and copy it.'; invite(slCopy); });
+    const slMsgBtn = document.getElementById('slCopyMsg');
+    if (slMsgBtn) slMsgBtn.addEventListener('click', async ()=>{
+      const text = message(new Set(['roads','weather','events','parking']), document.getElementById('slUrl').value);
+      const ok = await copyText(text); m.textContent = ok ? 'Copied a full check-in message with this guide. Paste it into your guest message.' : 'Copy didn’t work in this browser. Use Copy link instead.'; invite(slMsgBtn); });
+    const qrDl = document.getElementById('slQrDl');
+    if (qrDl) qrDl.addEventListener('click', ()=>{
+      const svg = document.querySelector('#slQr svg'); if (!svg) return;
+      const name = (document.getElementById('slCabin').value.trim() || 'smokies-guest-guide').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-qr.svg';
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([svg.outerHTML], {type:'image/svg+xml'})); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    });
   }
 
   // ---------- share card maker ----------
   const cv = document.getElementById('scCanvas'); if (!cv) return;
   const ctx = cv.getContext('2d'); const W = 1080, H = 1080;
-  const bg = new Image(); bg.src = 'img/hero.webp';
+  const bg = new Image(); bg.src = ROOT + 'img/hero.webp';
   let kind = 'week';
   const MSGS = ['Happy holidays from one Smokies host to another','Welcome to the neighborhood, new host','Thanks for the referral','Here\u2019s to a full calendar this season'];
   const DISP = '"Zodiak", Georgia, serif', BODY = '"Satoshi", Arial, sans-serif';

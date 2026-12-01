@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://api.fontshare.com">
 <link href="https://api.fontshare.com/v2/css?f[]=zodiak@500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
 <style>
-  :root{--paper:#F4EFE6;--card:#FBF8F2;--ink:#1D2420;--ink2:#4A524C;--ink3:#7A817B;--spruce:#1F3329;--moss:#3E6B57;--ember:#B9572B;--emberd:#9A4521;--gold:#C9A65A;--peach:#F2C9A8;--line:#DCD3C3}
+  :root{--paper:#F4EFE6;--card:#FBF8F2;--ink:#1D2420;--ink2:#4A524C;--ink3:#5F6660;--spruce:#1F3329;--moss:#3E6B57;--ember:#B9572B;--emberd:#9A4521;--gold:#C9A65A;--peach:#F2C9A8;--line:#DCD3C3}
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--paper);color:var(--ink);font-family:'Satoshi',Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
   a{color:inherit}
@@ -55,6 +55,8 @@
   .tools button.pri{background:var(--spruce);border-color:var(--spruce);color:var(--paper)}
   footer{border-top:1px solid var(--line);padding:1.25rem 0 2.5rem;font-size:.78rem;color:var(--ink3);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
   footer b{font-family:'Zodiak',Georgia,serif;font-size:.95rem;color:var(--ink)}
+  footer .host-cta{flex-basis:100%;font-size:.85rem;font-weight:700;color:var(--emberd);text-decoration:none;padding-top:.25rem}
+  footer .host-cta:hover{text-decoration:underline}
   .upd{display:inline-flex;align-items:center;gap:.4rem;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9FD3B5;margin-top:.9rem}
   .upd i{width:7px;height:7px;border-radius:50%;background:#5FD08F}
   @media (max-width:760px){ .grid{grid-template-columns:1fr} }
@@ -65,7 +67,7 @@
     .hero-in{padding:0 0 .6rem;border-bottom:3px solid var(--spruce)} .kick{color:var(--ember)} h1{font-size:34px;margin:.2rem 0} .dates{color:var(--ink)}
     .wrap{padding:0;max-width:none} .grid{grid-template-columns:1.35fr 1fr;gap:14px;margin:12px 0} .card{padding:10px 12px;border-radius:10px;break-inside:avoid} .card+.card{margin-top:10px}
     h2{font-size:17px;margin-bottom:4px} .ev li{padding:5px 0} .ev a,.ev span.t{font-size:12px} .note{margin-top:10px;padding:8px 12px;font-size:12px}
-    footer{padding:8px 0 0}
+    footer{padding:8px 0 0} footer .host-cta{display:none}
   }
 </style>
 </head>
@@ -102,9 +104,10 @@
       <div class="tools"><button class="pri" type="button" onclick="window.print()">Print this page</button><button type="button" id="shareBtn">Share with your group</button></div>
     </aside>
   </div>
-  <footer><b>The Smokies Brief</b><span>Events, park updates and local news for the Smokies, updated every morning.</span></footer>
+  <footer><b>The Smokies Brief</b><span>Events, park updates and local news for the Smokies, updated every morning.</span><a class="host-cta" href="/host-tools/guest-guide/?src=guest-page">Host a cabin here? Make a free guide like this for your guests →</a></footer>
 </main>
 <script src="content.js"></script>
+<script src="busy.js?v=1"></script>
 <script>
 (function(){
   const K = window.CONTENT, N = K.now, q = new URLSearchParams(location.search);
@@ -139,9 +142,9 @@
   if (inWin.length){ document.getElementById('wx').innerHTML = inWin.map(([n,w])=>`<div><b>${n}</b><strong>${w[1]}°</strong><span>${w[2]}</span></div>`).join(''); document.getElementById('wxNote').textContent = 'Gatlinburg forecast from the National Weather Service.'; }
   else { document.getElementById('wx').hidden = true; document.getElementById('wxNote').textContent = 'The forecast for your dates shows up here about a week before you arrive. Check back before you head up.'; }
   // park
-  const busy = N.busyDays; const park = N.roads.slice(0,2).map(r=>`<li class="warn">${esc(r)}</li>`);
+  const busy = window.SBBusy ? window.SBBusy(N.busyDays, K.today, a, d) : ''; const park = N.roads.slice(0,2).map(r=>`<li class="warn">${esc(r)}</li>`);
   if (N.roadsSoon && day(N.roadsSoonUntil || K.today) <= d) park.push(`<li class="warn">${esc(N.roadsSoon)}</li>`);
-  if (busy) park.push(`<li>Busiest park days ahead: ${esc(busy)}. Go early or try a quieter area.</li>`);
+  if (busy) park.push(`<li>Busiest park days during your stay: ${esc(busy)}. Go early or try a quieter area.</li>`);
   document.getElementById('park').innerHTML = park.join('');
   document.getElementById('shareBtn').addEventListener('click', async ()=>{ const u = location.href; try { if (navigator.share) await navigator.share({title:document.title, url:u}); else { await navigator.clipboard.writeText(u); document.getElementById('shareBtn').textContent = 'Link copied'; } } catch(_){} });
 })();

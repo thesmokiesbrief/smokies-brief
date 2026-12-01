@@ -1,5 +1,5 @@
 (function(){
-  const D = window.DATA;
+  const D = window.DATA; if (!D) return;
   const C = {ink:'#1D2420', ink3:'#7A817B', line:'#E4DCCD', ember:'#B9572B', moss:'#3E6B57', spruce:'#2C4639', gold:'#C9A65A', paper:'#F4EFE6'};
   const fmt$ = v => '$' + Math.round(v).toLocaleString('en-US');
   const fmtK = v => v >= 1e6 ? '$' + (v/1e6).toFixed(2).replace(/0$/,'') + 'M' : '$' + Math.round(v/1000) + 'K';
@@ -22,7 +22,7 @@
   }
 
   function charts(){
-    if (!window.Chart) return;
+    if (!window.Chart || !document.getElementById('gapChart')) return;
     // sparklines
     const heat2023 = D.heat.values.slice(D.heat.dates.indexOf('2023-01'));
     const map = {inventory:D.inventory, dtp:D.dtp, sale:D.sale, heat:heat2023};
@@ -65,7 +65,7 @@
   // gauge
   function gauge(){
     const v = D.heat.values[D.heat.values.length-1];
-    const needle = document.getElementById('needle');
+    const needle = document.getElementById('needle'); if (!needle) return;
     needle.style.transform = 'rotate(-90deg)';
     requestAnimationFrame(()=>requestAnimationFrame(()=>{ needle.style.transform = 'rotate(' + (-90 + v*1.8) + 'deg)'; }));
   }
@@ -73,7 +73,7 @@
   // ladder
   function ladder(town){
     const L = D.ladder[town]; const max = Math.max(...Object.values(D.ladder).flatMap(t=>Object.values(t).map(x=>x.value)));
-    const el = document.getElementById('ladder');
+    const el = document.getElementById('ladder'); if (!el) return;
     el.innerHTML = ['1','2','3','4','5'].map(b=>{
       const r = L[b]; const up = r.yoy >= 0;
       return `<div class="rung"><span class="rung-beds">${b==='5'?'5+':b} BR</span><span class="rung-bar"><i data-w="${(r.value/max*100).toFixed(1)}"></i></span><span class="rung-val">${fmtK(r.value)}</span><span class="chip ${up?'up':'dn'}">${up?'▲':'▼'} ${Math.abs(r.yoy).toFixed(1)}%</span></div>`;
@@ -88,8 +88,9 @@
   // calculator
   const ex = {1:180, 2:230, 3:300, 4:380, 5:520};
   const $ = id => document.getElementById(id);
-  const bar = $('monthBar'); bar.innerHTML = Array.from({length:30}, ()=>'<span></span>').join('');
-  $('cMort').value = D.rate;
+  const hasCalc = !!$('calc');
+  const bar = $('monthBar'); if (bar) bar.innerHTML = Array.from({length:30}, ()=>'<span></span>').join('');
+  if (hasCalc) $('cMort').value = D.rate;
   let rateTouched = false;
   function fill(){
     const t = $('cTown').value, b = $('cBeds').value;
@@ -114,10 +115,12 @@
     const on = isFinite(nights) ? Math.min(30, Math.ceil(nights)) : 0;
     bar.querySelectorAll('span').forEach((s,i)=> s.classList.toggle('on', i < on));
   }
-  $('cTown').addEventListener('change', fill);
-  $('cBeds').addEventListener('change', ()=>{ rateTouched=false; fill(); });
-  $('cRate').addEventListener('input', ()=>{ rateTouched=true; calc(); });
-  ['cPrice','cDown','cMort','cVar','cFixed'].forEach(id=> $(id).addEventListener('input', calc));
+  if (hasCalc){
+    $('cTown').addEventListener('change', fill);
+    $('cBeds').addEventListener('change', ()=>{ rateTouched=false; fill(); });
+    $('cRate').addEventListener('input', ()=>{ rateTouched=true; calc(); });
+    ['cPrice','cDown','cMort','cVar','cFixed'].forEach(id=> $(id).addEventListener('input', calc));
+  }
 
   // poll
   document.querySelectorAll('.poll-opts button').forEach(b=> b.addEventListener('click', ()=>{
@@ -169,10 +172,10 @@
     const topNow = ti < n - 1 ? tch : (G.top[n] / G.top[n-12] - 1) * 100;
     set('mrGapMean', '<b>What it means:</b> ' + (topNow < bch ? 'higher-priced homes have lost the most ground. Lower-priced homes are holding their value better.' : 'higher-priced homes are gaining faster than lower-priced ones.'), true);
     set('mrMosMean', '<b>What it means:</b> ' + (mos > 6 ? 'if you list now, expect a longer wait and more room for buyers to negotiate.' : 'listings are moving fast. Sellers have the edge.'), true);
-    if (D.rate_date){ const r = new Date(D.rate_date + 'T12:00:00'); set('mrRate', `${D.rate}%, ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][r.getMonth()]} ${r.getDate()}, ${r.getFullYear()}`); }
+    if (D.rate_date){ const r = new Date(D.rate_date + 'T12:00:00'); const txt = `${D.rate}%, ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][r.getMonth()]} ${r.getDate()}, ${r.getFullYear()}` + (D.rate_stale ? ', the latest we could get' : ''); set('mrRate', txt); set('tRateVal', `${D.rate}<small>%</small>`, true); }
   }
 
-  words(); charts(); gauge(); ladder('Gatlinburg'); fill();
+  words(); charts(); gauge(); ladder('Gatlinburg'); if (hasCalc) fill();
 })();
 
 /* ===== freshness, videos, events, nightly rates ===== */
@@ -280,7 +283,9 @@
   }));
   renderAll();
 
-  // .ics calendar file (in production: a hosted calendar.ics rebuilt every morning, so subscribers get new dates automatically)
+  // Calendar: subscribe to data/events.ics (rebuilt every morning, so new dates show up on their own), or download once.
+  const ROOT = (document.querySelector('script[src*="app.js"]') || {}).src ? document.querySelector('script[src*="app.js"]').src.split('?')[0].replace(/[^/]*$/, '') : '';
+  document.querySelectorAll('[data-events-cal]').forEach(a => { a.href = /thesmokiesbrief\.com$/.test(location.hostname) ? 'webcal://' + location.host + '/data/events.ics' : ROOT + 'data/events.ics'; });
   const ics = document.getElementById('icsBtn');
   if (ics) ics.addEventListener('click', ()=>{
     const ymd = s => s.replace(/-/g,''); const next = s => { const d = day(s); d.setDate(d.getDate()+1); return d.toISOString().slice(0,10).replace(/-/g,''); };
@@ -391,4 +396,21 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (!('IntersectionObserver' in window)) { v.preload = 'auto'; v.play().catch(()=>{}); return; }
   new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) v.play().catch(()=>{}); else v.pause(); }), { rootMargin: '200px 0px' }).observe(v);
+})();
+
+/* ===== dated items expire on their own: deals, tips, attraction notes, busy park days ===== */
+(function(){
+  const K = window.CONTENT; if (!K) return;
+  const T = K.today;
+  document.querySelectorAll('[data-until],[data-from]').forEach(el => {
+    const u = el.getAttribute('data-until'), f = el.getAttribute('data-from');
+    if ((u && u < T) || (f && f > T)) el.hidden = true;
+  });
+  document.querySelectorAll('[data-group]').forEach(g => {
+    const items = g.querySelectorAll('[data-item]');
+    if (items.length && ![...items].some(i => !i.hidden)) g.hidden = true;
+  });
+  const busy = window.SBBusy && K.now ? window.SBBusy(K.now.busyDays, T) : '';
+  document.querySelectorAll('[data-busy]').forEach(el => { el.textContent = busy; });
+  document.querySelectorAll('[data-busy-wrap]').forEach(el => { el.hidden = !busy; });
 })();

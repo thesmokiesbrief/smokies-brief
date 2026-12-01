@@ -38,10 +38,9 @@ const mondayOf = s => { const d = new Date(s + 'T12:00:00Z'); const k = (d.getUT
 const addDays = (s, n) => { const d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const ext = (href, text, cls = '') => `<a href="${esc(href)}" target="_blank" rel="noopener"${cls ? ` class="${cls}"` : ''}>${text}</a>`;
 
-const BRAND_SVG = '<svg class="bm" viewBox="0 0 64 56" aria-hidden="true"><path d="M6 10 H10 V48 a3 3 0 0 1 -6 0 V12 a2 2 0 0 1 2 -2 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="10" y="4" width="50" height="47" rx="3" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M17 22.5 L26 14 L35 22.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 21 V30 H32.5 V21" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="24.2" y="24.5" width="3.6" height="5.5" fill="currentColor"/><rect x="39" y="14" width="15" height="3" rx="1.5" fill="currentColor"/><rect x="39" y="20.5" width="15" height="3" rx="1.5" fill="currentColor"/><rect x="39" y="27" width="15" height="3" rx="1.5" fill="currentColor"/><rect x="17" y="35" width="37" height="3" rx="1.5" fill="currentColor"/><rect x="17" y="41.5" width="37" height="3" rx="1.5" fill="currentColor"/></svg>';
+const CHROME = require('./site_chrome.js');
 // Plain cross-link to the owner map and Cabin Watch on rules, market, big weekends and Brief pages.
 const OWNER_NOTE = `<aside class="pg-own"><p><b>Far from your cabin?</b> See <a href="/owners/">where Smokies cabin owners live</a>, or get a free email from <a href="/cabin-watch/">Cabin Watch</a> when a freeze, outage or storm hits your town.</p></aside>`;
-const NAV = [['owners/', 'Owner map'], ['rules/', 'STR rules'], ['market/', 'Market report'], ['big-weekends/', 'Big weekends'], ['platforms/', 'Platform Watch'], ['hiring/', 'Hiring help'], ['brief/', 'Weekly archive']];
 
 function page({ file, title, desc, crumbs, body, ld = [], image = 'img/share-card.jpg', imageAlt = 'The Smokies Brief: Smokies cabin news, every morning', head = '', scripts = '' }) {
   const url = SITE + file.replace(/index\.html$/, '');
@@ -79,22 +78,23 @@ function page({ file, title, desc, crumbs, body, ld = [], image = 'img/share-car
 ${head}
 </head>
 <body>
-<header class="masthead" style="position:static"><div class="wrap mast-in"><a href="/" class="wordmark wordmark-sm" aria-label="The Smokies Brief home"><span class="brand">${BRAND_SVG}<span class="bt">The Smokies Brief</span></span></a><nav class="pg-nav" aria-label="Guides">${NAV.map(([h, t]) => `<a href="/${h}"${h === cur ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav></div></header>
+${CHROME.siteHead(file)}
 <main class="wrap pg">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>${crumbs.map(([n, u], i) => i === crumbs.length - 1 ? `<span aria-current="page">${esc(n)}</span>` : `<a href="/${u}">${esc(n)}</a>`).join('')}</nav>
 ${body}
 ${/^(rules|market|big-weekends|brief)\//.test(file) ? OWNER_NOTE : ''}
-<aside class="pg-sub">
+<aside class="pg-sub" id="subscribe">
   <div><p class="kicker">Free every Monday</p><h2>Get the Smokies Brief in your inbox.</h2><p>Rules, numbers and news for Smoky Mountain cabin owners, in one short email.</p></div>
-  <a class="btn btn-ember" href="/#subscribe">Sign up free</a>
+  <form class="sub-form pg-sub-form" action="https://join.thesmokiesbrief.com/signup" method="post" data-signup data-done="You’re in" novalidate>
+    <input type="hidden" name="lists" value="brief"><input type="hidden" name="src" value="page-${esc(file.replace(/\/?index\.html$/, '').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'home')}"><div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <label class="sr" for="pgSubEm">Email address</label>
+    <input id="pgSubEm" name="email" type="email" placeholder="you@email.com" autocomplete="email" required>
+    <button class="btn btn-ember" type="submit">Get the Monday Brief</button>
+  </form>
 </aside>
 </main>
-<footer class="pg-foot"><div class="wrap pg-foot-in">
-  <div class="foot-social pg-social"><span>Follow the Brief</span><a href="https://www.facebook.com/thesmokiesbrief" target="_blank" rel="noopener" aria-label="The Smokies Brief on Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a></div>
-  <nav aria-label="More from the Brief"><a href="/">Today's Brief</a>${NAV.map(([h, t]) => `<a href="/${h}">${t}</a>`).join('')}<a href="/cabin-watch/">Cabin Watch</a><a href="/checklists.html">Seasonal checklists</a><a href="/privacy.html">Privacy</a></nav>
-  <p>Independent news for Smoky Mountain cabin owners and investors. Published by The Smokies Brief by Weak Things, LLC. Market data provided by Zillow Group. Mortgage rate: Freddie Mac. Nightly rates: AirROI.</p>
-</div></footer>
-${scripts}
+${CHROME.siteFoot()}
+${scripts}${/signup\.js/.test(scripts) ? '' : '\n<script src="/signup.js?v=3" defer></script>'}
 </body>
 </html>
 `;

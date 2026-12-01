@@ -89,9 +89,15 @@ const span = (s, from) => Object.keys(s).filter(k => k >= from).sort();
   // Freddie Mac 30-year fixed
   try {
     const r = await fetch('https://www.freddiemac.com/pmms/docs/PMMS_history.csv', { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(30000) });
-    const last = (await r.text()).trim().split(/\r?\n/).reverse().find(l => /^\d+\/\d+\/\d{4},\d/.test(l));
+    // Freddie Mac wraps values in quotes ("11/25/2026","7.21",...), so strip quotes before matching.
+    const rows = (await r.text()).trim().split(/\r?\n/).map(l => l.replace(/"/g, ''));
+    const last = rows.reverse().find(l => /^\d+\/\d+\/\d{4},\d/.test(l));
     if (last) { const [d, v] = last.split(','); const [m, dd, y] = d.split('/'); D.rate = +v; D.rate_date = `${y}-${m.padStart(2, '0')}-${dd.padStart(2, '0')}`; changed = true; }
+    else console.log('Freddie Mac rate: no dated row found, kept last value');
   } catch (e) { console.log('Freddie Mac rate: kept last value'); }
+  // Never show a stale rate quietly: flag it on the site and in the GitHub run log if it is more than 21 days old.
+  D.rate_stale = !!(D.rate_date && (Date.now() - new Date(D.rate_date + 'T12:00:00Z')) / 864e5 > 21);
+  if (D.rate_stale) console.log(`::warning::Freddie Mac rate is stale (${D.rate}% from ${D.rate_date}). Check https://www.freddiemac.com/pmms/docs/PMMS_history.csv`);
 
   if (!changed) { console.log('Market: no sources reachable; keeping data.js'); return; }
   const out = 'window.DATA=' + JSON.stringify(D) + ';\n';

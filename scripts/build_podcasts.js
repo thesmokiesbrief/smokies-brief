@@ -1,9 +1,9 @@
-// Newest from host podcasts: reads each show's public RSS feed and rewrites the PODCASTS block in index.html
+// Newest from host podcasts: reads each show's public RSS feed and rewrites the PODCASTS block in news/index.html
 // with the latest episode from each. No AI, no keys. If a feed fails, that show keeps yesterday's episode.
 const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..');
-const indexPath = path.join(root, 'index.html');
+const indexPath = path.join(root, 'news', 'index.html'); // the News page carries the podcast list
 
 const SHOWS = [
   { name: 'Thanks For Visiting', feed: 'https://feeds.captivate.fm/thanksforvisiting/', home: 'https://podcasts.apple.com/us/podcast/thanks-for-visiting/id1451872835' },
@@ -37,7 +37,7 @@ async function latest(show) {
   let html = fs.readFileSync(indexPath, 'utf8');
   const re = /(<!-- PODCASTS:START -->)([\s\S]*?)(<!-- PODCASTS:END -->)/;
   const m = html.match(re);
-  if (!m) throw new Error('missing PODCASTS markers in index.html');
+  if (!m) throw new Error('missing PODCASTS markers in news/index.html');
   const rows = [];
   for (const show of SHOWS) {
     try {

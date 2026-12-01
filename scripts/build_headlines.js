@@ -20,7 +20,7 @@ const SOURCES = [
 ];
 
 const PLACE = /\b(gatlinburg|pigeon forge|sevierville|sevier county|sevier|wears valley|pittman center|kodak|seymour|smokies|smoky mountains?|great smoky|dollywood|cades cove|newfound gap|ober|anakeesta|townsend|cosby|parkway|the island|douglas lake|english mountain|kuwohi|le ?conte)\b/i;
-const SKIP = /\b(last seen|search(es|ing)? for|rescue\w*|accused|fraud|theft|killed|kills|dead|death|dies|died|deceased|fatal|crash|charged|charges|arrest\w*|murder\w*|shoot\w*|shot|stabb\w*|missing|robbery|robbed|dui|sentenc\w*|indict\w*|abuse|assault\w*|inmate|overdose|homicide|suspect|police chase|pursuit|court|trial|jail|prison|body found|drown\w*|vols|football|basketball|baseball|softball|volleyball|soccer|playoff\w*|touchdown|sec |kyle field|parker mccollum|celebrity|lottery)\b/i;
+const SKIP = /\b(last seen|search(es|ing)? for|rescue\w*|accused|fraud|theft|killed|kills|dead|death|dies|died|deceased|fatal|crash|charged|charges|arrest\w*|murder\w*|shoot\w*|shot|stabb\w*|missing|robbery|robbed|dui|sentenc\w*|indict\w*|abuse|assault\w*|inmate|overdose|homicide|suspect|police chase|pursuit|court|trial|jail|prison|body found|drown\w*|vols|football|basketball|baseball|softball|volleyball|soccer|playoff\w*|touchdown|sec |kyle field|parker mccollum|celebrity|lottery|recipes?|soup|casserole|leftovers?|cookies|baking|regular[- ]season|vanderbilt|bowl game|quarterback|ncaa|recruit(s|ing)?|scoreboard)\b/i;
 
 // first match wins; weight decides Top stories
 const TAGS = [
@@ -106,7 +106,7 @@ function parse(xml, S, now) {
     }
   }
   const cutoff = new Date(now - KEEP_DAYS * 864e5).toISOString();
-  items = items.filter(x => x.at >= cutoff).sort((a, b) => b.at.localeCompare(a.at)).slice(0, 300);
+  items = items.filter(x => x.at >= cutoff && !SKIP.test(x.t)) // the skip list also clears stories saved before a word was added.sort((a, b) => b.at.localeCompare(a.at)).slice(0, 300);
   console.log(`headlines: ${okFeeds}/${SOURCES.length} feeds read, ${added} new, ${items.length} kept`);
   if (!okFeeds) { console.log('No feeds reachable; leaving the page as it is.'); return; }
 
@@ -123,7 +123,7 @@ function parse(xml, S, now) {
   const rest = ranked.filter(x => x !== lead);
   const top = rest.slice(0, 4);
   const withDek = top.findIndex(x => x.dek); if (withDek > 0) top.unshift(top.splice(withDek, 1)[0]); // big card gets a summary when one exists
-  const brief = rest.filter(x => !top.includes(x)).slice(0, 5);
+  const brief = rest.filter(x => !top.includes(x)).slice(0, 3); // the 60-second Brief: three items
   const topKeys = new Set([lead, ...top, ...brief].filter(Boolean).map(x => key(x.u)));
   const sameAsBefore = JSON.stringify({ top: store.top, items: store.items }) === JSON.stringify({ top: [lead, ...top].filter(Boolean).map(x => x.u), items });
   if (!sameAsBefore) fs.writeFileSync(storePath, JSON.stringify({ updated: now.toISOString(), sources: [...new Set(SOURCES.map(s => s.src))], top: [lead, ...top].filter(Boolean).map(x => x.u), items }, null, 1) + '\n');
@@ -178,18 +178,21 @@ ${covered.map(g => { const h = Math.min(3, g.n); return `      <a class="noise-i
     </article>` : '';
   const briefHtml = brief.map(x => `        <li><p><a ${A(x)}><strong>${esc(x.tag)}.</strong> ${esc(x.t)}</a></p></li>`).join('\n');
 
-  let html = fs.readFileSync(indexPath, 'utf8');
+  // The homepage keeps the 60-second Brief; the News page (news/index.html) carries the full lists.
+  const files = [indexPath, path.join(root, 'news', 'index.html')].filter(f => fs.existsSync(f));
+  const pages = files.map(f => ({ f, html: fs.readFileSync(f, 'utf8') }));
   const swap = (name, body) => {
     const re = new RegExp(`(<!-- ${name}:START -->)[\\s\\S]*?(<!-- ${name}:END -->)`);
-    if (!re.test(html)) throw new Error(`missing ${name} markers in index.html`);
-    html = html.replace(re, `$1\n${body}\n    $2`);
+    const hits = pages.filter(p => re.test(p.html));
+    if (!hits.length) throw new Error(`missing ${name} markers in index.html and news/index.html`);
+    hits.forEach(p => { p.html = p.html.replace(re, `$1\n${body}\n    $2`); });
   };
   if (topHtml) swap('TOPSTORIES', '    ' + topHtml);
   if (leadHtml) swap('LEAD', leadHtml);
   if (brief.length >= 3) swap('BRIEF60', briefHtml);
   if (covered.length >= 3) swap('NOISE', noiseHtml);
   if (list.length >= 4) swap('HEADLINES', listHtml);
-  fs.writeFileSync(indexPath, html);
+  pages.forEach(p => fs.writeFileSync(p.f, p.html));
   console.log(`lead: ${lead ? lead.t.slice(0, 60) : 'none'}\nbrief: ${brief.map(x => x.t.slice(0, 40)).join(' | ')}\ncovered: ${covered.map(g => g.n + 'x ' + g.x.t.slice(0, 40)).join(' | ')}`);
   console.log(`top: ${top.map(x => x.tag + ': ' + x.t.slice(0, 50)).join(' | ')}`);
 })().catch(e => { console.error(e.message); process.exit(1); });

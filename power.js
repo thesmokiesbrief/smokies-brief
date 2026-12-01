@@ -2,6 +2,9 @@
    and draws the 48-hour chart, the hero tile and the outage map. */
 (function(){
   const $ = id => document.getElementById(id);
+  // Site root, worked out from this script's own address, so data paths work on every page.
+  const ROOT = ((document.currentScript && document.currentScript.src) || location.href).split('?')[0].replace(/[^/]*$/, '');
+  const FULL = !!$('pwMap'); // the full outage panel (Today page); elsewhere only the small tile is filled in
   const fmtTime = iso => { if(!iso) return ''; const d = new Date(iso); return d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'}).replace('AM','a.m.').replace('PM','p.m.'); };
   const fmtDay = iso => new Date(iso).toLocaleString('en-US',{weekday:'short',hour:'numeric',timeZone:'America/New_York'}).replace(' AM',' a.m.').replace(' PM',' p.m.');
   let map = null, mapReady = false, county = null, live = null, demoOn = false;
@@ -20,16 +23,18 @@
     live = d;
     const hourly = d.hourly.map(h=>h.n); const peak = Math.max(...hourly, 0);
     const pi = hourly.indexOf(peak); const peakT = d.hourly[pi] && d.hourly[pi].t;
+    if (FULL){
     $('pwNow').textContent = d.outNow.toLocaleString();
     $('pwTime').textContent = 'Updated ' + fmtTime(d.updated || d.fetched);
     $('pwNote').textContent = `Of ${d.served.toLocaleString()} customers served by Sevier County Electric System, which covers most of Sevier County plus Townsend and part of Walland. ` + (d.planned.length ? `${d.planned.length} planned outage${d.planned.length>1?'s':''} posted.` : 'No planned outages posted.');
     $('pwChart').innerHTML = hourly.map((v,i)=>`<i style="height:${Math.max(2, v/Math.max(peak,1)*100).toFixed(1)}%" title="${d.hourly[i].t ? fmtDay(d.hourly[i].t) : ''}: ${v} customers out"></i>`).join('');
     $('pwPeak').innerHTML = peak ? `Peak in the last 48 hours: <b>${peak.toLocaleString()} customers</b>${peakT ? ' around ' + fmtDay(peakT) : ''}`.replace(/\.?$/,'.') : 'No outages in the last 48 hours.';
+    }
     // hero tile
     if ($('tPwVal')) $('tPwVal').innerHTML = `${d.outNow.toLocaleString()}<small> out</small>`;
     if ($('tPwSub')) $('tPwSub').textContent = `Sevier County Electric · 48h peak ${peak.toLocaleString()}`;
     if ($('tPwSpark')) $('tPwSpark').innerHTML = `<polyline points="${hourly.map((v,i)=>`${(i*100/Math.max(hourly.length-1,1)).toFixed(1)},${(30-v/Math.max(peak,1)*28).toFixed(1)}`).join(' ')}" fill="none" stroke="#F2C9A8" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`;
-    drawOutages();
+    if (FULL) drawOutages();
   }
 
   function current(){ return demoOn ? DEMO : (live || {outages:[],polygons:{type:'FeatureCollection',features:[]}}); }
@@ -151,13 +156,15 @@
   // restore cabins from a bookmarked link
   try { const m = location.hash.match(/cabins=([^&]+)/); if (m) JSON.parse(decodeURIComponent(m[1])).forEach(([label, lat, lng]) => props.push({label, lat, lng})); } catch(_){}
 
+  const load = () => fetch(ROOT + 'data/power.json?t=' + Date.now()).then(r=>r.json()).then(render).catch(()=>{});
+  if (!FULL){ load(); setInterval(load, 5*60*1000); return; }
+
   $('pwDemo').addEventListener('click', e=>{
     demoOn = !demoOn; e.currentTarget.setAttribute('aria-pressed', demoOn);
     e.currentTarget.textContent = demoOn ? 'Example on · show live' : 'Show an example';
     drawOutages();
   });
 
-  const load = () => fetch('data/power.json?t=' + Date.now()).then(r=>r.json()).then(render).catch(()=>{});
-  Promise.all([fetch('data/sevier-county.geojson').then(r=>r.json()).catch(()=>null), load()]).then(([g])=>{ county = g; initMap(); });
+  Promise.all([fetch(ROOT + 'data/sevier-county.geojson').then(r=>r.json()).catch(()=>null), load()]).then(([g])=>{ county = g; initMap(); });
   setInterval(load, 5*60*1000); // pick up each 15-minute refresh without a page reload
 })();

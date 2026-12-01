@@ -8,7 +8,7 @@
 // node scripts/build_platforms.js --check  exits 1 if a source hasn't been read for 3 days (so the daily job emails a failure).
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
-const storePath = path.join(root, 'data', 'platforms.json'), indexPath = path.join(root, 'index.html');
+const storePath = path.join(root, 'data', 'platforms.json'), indexPath = path.join(root, 'news', 'index.html'); // newest three updates show on the News page
 const UA = 'Mozilla/5.0 (compatible; TheSmokiesBrief/1.0; +https://thesmokiesbrief.com)';
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const NAMES = { airbnb: 'Airbnb', vrbo: 'Vrbo', hospitable: 'Hospitable' };
@@ -118,7 +118,7 @@ async function hospitable() {
   if (!pick.length) return;
   const html = pick.map(i => `\n      <a class="media" href="${esc(i.u)}" target="_blank" rel="noopener">\n        <span class="m-ico pw-ico pw-${i.p}" aria-hidden="true">${NAMES[i.p][0]}</span><span><b>${NAMES[i.p]} · ${esc(i.tag)}</b>${esc(i.t)}<small>${md(i.d)}</small></span>\n      </a>`).join('') + '\n      ';
   const page = fs.readFileSync(indexPath, 'utf8'), re = /(<!-- PLATFORMS:START -->)([\s\S]*?)(<!-- PLATFORMS:END -->)/;
-  if (!re.test(page)) return console.log('No PLATFORMS markers on the homepage yet.');
+  if (!re.test(page)) return console.log('No PLATFORMS markers on the News page yet.');
   const next = page.replace(re, `$1${html}$3`);
-  if (next !== page) { fs.writeFileSync(indexPath, next); console.log('Homepage Platform Watch updated.'); } else console.log('Homepage Platform Watch unchanged.');
+  if (next !== page) { fs.writeFileSync(indexPath, next); console.log('News page Platform Watch updated.'); } else console.log('News page Platform Watch unchanged.');
 })();
