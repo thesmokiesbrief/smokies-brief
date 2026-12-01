@@ -1,0 +1,76 @@
+<!-- MARKET REPORT -->
+<section id="market" class="market">
+  <div class="wrap">
+    <div class="market-head">
+      <div>
+        <p class="kicker" id="mrKicker">Market Report · October 2026</p>
+        <h2 class="market-title">Sevier County cabin market</h2>
+      </div>
+      <p class="market-sub"><span class="upd">Updated monthly</span> <span id="mrNext">Next update mid-December</span></p>
+    </div>
+    <p class="mr-sum" id="mrSum"><b>In plain terms:</b> buyer's market. Higher-priced homes are down 23% from their July 2022 peak, while lower-priced homes are up 4.4% over the past year. Homes are taking longer to sell, with 9.1 months of supply (6 is balanced).</p>
+
+    <div class="mr-grid">
+      <!-- Gauge -->
+      <article class="panel panel-gauge">
+        <h3 class="panel-title">Buyer's or seller's market?</h3>
+        <div class="gauge-wrap">
+          <svg viewBox="0 0 240 140" class="gauge" id="mrGauge" role="img" aria-label="Market gauge at 25 out of 100, favoring buyers">
+            <defs>
+              <linearGradient id="g" x1="0" x2="1">
+                <stop offset="0" stop-color="#3E6B57"/><stop offset=".5" stop-color="#C9A65A"/><stop offset="1" stop-color="#B9572B"/>
+              </linearGradient>
+            </defs>
+            <path d="M20 120 A100 100 0 0 1 220 120" fill="none" stroke="url(#g)" stroke-width="18" stroke-linecap="round"/>
+            <g id="needle"><line x1="120" y1="120" x2="120" y2="36" stroke="#1D2420" stroke-width="4" stroke-linecap="round"/><circle cx="120" cy="120" r="9" fill="#1D2420"/></g>
+          </svg>
+          <div class="gauge-ends"><span>Favors buyers</span><span>Favors sellers</span></div>
+          <div class="gauge-read"><span class="gauge-num" id="mrHeat">25</span><span class="gauge-lbl" id="mrHeatLbl">Buyer's market</span></div>
+        </div>
+        <p class="panel-note" id="mrHeatNote">Peaked at 82 in Sept 2020. Zillow's market heat index; 50 is balanced.</p>
+        <div class="chart-sm"><canvas id="heatChart" aria-label="Market heat index since 2019"></canvas></div>
+        <p class="mr-mean" id="mrHeatMean"><b>What it means:</b> more homes than buyers. A good time to buy and negotiate; slower to sell.</p>
+      </article>
+
+      <!-- Gap -->
+      <article class="panel panel-gap">
+        <div class="panel-top">
+          <h3 class="panel-title">The luxury vs. entry-level gap</h3>
+          <div class="legend"><span class="lg lg-top">Top third of homes</span><span class="lg lg-bot">Bottom third</span></div>
+        </div>
+        <div class="callouts">
+          <div class="callout"><span class="c-num neg" id="mrTopNum">−23%</span><span class="c-txt" id="mrTopTxt">Top third since its July 2022 peak ($881K → $680K)</span></div>
+          <div class="callout"><span class="c-num pos" id="mrBotNum">+4.4%</span><span class="c-txt" id="mrBotTxt">Bottom third, past 12 months ($266K)</span></div>
+        </div>
+        <div class="chart-lg"><canvas id="gapChart" aria-label="Typical values, top third versus bottom third of Sevier County homes since 2019"></canvas></div>
+        <p class="mr-mean" id="mrGapMean"><b>What it means:</b> higher-priced homes have lost the most ground. Lower-priced homes are holding their value better.</p>
+      </article>
+
+      <!-- Months of supply -->
+      <article class="panel panel-mos">
+        <h3 class="panel-title">Months of supply</h3>
+        <p class="big-stat" id="mrMos">9.1 <span>months</span></p>
+        <p class="panel-note" id="mrMosNote">Homes for sale ÷ monthly sales. Under 6 favors sellers, over 6 favors buyers. Was 2.1 in Oct 2021.</p>
+        <div class="chart-md"><canvas id="mosChart" aria-label="Months of supply since 2019 with 6-month balanced line"></canvas></div>
+        <p class="mr-mean" id="mrMosMean"><b>What it means:</b> if you list now, expect a longer wait and more room for buyers to negotiate.</p>
+      </article>
+
+      <!-- Ladder -->
+      <article class="panel panel-ladder">
+        <div class="panel-top">
+          <h3 class="panel-title">Price ladder by bedrooms</h3>
+          <div class="seg" role="tablist" aria-label="Town">
+            <button role="tab" aria-selected="true" data-town="Gatlinburg">Gatlinburg</button>
+            <button role="tab" aria-selected="false" data-town="Pigeon Forge">Pigeon Forge</button>
+            <button role="tab" aria-selected="false" data-town="Sevierville">Sevierville</button>
+          </div>
+        </div>
+        <div id="ladder" class="ladder"></div>
+        <p class="panel-note" id="mrLadNote">Typical home value by bedroom count, change vs. October 2025.</p>
+        <p class="mr-mean"><b>What it means:</b> a quick check on what a home your size is typically worth in each town. Covers all homes, not only rentals.</p>
+      </article>
+    </div>
+    <p class="credit">Data Provided by Zillow Group. Months of supply calculated from Zillow inventory and sales counts.</p>
+    <p class="sec-more"><a href="market/">Full market report and past months →</a></p>
+  </div>
+</section>

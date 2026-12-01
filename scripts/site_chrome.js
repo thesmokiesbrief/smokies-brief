@@ -37,7 +37,7 @@ const MENU = [
 ];
 const groupOf = file => MENU.find(g => g[3].test(file || '')) || null;
 
-function siteHead(file = '', { sub = true } = {}) {
+function siteHead(file = '', { sub = true, localSub = false } = {}) {
   const g = groupOf(file);
   const here = '/' + String(file).replace(/index\.html$/, '');
   const top = MENU.map(m => `<a href="/${m[1]}"${g === m ? ' aria-current="true"' : ''}>${m[0]}</a>`).join('');
@@ -47,9 +47,9 @@ function siteHead(file = '', { sub = true } = {}) {
   <div class="wrap sh-in">
     <a href="/" class="wordmark wordmark-sm" aria-label="The Smokies Brief home"><span class="brand">${BRAND_SVG}<span class="bt">The Smokies Brief</span></span></a>
     <nav class="sh-nav" aria-label="Main">${top}</nav>
-    <a class="btn btn-sm btn-ember sh-cta" href="/#subscribe">Get the Monday Brief</a>
+    <a class="btn btn-sm btn-ember sh-cta" href="${localSub ? '#subscribe' : '/#subscribe'}">Get the Monday Brief</a>
     <a class="sh-free" href="/host-tools/">Free tools</a>
-    <button class="sh-menu" type="button" aria-expanded="false" aria-controls="shPanel"><span class="sh-bars" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
+    <button class="sh-menu" type="button" aria-expanded="false" aria-controls="shPanel"><span class="sh-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="sh-ml">Menu</span></button>
   </div>
   <div class="sh-panel" id="shPanel" hidden><div class="wrap sh-panel-in">${panel}<p class="sh-panel-cta"><a class="btn btn-ember" href="/#subscribe">Get the Monday Brief</a><span>Free every Monday. Five minutes.</span></p></div></div>
   ${subnav}

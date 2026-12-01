@@ -80,7 +80,7 @@ function parse(xml, S, now) {
     if (!t || !/^https?:\/\//.test(u) || isNaN(when)) continue;
     const age = (now - when) / 864e5;
     if (age > (S.maxDays || KEEP_DAYS) || age < -1) continue;
-    const dek = clip(strip(g('description')).replace(/^[A-Z .,]+, Tenn\.? \([A-Z]+\) ?[—-] ?/, '').replace(/https?:\/\/\S+/g, '').trim(), 220);
+    const dek = clip(strip(g('description')).replace(/^[A-Z .,]+, Tenn\.? \([A-Z]+\) ?[—-] ?/, '').replace(/https?:\/\/\S+/g, '').replace(/\s*(\[(…|\.\.\.)\])?\s*The post .{0,300}? appeared first on .*$/i, '…').replace(/\s*\[(…|\.\.\.)\]\s*$/, '…').trim(), 220);
     const text = `${t} ${dek}`;
     if (!S.local && !PLACE.test(text)) continue;
     if (SKIP.test(t)) continue;
@@ -106,6 +106,7 @@ function parse(xml, S, now) {
     }
   }
   const cutoff = new Date(now - KEEP_DAYS * 864e5).toISOString();
+  items.forEach(x => { if (x.dek) x.dek = x.dek.replace(/\s*(\[(…|\.\.\.)\])?\s*The post .{0,300}? appeared first on .*$/i, '…').replace(/\s*\[(…|\.\.\.)\]\s*(…)?$/, '…'); });
   items = items.filter(x => x.at >= cutoff && !SKIP.test(x.t)) // the skip list also clears stories saved before a word was added.sort((a, b) => b.at.localeCompare(a.at)).slice(0, 300);
   console.log(`headlines: ${okFeeds}/${SOURCES.length} feeds read, ${added} new, ${items.length} kept`);
   if (!okFeeds) { console.log('No feeds reachable; leaving the page as it is.'); return; }

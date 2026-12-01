@@ -1,0 +1,19 @@
+<article class="tool" id="staylink">
+        <div class="tool-head"><h3>Guest guide maker</h3><span class="fr-tag fr-auto">Updates every morning</span></div>
+        <p class="tool-note" style="font-size:.85rem;margin-top:-.4rem">Your guests get a page with events, weather and park updates for their dates. It keeps updating until they leave. Don't put door codes or your street address here.</p>
+        <form class="sl-form" id="slForm">
+          <label>Cabin name <input id="slCabin" type="text" maxlength="60" placeholder="The Ridge Cabin"></label>
+          <label>Your first name <input id="slHost" type="text" maxlength="40" placeholder="Mike"></label>
+          <label>Check-in <input id="slIn" type="date" required></label>
+          <label>Check-out <input id="slOut" type="date" required></label>
+          <label class="sl-wide">Note to guests (optional) <textarea id="slNote" rows="3" maxlength="600" placeholder="Hot tub is ready. Firewood is on the porch. Enjoy the view!"></textarea></label>
+        </form>
+        <div class="sl-out">
+          <div class="sl-qr" id="slQr" aria-label="QR code for the stay link"></div>
+          <div class="sl-link">
+            <label class="sr" for="slUrl">Stay link</label>
+            <input id="slUrl" type="text" readonly>
+            <div class="tool-actions"><button class="btn btn-sm btn-ember" id="slCopy" type="button">Copy link</button><a class="btn btn-sm" id="slOpen" href="stay.html" target="_blank" rel="noopener">Preview</a><span class="tool-note" id="slMsg">Paste it into your check-in message.</span></div>
+          </div>
+        </div>
+      </article>

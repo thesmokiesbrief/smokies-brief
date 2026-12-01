@@ -1,0 +1,39 @@
+<!-- BREAK-EVEN CALCULATOR -->
+<section id="tools" class="calc">
+  <div class="wrap calc-in">
+    <div class="calc-intro">
+      <p class="kicker">Tool</p>
+      <h2 class="sec-title">How many nights pay the mortgage?</h2>
+      <p>Pick a town and bedroom count. We fill in the typical price and today's mortgage rate. Change anything to match your cabin.</p>
+      <img src="img/interior.webp" alt="Cabin great room with stone fireplace and mountain view" class="calc-img" loading="lazy">
+    </div>
+    <form class="calc-form" id="calc" onsubmit="return false">
+      <div class="row2">
+        <label>Town<select id="cTown"><option>Gatlinburg</option><option>Pigeon Forge</option><option>Sevierville</option></select></label>
+        <label>Bedrooms<select id="cBeds"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5+</option></select></label>
+      </div>
+      <div class="row2">
+        <label>Purchase price<input id="cPrice" type="number" step="1000" inputmode="numeric"></label>
+        <label>Your nightly rate<input id="cRate" type="number" step="5" inputmode="numeric"></label>
+      </div>
+      <div class="row3">
+        <label>Down payment %<input id="cDown" type="number" value="20" step="1"></label>
+        <label>Mortgage rate %<input id="cMort" type="number" step="0.01"></label>
+        <label>Booking costs %<input id="cVar" type="number" value="30" step="1"><small class="hint">Cleaning, platform fees, supplies, management</small></label>
+      </div>
+      <label>Monthly fixed costs (tax, insurance, utilities, upkeep)<input id="cFixed" type="number" value="950" step="25"><small class="hint">$950 is an example. Enter your own.</small></label>
+
+      <div class="result" aria-live="polite">
+        <div class="res-main"><span id="rNights" class="res-num">—</span><span class="res-lbl">booked nights a month to break even</span></div>
+        <div class="month-bar" id="monthBar" aria-hidden="true"></div>
+        <div class="res-row">
+          <div><span id="rOcc">—</span><small>occupancy needed</small></div>
+          <div><span id="rPay">—</span><small>mortgage payment</small></div>
+          <div><span id="rCost">—</span><small>total monthly cost</small></div>
+        </div>
+        <p class="res-cmp" id="rCmp"></p>
+      </div>
+      <p class="fine">Estimate only. Price from Zillow typical values; rate is Freddie Mac's 30-year average (<span id="mrRate">7.11%, Nov 12, 2026</span>). Nightly rate is an example until you enter yours.</p>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,58 @@
+<!-- EVENTS -->
+<section id="events" class="events">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">Events calendar</p>
+        <h2 class="sec-title">The next six months in the Smokies</h2>
+      </div>
+      <p class="sec-note"><span class="upd">Updated daily</span> Price the big weekends before they book up</p>
+    </div>
+    <div class="ev-strip" id="evStrip" aria-label="Long-running festivals over the next six months"></div>
+    <div class="ev-controls">
+      <div class="ev-tabs" id="evTabs" role="tablist" aria-label="Choose a month"></div>
+      <div class="ev-filters" aria-label="Filter events">
+        <button aria-pressed="true" data-c="all">All</button>
+        <button aria-pressed="false" data-c="big">Big draws</button>
+        <button aria-pressed="false" data-c="fest">Festivals</button>
+        <button aria-pressed="false" data-c="conv">Conventions</button>
+        <button aria-pressed="false" data-c="meet">City meetings</button>
+        <button aria-pressed="false" data-c="park">Park</button>
+      </div>
+    </div>
+    <div class="ev-board">
+      <div class="ev-cal-card">
+        <div id="evCal"></div>
+        <div class="ev-legend"><span><i class="c-big"></i>Big draw</span><span><i class="c-fest"></i>Festival</span><span><i class="c-conv"></i>Convention</span><span><i class="c-meet"></i>Meeting</span><span><i class="c-park"></i>Park</span><span><i class="lg-wk"></i>Fri &amp; Sat nights</span></div>
+        <p class="ev-help">Tap a date to see what's on. Shaded days are Friday and Saturday nights, when rates matter most.</p>
+        <div class="ev-busy" data-busy-wrap><b>Busiest park days ahead</b><span><span data-busy></span>. Expect full lots and slow traffic.</span></div>
+        <div class="ev-ics">
+          <a class="btn btn-sm" data-events-cal href="/data/events.ics">Subscribe to every date</a>
+          <p>Works with Google, Apple and Outlook. New dates show up on their own. <button class="ev-dl" id="icsBtn" type="button">Download these dates once</button></p>
+        </div>
+      </div>
+      <div class="ev-agenda" id="evAgenda" aria-live="polite"></div>
+    </div>
+
+    <div class="bwa" id="bwa">
+      <div class="bwa-l">
+        <span class="fr-tag fr-auto">Free · Automatic</span>
+        <h3>Big weekend alerts</h3>
+        <p>Get an email 30 days before every big weekend, holiday and convention, with last year's average rate for that month and a quick pricing checklist. Only alerts, nothing else.</p>
+        <form class="bwa-form" id="bwaForm" action="https://join.thesmokiesbrief.com/signup" method="post" data-signup novalidate>
+          <input type="hidden" name="lists" value="weekends"><input type="hidden" name="src" value="today-weekends"><div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <label class="sr" for="bwaEmail">Email address</label>
+          <input id="bwaEmail" name="email" type="email" placeholder="Your email" autocomplete="email" required>
+          <button class="btn btn-ember" type="submit">Get alerts</button>
+          <p class="bwa-msg" id="bwaMsg" role="status"></p>
+        </form>
+                <p class="bwa-cal">Prefer your calendar? <a id="bwaCal" href="data/big-weekends.ics">Subscribe to the alerts</a> in Google, Apple or Outlook.</p>
+      </div>
+      <div class="bwa-r">
+        <p class="bwa-h">Next alerts</p>
+        <ul class="bwa-next" id="bwaNext"><li>Loading…</li></ul>
+      </div>
+    </div>
+    <p class="sec-more"><a href="/big-weekends/">Every big weekend, with the date to review your rates →</a></p>
+  </div>
+</section>

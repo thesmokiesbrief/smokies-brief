@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T14:47:16.227Z",
+ "updated": "2026-12-01T15:05:48.297Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -11,8 +11,8 @@
   "https://smokies.live/2026/11/30/christmas-in-the-village-opens-at-great-smoky-mountains-heritage-center/",
   "https://smokies.live/2026/11/27/tanger-outlets-sevierville-opens-early-for-black-friday-shopping-shoppers-urged-to-bundle-up/",
   "https://smokies.live/2026/11/30/road-closure-planned-on-acquoni-road-in-cherokee-through-friday/",
-  "https://smokies.live/2026/11/28/leftover-thanksgiving-turkey-soup/",
-  "https://smokies.live/2026/11/28/no-5-tennessee-travels-to-nashville-for-regular-season-finale-against-vanderbilt/"
+  "https://www.wbir.com/article/news/local/wildfire/10-years-after-gatlinburg-wildfires-lawsuits/51-2954ee9e-47f5-40fb-a1cf-b79a1aeaf961",
+  "https://www.wbir.com/article/news/local/wildfire/i-have-such-vivid-memories-former-gov-haslam-reflects-2016-wildfires/51-f100746c-eb6b-430f-85b9-647756f07f1c"
  ],
  "items": [
   {
@@ -23,7 +23,7 @@
    "src": "Smokies.LIVE",
    "tag": "Attractions",
    "w": 3,
-   "dek": "New attraction recognized among the nation’s top theme park experiences of 2026; public […] The post Dollywood’s NightFlight Expedition nominated for USA Today 10Best award appeared first on Smokies Live ."
+   "dek": "New attraction recognized among the nation’s top theme park experiences of 2026; public…"
   },
   {
    "t": "December brings a holiday rush to the Smokies",
@@ -33,7 +33,7 @@
    "src": "Smokies.LIVE",
    "tag": "Events",
    "w": 4,
-   "dek": "Christmas parades, holiday markets and seasonal attractions are set to bring crowds to […] The post December brings a holiday rush to the Smokies appeared first on Smokies Live ."
+   "dek": "Christmas parades, holiday markets and seasonal attractions are set to bring crowds to…"
   },
   {
    "t": "Historic East TN barn engulfed in flames, community and fire chiefs speak out",
@@ -53,7 +53,7 @@
    "src": "Smokies.LIVE",
    "tag": "Roads",
    "w": 6,
-   "dek": "Daily closures will affect through traffic between the roundabout and Cherokee Boys Club […] The post Road closure planned on Acquoni Road in Cherokee through Friday appeared first on Smokies Live ."
+   "dek": "Daily closures will affect through traffic between the roundabout and Cherokee Boys Club…"
   },
   {
    "t": "10 years after the Gatlinburg wildfires, families continue fighting lawsuits",
@@ -93,7 +93,7 @@
    "src": "Smokies.LIVE",
    "tag": "New Supply",
    "w": 8,
-   "dek": "Seven evenings of holiday lights, living history and family activities begin Nov. 27 […] The post Christmas in the Village opens at Great Smoky Mountains Heritage Center appeared first on Smokies Live ."
+   "dek": "Seven evenings of holiday lights, living history and family activities begin Nov. 27…"
   },
   {
    "t": "'I have such vivid memories' | Former Gov. Haslam reflects on 2016 wildfires",
@@ -113,7 +113,7 @@
    "src": "Smokies.LIVE",
    "tag": "Attractions",
    "w": 3,
-   "dek": "One-day online promotion offers 50% off select merchandise Nov. 30. PIGEON FORGE, Tenn. […] The post Titanic Museum Attraction announces Cyber Monday sale appeared first on Smokies Live ."
+   "dek": "One-day online promotion offers 50% off select merchandise Nov. 30. PIGEON FORGE, Tenn.…"
   },
   {
    "t": "Sunshine returns to the Smokies after a cloudy start to the week",
@@ -123,7 +123,7 @@
    "src": "Smokies.LIVE",
    "tag": "Local",
    "w": 1,
-   "dek": "Lingering showers and clouds give way to brighter skies Monday, with sunshine taking […] The post Sunshine returns to the Smokies after a cloudy start to the week appeared first on Smokies Live ."
+   "dek": "Lingering showers and clouds give way to brighter skies Monday, with sunshine taking…"
   },
   {
    "t": "Smokies LIVE Storm Center Expected timeline of storms Sunday",
@@ -133,7 +133,7 @@
    "src": "Smokies.LIVE",
    "tag": "Weather",
    "w": 6,
-   "dek": "Based on the latest forecast, here’s how the system is expected to progress. […] The post Smokies LIVE Storm Center Expected timeline of storms Sunday appeared first on Smokies Live ."
+   "dek": "Based on the latest forecast, here’s how the system is expected to progress.…"
   },
   {
    "t": "Historic Townsend theater, rumored to be one of Dolly Parton's first venues before her fame, declared complete loss after overnight fire",
@@ -163,17 +163,7 @@
    "src": "Smokies.LIVE",
    "tag": "Events",
    "w": 4,
-   "dek": "Annual holiday event features handcrafted gifts, traditional Appalachian craftsmanship and work from local […] The post Great Smoky Christmas Arts & Crafts Show ends Gatlinburg run Sunday appeared first on Smokies Live ."
-  },
-  {
-   "t": "Tennessee beats Vanderbilt 26-12 to finish regular season with 10 wins",
-   "u": "https://smokies.live/2026/11/29/tennessee-beats-vanderbilt-26-12-to-finish-regular-season-with-10-wins/",
-   "d": "2026-11-29",
-   "at": "2026-11-29T13:48:54.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Local",
-   "w": 1,
-   "dek": "Fifth-ranked Vols add another signature win to their College Football Playoff résumé behind […] The post Tennessee beats Vanderbilt 26-12 to finish regular season with 10 wins appeared first on Smokies Live ."
+   "dek": "Annual holiday event features handcrafted gifts, traditional Appalachian craftsmanship and work from local…"
   },
   {
    "t": "Knoxville, Knox County say shelter capacity available for winter season",
@@ -183,7 +173,7 @@
    "src": "Smokies.LIVE",
    "tag": "Local",
    "w": 1,
-   "dek": "About 700 beds are expected to be available for people experiencing homelessness, including […] The post Knoxville, Knox County say shelter capacity available for winter season appeared first on Smokies Live ."
+   "dek": "About 700 beds are expected to be available for people experiencing homelessness, including…"
   },
   {
    "t": "Newfound Gap Road to close Sunday due to high winds",
@@ -193,7 +183,7 @@
    "src": "Smokies.LIVE",
    "tag": "Roads",
    "w": 6,
-   "dek": "Great Smoky Mountains National Park officials are closing U.S. 441 as high winds […] The post Newfound Gap Road to close Sunday due to high winds appeared first on Smokies Live ."
+   "dek": "Great Smoky Mountains National Park officials are closing U.S. 441 as high winds…"
   },
   {
    "t": "Strong storms and damaging winds possible Sunday",
@@ -203,7 +193,7 @@
    "src": "Smokies.LIVE",
    "tag": "Weather",
    "w": 6,
-   "dek": "Showers and storms arrive Sunday afternoon, while powerful mountain winds could bring down […] The post Strong storms and damaging winds possible Sunday appeared first on Smokies Live ."
+   "dek": "Showers and storms arrive Sunday afternoon, while powerful mountain winds could bring down…"
   },
   {
    "t": "Gatlinburg remembers lives lost in Chimney Tops 2 wildfires 10 years later",
@@ -236,16 +226,6 @@
    "dek": "Ten years after the Chimney Tops 2 wildfire devastated Gatlinburg and surrounding communities, people gathered Saturday to remember the lives lost and honor those who helped the community through the disaster. The City…"
   },
   {
-   "t": "Leftover Thanksgiving Turkey Soup",
-   "u": "https://smokies.live/2026/11/28/leftover-thanksgiving-turkey-soup/",
-   "d": "2026-11-28",
-   "at": "2026-11-28T13:54:19.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Tourism",
-   "w": 7,
-   "dek": "Turn your Thanksgiving leftovers into a warm, hearty soup with turkey, beans, corn […] The post Leftover Thanksgiving Turkey Soup appeared first on Smokies Live ."
-  },
-  {
    "t": "Seasonal Road Closures Approaching in Great Smoky Mountains National Park",
    "u": "https://smokies.live/2026/11/28/seasonal-road-closures-approaching-in-great-smoky-mountains-national-park/",
    "d": "2026-11-28",
@@ -253,17 +233,7 @@
    "src": "Smokies.LIVE",
    "tag": "Roads",
    "w": 6,
-   "dek": "Several park roads are scheduled to close by the end of November, with […] The post Seasonal Road Closures Approaching in Great Smoky Mountains National Park appeared first on Smokies Live ."
-  },
-  {
-   "t": "No. 5 Tennessee travels to Nashville for regular-season finale against Vanderbilt",
-   "u": "https://smokies.live/2026/11/28/no-5-tennessee-travels-to-nashville-for-regular-season-finale-against-vanderbilt/",
-   "d": "2026-11-28",
-   "at": "2026-11-28T11:26:00.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Tourism",
-   "w": 7,
-   "dek": "Volunteers look to finish November unbeaten and strengthen their College Football Playoff résumé […] The post No. 5 Tennessee travels to Nashville for regular-season finale against Vanderbilt appeared first on Smokies…"
+   "dek": "Several park roads are scheduled to close by the end of November, with…"
   },
   {
    "t": "High Wind Watch issued for Smoky Mountains with gusts potentially reaching 65 mph Sunday",
@@ -273,7 +243,7 @@
    "src": "Smokies.LIVE",
    "tag": "Weather",
    "w": 6,
-   "dek": "Damaging winds could bring down trees and power lines, cause widespread power outages […] The post High Wind Watch issued for Smoky Mountains with gusts potentially reaching 65 mph Sunday appeared first on Smokies Live ."
+   "dek": "Damaging winds could bring down trees and power lines, cause widespread power outages…"
   },
   {
    "t": "Effects the 2016 wildfires had on wildlife in the Smokies",
@@ -293,7 +263,7 @@
    "src": "Smokies.LIVE",
    "tag": "Local",
    "w": 1,
-   "dek": "Gilliam becomes just the second player in Tennessee football history to reach finalist […] The post Tennessee defensive lineman Xavier Gilliam named finalist for Lott IMPACT Trophy appeared first on Smokies Live ."
+   "dek": "Gilliam becomes just the second player in Tennessee football history to reach finalist…"
   },
   {
    "t": "Shoppers arrive before sunrise for Black Friday deals at Tanger Outlets in Sevierville",
@@ -313,7 +283,7 @@
    "src": "Smokies.LIVE",
    "tag": "Events",
    "w": 4,
-   "dek": "The popular dinner show combines comedy, live music, diving stunts and an all-you-can-eat […] The post Hatfield & McCoy Dinner Feud brings family rivalry, food and holiday fun to Pigeon Forge appeared first on Smokies…"
+   "dek": "The popular dinner show combines comedy, live music, diving stunts and an all-you-can-eat…"
   },
   {
    "t": "Tanger Outlets Sevierville opens early for Black Friday shopping; shoppers urged to bundle up",
@@ -323,7 +293,7 @@
    "src": "Smokies.LIVE",
    "tag": "New Supply",
    "w": 8,
-   "dek": "The shopping center opened at 6 a.m. Friday and stays open until 9 […] The post Tanger Outlets Sevierville opens early for Black Friday shopping; shoppers urged to bundle up appeared first on Smokies Live ."
+   "dek": "The shopping center opened at 6 a.m. Friday and stays open until 9…"
   },
   {
    "t": "Late Knox County sheriff to be honored at Dandridge bass tournament",
@@ -343,7 +313,7 @@
    "src": "Smokies.LIVE",
    "tag": "Events",
    "w": 4,
-   "dek": "Shoppers can save 30% on wines and ciders, including seasonal flavors inspired by […] The post Gatlinburg Wine Trail offers Black Friday savings on holiday wines and ciders appeared first on Smokies Live ."
+   "dek": "Shoppers can save 30% on wines and ciders, including seasonal flavors inspired by…"
   },
   {
    "t": "Great Smoky Mountains National Park to close Newfound Gap Road, Kuwohi Road Thursday night",
@@ -363,7 +333,7 @@
    "src": "Smokies.LIVE",
    "tag": "Local",
    "w": 1,
-   "dek": "East Tennessee health system receives Level 8 Acute and Level 9 Ambulatory designations […] The post Covenant Health earns national digital health recognition appeared first on Smokies Live ."
+   "dek": "East Tennessee health system receives Level 8 Acute and Level 9 Ambulatory designations…"
   },
   {
    "t": "Black Friday bass tournament planned for Douglas Lake on Thanksgiving weekend",
@@ -373,7 +343,7 @@
    "src": "Smokies.LIVE",
    "tag": "Tourism",
    "w": 7,
-   "dek": "Anglers will compete Nov. 27 at Dandridge Bridge, with an $80 entry fee […] The post Black Friday bass tournament planned for Douglas Lake on Thanksgiving weekend appeared first on Smokies Live ."
+   "dek": "Anglers will compete Nov. 27 at Dandridge Bridge, with an $80 entry fee…"
   },
   {
    "t": "Demolition begins on Townsend River Front Park project",
@@ -383,7 +353,7 @@
    "src": "Smokies.LIVE",
    "tag": "Local",
    "w": 1,
-   "dek": "The first phase of renovations is underway as the town plans a new […] The post Demolition begins on Townsend River Front Park project appeared first on Smokies Live ."
+   "dek": "The first phase of renovations is underway as the town plans a new…"
   },
   {
    "t": "Snow expected to return to the Smoky Mountains as colder air moves in for Thanksgiving",
@@ -393,7 +363,7 @@
    "src": "Smokies.LIVE",
    "tag": "Tourism",
    "w": 7,
-   "dek": "Rain will transition to snow across higher elevations Thursday evening into Friday, with […] The post Snow expected to return to the Smoky Mountains as colder air moves in for Thanksgiving appeared first on Smokies Live…"
+   "dek": "Rain will transition to snow across higher elevations Thursday evening into Friday, with…"
   },
   {
    "t": "Gatlinburg’s mayor lost his home in the 2016 wildfires. A decade later, he reflects on recovery",
@@ -433,7 +403,7 @@
    "src": "Smokies.LIVE",
    "tag": "Events",
    "w": 4,
-   "dek": "The market will feature local makers, food vendors, handmade gifts and more at […] The post Downtown Maryville Holiday Market adds vendors for Nov. 28 event appeared first on Smokies Live ."
+   "dek": "The market will feature local makers, food vendors, handmade gifts and more at…"
   },
   {
    "t": "10 years after losing their home in the Gatlinburg wildfires, couple continues to give back",
@@ -463,7 +433,7 @@
    "src": "Smokies.LIVE",
    "tag": "Events",
    "w": 4,
-   "dek": "The Pigeon Forge resort offers a year-round indoor water park and hourly family […] The post Country Cascades brings holiday fun indoors with Jingle Jangle Christmas appeared first on Smokies Live ."
+   "dek": "The Pigeon Forge resort offers a year-round indoor water park and hourly family…"
   },
   {
    "t": "Holidays on Ice returns to downtown Knoxville Nov. 27",
@@ -473,7 +443,7 @@
    "src": "Smokies.LIVE",
    "tag": "Weather",
    "w": 6,
-   "dek": "The outdoor ice rink in Market Square will remain open through Jan. 3, […] The post Holidays on Ice returns to downtown Knoxville Nov. 27 appeared first on Smokies Live ."
+   "dek": "The outdoor ice rink in Market Square will remain open through Jan. 3,…"
   },
   {
    "t": "Winter weather creates hazardous conditions along Blue Ridge Parkway",
@@ -483,7 +453,7 @@
    "src": "Smokies.LIVE",
    "tag": "Roads",
    "w": 6,
-   "dek": "Park officials urge visitors to check road conditions before traveling as snow, ice […] The post Winter weather creates hazardous conditions along Blue Ridge Parkway appeared first on Smokies Live ."
+   "dek": "Park officials urge visitors to check road conditions before traveling as snow, ice…"
   },
   {
    "t": "Gatlinburg property sales reviewed 10 years after historic 2016 wildfires",
@@ -523,7 +493,7 @@
    "src": "Smokies.LIVE",
    "tag": "Weather",
    "w": 6,
-   "dek": "Wind gusts could reach 55 mph, with localized gusts up to 65 mph […] The post Wind advisory issued for Smokies, parts of East Tennessee appeared first on Smokies Live ."
+   "dek": "Wind gusts could reach 55 mph, with localized gusts up to 65 mph…"
   },
   {
    "t": "Former Sevier County utility president pleads guilty to misappropriating funds, falsifying gambling debts",
@@ -543,7 +513,7 @@
    "src": "Smokies.LIVE",
    "tag": "Events",
    "w": 4,
-   "dek": "The free downtown event features a 42-foot Christmas tree, live music, family activities […] The post Knoxville to kick off holiday season with Celebration of Lights Nov. 27 appeared first on Smokies Live ."
+   "dek": "The free downtown event features a 42-foot Christmas tree, live music, family activities…"
   },
   {
    "t": "Gatlinburg Festival of Trees returns Nov. 25-29 for 52nd year",
@@ -553,7 +523,7 @@
    "src": "Smokies.LIVE",
    "tag": "Events",
    "w": 4,
-   "dek": "The holiday tradition features decorated Christmas trees, family activities and a chance to […] The post Gatlinburg Festival of Trees returns Nov. 25-29 for 52nd year appeared first on Smokies Live ."
+   "dek": "The holiday tradition features decorated Christmas trees, family activities and a chance to…"
   },
   {
    "t": "Cooking with Kyle: Perfect Roast Turkey",
@@ -563,7 +533,7 @@
    "src": "Smokies.LIVE",
    "tag": "Local",
    "w": 1,
-   "dek": "There’s nothing quite like a golden, juicy roast turkey at Thanksgiving! My recommendation […] The post Cooking with Kyle: Perfect Roast Turkey appeared first on Smokies Live ."
+   "dek": "There’s nothing quite like a golden, juicy roast turkey at Thanksgiving! My recommendation…"
   },
   {
    "t": "Run Dollywood returns in 2027 with three race weekends",
@@ -573,7 +543,7 @@
    "src": "Smokies.LIVE",
    "tag": "Attractions",
    "w": 3,
-   "dek": "Registration is open for spring, fall and holiday races, including the Light the […] The post Run Dollywood returns in 2027 with three race weekends appeared first on Smokies Live ."
+   "dek": "Registration is open for spring, fall and holiday races, including the Light the…"
   },
   {
    "t": "'He was the best dad' | 10 Years post-wildfire, some wounds never heal",
@@ -633,7 +603,7 @@
    "src": "Smokies.LIVE",
    "tag": "Tourism",
    "w": 7,
-   "dek": "Showers are expected Wednesday night into Thanksgiving Day, while early Black Friday shoppers […] The post Thanksgiving travel brings rain and cooler temperatures to the Smokies appeared first on Smokies Live ."
+   "dek": "Showers are expected Wednesday night into Thanksgiving Day, while early Black Friday shoppers…"
   },
   {
    "t": "Lane closure planned on Main Street in downtown Canton",
@@ -643,7 +613,7 @@
    "src": "Smokies.LIVE",
    "tag": "Roads",
    "w": 6,
-   "dek": "Crews will install a large water tap for the new Canton Police Department, […] The post Lane closure planned on Main Street in downtown Canton appeared first on Smokies Live ."
+   "dek": "Crews will install a large water tap for the new Canton Police Department,…"
   },
   {
    "t": "10 Years Later: Remembering the 2016 Gatlinburg Wildfires",
@@ -663,7 +633,7 @@
    "src": "Smokies.LIVE",
    "tag": "Events",
    "w": 4,
-   "dek": "Paula Deen and Santa Claus will lead the Nov. 21 celebration, featuring a […] The post The Island in Pigeon Forge to kick off Winterfest with Christmas tree lighting appeared first on Smokies Live ."
+   "dek": "Paula Deen and Santa Claus will lead the Nov. 21 celebration, featuring a…"
   },
   {
    "t": "Country Tonite Theatre in Pigeon Forge to close after 30 seasons",
@@ -683,7 +653,7 @@
    "src": "Smokies.LIVE",
    "tag": "Roads",
    "w": 6,
-   "dek": "The fire has grown by an average of 333 acres per day over […] The post Caney Creek Lane wildfire reaches 1,000 acres in Greene County appeared first on Smokies Live ."
+   "dek": "The fire has grown by an average of 333 acres per day over…"
   },
   {
    "t": "How a Gatlinburg homeowner turned into a 'garden hose firefighter'",
@@ -743,7 +713,7 @@
    "src": "Smokies.LIVE",
    "tag": "Sevierville",
    "w": 2,
-   "dek": "November savings, extended holiday shopping hours and seasonal attractions planned for Thanksgiving weekend […] The post Tanger Outlets Sevierville Kicks Off Black Friday Shopping Early appeared first on Smokies Live ."
+   "dek": "November savings, extended holiday shopping hours and seasonal attractions planned for Thanksgiving weekend…"
   },
   {
    "t": "Ripley’s Aquarium offers free admission for some Sevier County children and holiday savings",
@@ -753,7 +723,7 @@
    "src": "Smokies.LIVE",
    "tag": "Events",
    "w": 4,
-   "dek": "Children 8 and younger who live in Sevier County can visit free with […] The post Ripley’s Aquarium offers free admission for some Sevier County children and holiday savings appeared first on Smokies Live ."
+   "dek": "Children 8 and younger who live in Sevier County can visit free with…"
   },
   {
    "t": "Burn permits suspended in Gatlinburg amid high fire danger",
@@ -783,7 +753,7 @@
    "src": "Smokies.LIVE",
    "tag": "Events",
    "w": 4,
-   "dek": "Award-winning country music show transforms into a holiday production during its second half […] The post Country Tonite Brings Christmas Spectacular to Pigeon Forge appeared first on Smokies Live ."
+   "dek": "Award-winning country music show transforms into a holiday production during its second half…"
   },
   {
    "t": "Santa’s Grand Arrival set for Saturday at Foothills Mall",
@@ -793,7 +763,7 @@
    "src": "Smokies.LIVE",
    "tag": "Local",
    "w": 1,
-   "dek": "Families can welcome Santa, meet Anna and Elsa, and enjoy free face painting […] The post Santa’s Grand Arrival set for Saturday at Foothills Mall appeared first on Smokies Live ."
+   "dek": "Families can welcome Santa, meet Anna and Elsa, and enjoy free face painting…"
   },
   {
    "t": "Parkwest Medical Center earns highest national rating for heart valve care",
@@ -803,7 +773,7 @@
    "src": "Smokies.LIVE",
    "tag": "Local",
    "w": 1,
-   "dek": "Knoxville hospital receives three-star rating for TAVR outcomes, placing its program among the […] The post Parkwest Medical Center earns highest national rating for heart valve care appeared first on Smokies Live ."
+   "dek": "Knoxville hospital receives three-star rating for TAVR outcomes, placing its program among the…"
   },
   {
    "t": "Sevierville intersection closure to cause traffic delays starting Nov. 22",
@@ -843,7 +813,7 @@
    "src": "Smokies.LIVE",
    "tag": "Local",
    "w": 1,
-   "dek": "A big pan of cheesy, homemade comfort food that’s perfect for Thanksgiving, Christmas […] The post Cooking with Kyle: Southern-Style Baked Mac and Cheese appeared first on Smokies Live ."
+   "dek": "A big pan of cheesy, homemade comfort food that’s perfect for Thanksgiving, Christmas…"
   },
   {
    "t": "Popular Smokies hiking trail renovated and reopened",
@@ -863,7 +833,7 @@
    "src": "Smokies.LIVE",
    "tag": "Roads",
    "w": 6,
-   "dek": "Roadwork between Veterans Boulevard and Robert Henson Road could cause overnight delays. SEVIER […] The post Traffic alert: Nightly lane closures possible on US 411 in Sevier County appeared first on Smokies Live ."
+   "dek": "Roadwork between Veterans Boulevard and Robert Henson Road could cause overnight delays. SEVIER…"
   },
   {
    "t": "Dolly Parton Posthumously Receives Thea Catalyst Award",
@@ -873,7 +843,7 @@
    "src": "Smokies.LIVE",
    "tag": "Local",
    "w": 1,
-   "dek": "Themed Entertainment Association recognizes Parton’s lasting contributions to the industry and her work […] The post Dolly Parton Posthumously Receives Thea Catalyst Award appeared first on Smokies Live ."
+   "dek": "Themed Entertainment Association recognizes Parton’s lasting contributions to the industry and her work…"
   },
   {
    "t": "Pisgah Visitor Center shifts to winter operating hours",
@@ -883,7 +853,7 @@
    "src": "Smokies.LIVE",
    "tag": "Tourism",
    "w": 7,
-   "dek": "Visitor center will close Sundays and Mondays through March 31, with limited Sunday […] The post Pisgah Visitor Center shifts to winter operating hours appeared first on Smokies Live ."
+   "dek": "Visitor center will close Sundays and Mondays through March 31, with limited Sunday…"
   },
   {
    "t": "Forest Service Begins Helicopter Operations to Remove Hurricane Helene Debris",
@@ -893,7 +863,7 @@
    "src": "Smokies.LIVE",
    "tag": "Local",
    "w": 1,
-   "dek": "Work will target 1,000 acres in Pisgah National Forest to reduce wildfire risks […] The post Forest Service Begins Helicopter Operations to Remove Hurricane Helene Debris appeared first on Smokies Live ."
+   "dek": "Work will target 1,000 acres in Pisgah National Forest to reduce wildfire risks…"
   },
   {
    "t": "Traffic alert: Rolling roadblocks possible on I-75 near Emory Road",
@@ -903,7 +873,7 @@
    "src": "Smokies.LIVE",
    "tag": "Roads",
    "w": 6,
-   "dek": "Blasting activities and ongoing construction could cause delays near Exit 112 in Knox […] The post Traffic alert: Rolling roadblocks possible on I-75 near Emory Road appeared first on Smokies Live ."
+   "dek": "Blasting activities and ongoing construction could cause delays near Exit 112 in Knox…"
   },
   {
    "t": "Great Smoky Mountains National Park Reopens Rehabilitated Bullhead Trail",
@@ -933,7 +903,7 @@
    "src": "Smokies.LIVE",
    "tag": "Events",
    "w": 4,
-   "dek": "The kickoff event featured ice skating, s’mores, reindeer, holiday characters and local businesses […] The post Pigeon Forge kicks off Winterfest with holiday celebration along Riverwalk appeared first on Smokies Live ."
+   "dek": "The kickoff event featured ice skating, s’mores, reindeer, holiday characters and local businesses…"
   },
   {
    "t": "Comedy Barn brings Christmas laughter and entertainment to Pigeon Forge",
@@ -943,7 +913,7 @@
    "src": "Smokies.LIVE",
    "tag": "Events",
    "w": 4,
-   "dek": "Holiday show features comedy, live music, audience favorites and live animal performances through […] The post Comedy Barn brings Christmas laughter and entertainment to Pigeon Forge appeared first on Smokies Live ."
+   "dek": "Holiday show features comedy, live music, audience favorites and live animal performances through…"
   },
   {
    "t": "Ole Smoky Distillery brings back seasonal flavors and holiday gift ideas",
@@ -953,7 +923,7 @@
    "src": "Smokies.LIVE",
    "tag": "Events",
    "w": 4,
-   "dek": "New cinnamon bread moonshine joins returning holiday favorites, including eggnog-inspired Shine Nog and […] The post Ole Smoky Distillery brings back seasonal flavors and holiday gift ideas appeared first on Smokies Live…"
+   "dek": "New cinnamon bread moonshine joins returning holiday favorites, including eggnog-inspired Shine Nog and…"
   },
   {
    "t": "Sevierville police officers reflect on responding to the deadly Gatlinburg wildfires, 10 years later",
@@ -983,7 +953,7 @@
    "src": "Smokies.LIVE",
    "tag": "Tourism",
    "w": 7,
-   "dek": "Extended-range outlook highlights Nov. 26-27 as a period to watch for the Tennessee […] The post Signs for Potential for Heavy Rain Across the Southeast During Thanksgiving appeared first on Smokies Live ."
+   "dek": "Extended-range outlook highlights Nov. 26-27 as a period to watch for the Tennessee…"
   },
   {
    "t": "Great Smoky Mountains National Park to add 638-acre tract of land",
@@ -1003,7 +973,7 @@
    "src": "Smokies.LIVE",
    "tag": "Tourism",
    "w": 7,
-   "dek": "Ezell says he is honored to continue leading statewide tourism efforts and build […] The post Mark Ezell to continue as Tennessee tourism commissioner under Gov.-elect Marsha Blackburn appeared first on Smokies Live ."
+   "dek": "Ezell says he is honored to continue leading statewide tourism efforts and build…"
   },
   {
    "t": "Wilderness at the Smokies welcomes winter with Winter Wilderland",
@@ -1013,7 +983,7 @@
    "src": "Smokies.LIVE",
    "tag": "Local",
    "w": 1,
-   "dek": "Ice skating, visits with Santa, s’mores and new interactive activities bring holiday fun […] The post Wilderness at the Smokies welcomes winter with Winter Wilderland appeared first on Smokies Live ."
+   "dek": "Ice skating, visits with Santa, s’mores and new interactive activities bring holiday fun…"
   },
   {
    "t": "Fire at Pigeon Forge motel under investigation, fire department says",
@@ -1043,7 +1013,7 @@
    "src": "Smokies.LIVE",
    "tag": "Pigeon Forge",
    "w": 2,
-   "dek": "Firefighters quickly contained the blaze to one first-floor room; no injuries were reported […] The post Fire damages room at River Chase Motel in Pigeon Forge appeared first on Smokies Live ."
+   "dek": "Firefighters quickly contained the blaze to one first-floor room; no injuries were reported…"
   },
   {
    "t": "Sevierville Police Department launches drone first responder program",
@@ -1093,7 +1063,7 @@
    "src": "Smokies.LIVE",
    "tag": "Tourism",
    "w": 7,
-   "dek": "New twice-weekly service marks the airline’s first scheduled commercial flights at McGhee Tyson […] The post Sun Country Airlines to launch nonstop flights from Knoxville to Chicago in 2027 appeared first on Smokies Live…"
+   "dek": "New twice-weekly service marks the airline’s first scheduled commercial flights at McGhee Tyson…"
   },
   {
    "t": "Ripley’s Aquarium of the Smokies returns the Sea of Trees to Gatlinburg",
@@ -1103,7 +1073,7 @@
    "src": "Smokies.LIVE",
    "tag": "Attractions",
    "w": 3,
-   "dek": "The display gives families an opportunity to enjoy holiday decorations while exploring the […] The post Ripley’s Aquarium of the Smokies returns the Sea of Trees to Gatlinburg appeared first on Smokies Live ."
+   "dek": "The display gives families an opportunity to enjoy holiday decorations while exploring the…"
   },
   {
    "t": "Tiny home community in Sevierville adds guided cave tours to guest experience",
@@ -1193,7 +1163,7 @@
    "src": "Smokies.LIVE",
    "tag": "Events",
    "w": 4,
-   "dek": "The 1.5-mile Wonders of Light Walking Trail features holiday displays, free parking and […] The post Pigeon Forge Winterfest walking trail offers free holiday light experience appeared first on Smokies Live ."
+   "dek": "The 1.5-mile Wonders of Light Walking Trail features holiday displays, free parking and…"
   },
   {
    "t": "Smokies forecast: Warmer weather returns next week as high pressure takes over",
@@ -1203,7 +1173,7 @@
    "src": "Smokies.LIVE",
    "tag": "Weather",
    "w": 6,
-   "dek": "Cooler-than-normal temperatures will gradually give way to a warming trend, with sunshine and […] The post Smokies forecast: Warmer weather returns next week as high pressure takes over appeared first on Smokies Live ."
+   "dek": "Cooler-than-normal temperatures will gradually give way to a warming trend, with sunshine and…"
   },
   {
    "t": "Ober Gatlinburg receives first natural snowfall of 2026-27 winter season",
@@ -1223,7 +1193,7 @@
    "src": "Smokies.LIVE",
    "tag": "Events",
    "w": 4,
-   "dek": "Book celebrates the power of pet adoption while raising money for the Sevier […] The post Sevier County author shares heartwarming story of Santa and shelter dog Mary in new Christmas book appeared first on Smokies Live…"
+   "dek": "Book celebrates the power of pet adoption while raising money for the Sevier…"
   },
   {
    "t": "WBIR former and current employees reflect on Gatlinburg wildfires, 10 years later",
@@ -1243,7 +1213,7 @@
    "src": "Smokies.LIVE",
    "tag": "Weather",
    "w": 6,
-   "dek": "GATLINBURG, Tenn. (Smokies.LIVE Storm Center) — Sunshine is expected to return to the […] The post A Sunny Weekend Ahead, But Cold Mornings Bring Frost Concerns appeared first on Smokies Live ."
+   "dek": "GATLINBURG, Tenn. (Smokies.LIVE Storm Center) — Sunshine is expected to return to the…"
   },
   {
    "t": "FAA Issues Nationwide Ground Stop After Equipment Outage; Knoxville Flights Delayed",
@@ -1303,7 +1273,7 @@
    "src": "Smokies.LIVE",
    "tag": "Weather",
    "w": 6,
-   "dek": "GATLINBURG, Tenn. (Smokies.LIVE Storm Center) — Winter weather is moving into the higher […] The post Snow Tracker Alert: Mountain snow expected through early Saturday appeared first on Smokies Live ."
+   "dek": "GATLINBURG, Tenn. (Smokies.LIVE Storm Center) — Winter weather is moving into the higher…"
   },
   {
    "t": "Dollywood and Allegiant team up for first-of-its-kind fan flights from Orlando to the Smokies",

@@ -21,7 +21,7 @@ const METROS = [
 const SLUG = s => s.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
 const TOWNS = ['Gatlinburg', 'Pigeon Forge', 'Sevierville', 'Wears Valley', 'Pittman Center', 'Kodak', 'Townsend', 'Walland'];
 const JOIN = 'https://join.thesmokiesbrief.com/signup';
-const SIGNUP_LINE = 'Free alerts and the Monday Brief, plus an occasional note from our publisher\u2019s businesses, Againstay and The Host Builder. Unsubscribe any time.';
+const SIGNUP_LINE = 'Free alerts (and the Monday Brief if you tick the box), plus an occasional note from our publisher\u2019s businesses, Againstay and The Host Builder. Unsubscribe any time.';
 
 module.exports = function buildOwners({ page, out, esc, SITE, root, TODAY }) {
   const S = JSON.parse(fs.readFileSync(path.join(root, 'data', 'owners', 'summary.json'), 'utf8'));
@@ -60,7 +60,7 @@ module.exports = function buildOwners({ page, out, esc, SITE, root, TODAY }) {
   <div class="cw-row"><label class="cw-f"><span>Email</span><input type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label>
   <label class="cw-f cw-zip"><span>Home ZIP <small>optional</small></span><input name="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" placeholder="e.g. 33133" value="${esc(zip)}"></label></div>
   ${compact ? '' : `<fieldset class="cw-care"><legend>Who checks on it when you're not there? <small>optional</small></legend><div class="cw-radios">${[['none', 'No one nearby'], ['crew', 'My own cleaner and handyman'], ['manager', 'A management company'], ['self', 'I manage it myself']].map(([v, l]) => `<label><input type="radio" name="care" value="${v}"><span>${l}</span></label>`).join('')}</div></fieldset>`}
-  <label class="cw-also"><input type="checkbox" name="lists" value="brief" checked> Also send me the Monday Brief</label>
+  <label class="cw-also"><input type="checkbox" name="lists" value="brief"> Also send me the Monday Brief</label>
   <button class="btn btn-ember" type="submit">Start Cabin Watch</button>
   <p class="cw-fine">${SIGNUP_LINE}</p>
   <p class="cw-msg" role="status" aria-live="polite"></p>

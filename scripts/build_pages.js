@@ -42,7 +42,7 @@ const CHROME = require('./site_chrome.js');
 // Plain cross-link to the owner map and Cabin Watch on rules, market, big weekends and Brief pages.
 const OWNER_NOTE = `<aside class="pg-own"><p><b>Far from your cabin?</b> See <a href="/owners/">where Smokies cabin owners live</a>, or get a free email from <a href="/cabin-watch/">Cabin Watch</a> when a freeze, outage or storm hits your town.</p></aside>`;
 
-function page({ file, title, desc, crumbs, body, ld = [], image = 'img/share-card.jpg', imageAlt = 'The Smokies Brief: Smokies cabin news, every morning', head = '', scripts = '' }) {
+function page({ file, title, desc, crumbs, body, ld = [], image = 'img/share-card.jpg', imageAlt = 'The Smokies Brief: Smokies cabin news, every morning', head = '', scripts = '', wide = false, intro = '' }) {
   const url = SITE + file.replace(/index\.html$/, '');
   const bc = { '@type': 'BreadcrumbList', itemListElement: [['The Smokies Brief', SITE], ...crumbs].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: u.startsWith('http') ? u : SITE + u })) };
   const graph = { '@context': 'https://schema.org', '@graph': [{ '@type': 'WebPage', '@id': url, url, name: title, description: desc, inLanguage: 'en-US', isPartOf: { '@id': SITE + '#website' }, publisher: { '@id': SITE + '#org' } }, bc, ...ld] };
@@ -73,13 +73,31 @@ function page({ file, title, desc, crumbs, body, ld = [], image = 'img/share-car
 <script type="application/ld+json">${JSON.stringify(graph)}</script>
 <link rel="preconnect" href="https://api.fontshare.com">
 <link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=20261201a">
-<link rel="stylesheet" href="/pages.css?v=20261201a">
+<link rel="stylesheet" href="/styles.css?v=20261201r">
+<link rel="stylesheet" href="/pages.css?v=20261201r">
 ${head}
 </head>
 <body>
-${CHROME.siteHead(file)}
-<main class="wrap pg">
+${CHROME.siteHead(file, { localSub: true })}
+${wide ? `<main class="pg-wide">
+<div class="wrap pg pg-intro">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>${crumbs.map(([n, u], i) => i === crumbs.length - 1 ? `<span aria-current="page">${esc(n)}</span>` : `<a href="/${u}">${esc(n)}</a>`).join('')}</nav>
+${intro}
+</div>
+${body}
+<div class="wrap pg pg-outro">
+${/^(rules|market|big-weekends|brief)\//.test(file) ? OWNER_NOTE : ''}
+<aside class="pg-sub" id="subscribe">
+  <div><p class="kicker">Free every Monday</p><h2>Get the Smokies Brief in your inbox.</h2><p>Rules, numbers and news for Smoky Mountain cabin owners, in one short email.</p></div>
+  <form class="sub-form pg-sub-form" action="https://join.thesmokiesbrief.com/signup" method="post" data-signup data-done="You’re in" novalidate>
+    <input type="hidden" name="lists" value="brief"><input type="hidden" name="src" value="page-${esc(file.replace(/\/?index\.html$/, '').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase().slice(0, 34) || 'home')}"><div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <label class="sr" for="pgSubEm">Email address</label>
+    <input id="pgSubEm" name="email" type="email" placeholder="you@email.com" autocomplete="email" required>
+    <button class="btn btn-ember" type="submit">Get the Monday Brief</button>
+  </form>
+</aside>
+</div>
+</main>` : `<main class="wrap pg">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>${crumbs.map(([n, u], i) => i === crumbs.length - 1 ? `<span aria-current="page">${esc(n)}</span>` : `<a href="/${u}">${esc(n)}</a>`).join('')}</nav>
 ${body}
 ${/^(rules|market|big-weekends|brief)\//.test(file) ? OWNER_NOTE : ''}
@@ -92,7 +110,7 @@ ${/^(rules|market|big-weekends|brief)\//.test(file) ? OWNER_NOTE : ''}
     <button class="btn btn-ember" type="submit">Get the Monday Brief</button>
   </form>
 </aside>
-</main>
+</main>`}
 ${CHROME.siteFoot()}
 ${scripts}${/signup\.js/.test(scripts) ? '' : '\n<script src="/signup.js?v=3" defer></script>'}
 </body>
@@ -244,7 +262,7 @@ ${R.adr ? `<section class="pg-sec">
   <tr><th scope="row">Occupancy</th>${R.occ.map(v => `<td>${Math.round(v)}%</td>`).join('')}</tr>
   <tr><th scope="row">Season</th>${R.season.map(v => `<td>${esc(v)}</td>`).join('')}</tr>
   </tbody></table></div>
-  <p class="pg-note">Sevier County, all active Airbnb listings, ${esc(R.period)}. Source: ${ext('https://www.airroi.com/airbnb-data/united-states/tennessee/sevier-county', 'AirROI')}. Want to know how many booked nights cover your mortgage? Use the <a href="/#tools">free calculator on the homepage</a>.</p>
+  <p class="pg-note">Sevier County, all active Airbnb listings, ${esc(R.period)}. Source: ${ext('https://www.airroi.com/airbnb-data/united-states/tennessee/sevier-county', 'AirROI')}. Want to know how many booked nights cover your mortgage? Use the <a href="/market/break-even/">free break-even calculator</a>.</p>
 </section>` : ''}` };
 }
 {
@@ -254,18 +272,22 @@ ${R.adr ? `<section class="pg-sec">
   const archTitle = `Sevier County cabin market report, ${ym(asof)}`;
   out(archFile, page({ file: archFile, title: archTitle, desc: `Home values, sale prices, inventory, months of supply and nightly rates for Sevier County, Tennessee in ${ym(asof)}.`, crumbs: [['Market report', 'market/'], [ym(asof), archFile]], body: `<header class="pg-head"><p class="kicker">Monthly market report</p><h1>${esc(archTitle)}</h1><p class="pg-meta">Numbers as of ${esc(ym(asof))}. Saved when Zillow published them.</p></header>${mb.html}` }), { freeze: true });
   const months = fs.readdirSync(path.join(root, 'market')).filter(f => /^\d{4}-\d{2}\.html$/.test(f)).map(f => f.slice(0, 7)).sort().reverse();
-  const body = `<header class="pg-head">
+  const intro = `<header class="pg-head">
   <p class="kicker">Updated monthly</p>
   <h1>Sevier County cabin market report</h1>
   <p class="pg-lede">Home values, sales, supply and nightly rates for Gatlinburg, Pigeon Forge, Sevierville and the rest of Sevier County. New numbers arrive each month when Zillow publishes them, and every month is saved below.</p>
   <p class="pg-meta">Latest numbers: ${esc(ym(asof))}. Page checked ${esc(ymd(TODAY))}.</p>
-</header>
+</header>`;
+  const charts = fs.readFileSync(path.join(root, 'scripts', 'parts', 'market.html'), 'utf8').replace(/\s*<p class="sec-more"><a href="market\/">[\s\S]*?<\/p>/, '').replace('<h2 class="market-title">Sevier County cabin market</h2>', '<h2 class="market-title">The market at a glance</h2>');
+  const body = `${charts}
+<div class="wrap pg">
 ${mb.html}
 <section class="pg-sec">
   <h2>Past reports</h2>
   <ul class="pg-links">${months.map(m => `<li><a href="/market/${m}.html"><b>${esc(ym(m))}</b><span>Sevier County cabin market report</span></a></li>`).join('')}</ul>
-</section>`;
-  out('market/index.html', page({ file: 'market/index.html', title: 'Sevier County cabin market report', desc: 'Monthly Sevier County, Tennessee home values, median sale price, inventory, months of supply, days to pending and Airbnb nightly rates, from Zillow Research and AirROI.', crumbs: [['Market report', 'market/']], body }));
+</section>
+</div>`;
+  out('market/index.html', page({ file: 'market/index.html', title: 'Sevier County cabin market report', desc: 'Monthly Sevier County, Tennessee home values, median sale price, inventory, months of supply, days to pending and Airbnb nightly rates, from Zillow Research and AirROI.', crumbs: [['Market report', 'market/']], wide: true, intro, body, scripts: '<script src="/vendor/chart.umd.min.js"></script><script src="/data.js"></script><script src="/content.js"></script><script src="/app.js?v=20261201r"></script>' }));
   months.forEach(m => written.includes(`market/${m}.html`) || written.push(`market/${m}.html`));
 }
 
@@ -291,9 +313,16 @@ ${spans.length ? `<section class="pg-sec">
   <h2>Longer seasons</h2>
   <ul class="pg-links">${spans.map(s => `<li><a href="${esc(s.u)}" target="_blank" rel="noopener"><b>${esc(s.t)}</b><span>${esc(md(s.s))} to ${esc(md(s.e))}${s.e.slice(0, 4) !== s.s.slice(0, 4) ? ', ' + s.e.slice(0, 4) : ''}</span></a></li>`).join('')}</ul>
 </section>` : ''}
-<section class="pg-sec">
+<section class="pg-sec bw-remind" id="alerts">
   <h2>Get a reminder</h2>
-  <p>Add every big weekend to your calendar once, with the review date built in: <a href="webcal://thesmokiesbrief.com/data/big-weekends.ics">subscribe to the calendar</a>. Or <a href="/#subscribe">sign up for the free email alert</a> that arrives ${BIG.lead_days || 30} days before each one.</p>
+  <p>Get a free email ${BIG.lead_days || 30} days before each big weekend, with last year's average rate for that month and a quick pricing checklist. Only alerts, nothing else.</p>
+  <form class="sub-form" action="https://join.thesmokiesbrief.com/signup" method="post" data-signup data-done="You’re signed up" novalidate>
+    <input type="hidden" name="lists" value="weekends"><input type="hidden" name="src" value="big-weekends"><div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <label class="sr" for="bwEm">Email address</label>
+    <input id="bwEm" name="email" type="email" placeholder="you@email.com" autocomplete="email" required>
+    <button class="btn btn-ember" type="submit">Get big weekend alerts</button>
+  </form>
+  <p class="pg-note">Prefer your calendar? <a href="webcal://thesmokiesbrief.com/data/big-weekends.ics">Subscribe to the big weekends calendar</a>, with the review date built in.</p>
 </section>`;
   out('big-weekends/index.html', page({ file: 'big-weekends/index.html', title: 'Big weekends to price for in the Smokies', desc: 'Upcoming conventions, festivals and big draws in Pigeon Forge, Gatlinburg and Sevierville, with a date to review cabin rates and the typical nightly rate for that month.', crumbs: [['Big weekends', 'big-weekends/']], body, ld: al.slice(0, 20).map(a => ({ '@type': 'Event', name: a.title, startDate: a.start, endDate: a.end, eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled', location: { '@type': 'Place', name: a.place, address: { '@type': 'PostalAddress', addressRegion: 'TN', addressCountry: 'US', addressLocality: /gatlinburg/i.test(a.place) ? 'Gatlinburg' : /sevierville/i.test(a.place) ? 'Sevierville' : 'Pigeon Forge' } }, url: a.url })) }));
 }
@@ -441,6 +470,23 @@ var p=document.querySelector('.hb-print');if(p)p.addEventListener('click',functi
 
 // ---------- owner map and Cabin Watch (scripts/build_owners.js) ----------
 try { require('./build_owners.js')({ page, out, esc, SITE, root, TODAY }); } catch (e) { console.log('Owner pages failed: ' + e.message); }
+
+// ---------- section pages: host tools, today, news, break-even, about (scripts/build_hubs.js) ----------
+try { require('./build_hubs.js')({ page, out, esc, SITE, root, TODAY, C, D, md }); } catch (e) { console.log('Section pages failed: ' + e.message); if (process.env.STRICT) throw e; }
+
+// ---------- shared header and footer on hand-edited pages (scripts/site_chrome.js) ----------
+{
+  const issues = fs.existsSync(path.join(root, 'brief')) ? fs.readdirSync(path.join(root, 'brief')).filter(f => /^\d{4}-\d{2}-\d{2}\.html$/.test(f)).sort() : [];
+  const latest = issues.length ? 'brief/' + issues.at(-1) : 'brief/';
+  for (const f of ['index.html', 'cards.html', 'posts.html', 'checklists.html', 'privacy.html', 'thanks.html']) {
+    const p = path.join(root, f); if (!fs.existsSync(p)) continue;
+    const old = fs.readFileSync(p, 'utf8');
+    let html = CHROME.syncChrome(old, f);
+    html = html.replace(/<!-- LATESTISSUE:START -->[\s\S]*?<!-- LATESTISSUE:END -->/, `<!-- LATESTISSUE:START --><a href="${latest}">Read the latest Monday Brief →</a><!-- LATESTISSUE:END -->`)
+      .replace(/<!-- SEEISSUE:START -->[\s\S]*?<!-- SEEISSUE:END -->/, `<!-- SEEISSUE:START --><a href="${latest}">See the latest issue</a><!-- SEEISSUE:END -->`);
+    if (html !== old) fs.writeFileSync(p, html);
+  }
+}
 
 // ---------- sitemap ----------
 {

@@ -162,6 +162,7 @@
     set('mrMosNote', `Homes for sale \u00f7 monthly sales. Under 6 favors sellers, over 6 favors buyers. Was ${mmin} in ${nice(D.mos.dates[mi])}.`);
     if (D.ladderAsof){ const l = ym(D.ladderAsof); set('mrLadNote', `Typical home value by bedroom count, change vs. ${FULL[l.m]} ${l.y - 1}.`); }
     set('tMkVal', `${h}<small>/100</small>`, true);
+    set('tMosVal', `${mos}<small> months</small>`, true);
     set('tMkSub', `${lbl} \u00b7 under 50 favors buyers`);
     // plain-language lines, written from the numbers (no AI)
     const up = v => (v >= 0 ? 'up ' : 'down ') + Math.abs(v).toFixed(Math.abs(v) < 10 ? 1 : 0) + '%';

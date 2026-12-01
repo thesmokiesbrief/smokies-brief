@@ -1,0 +1,53 @@
+<!-- RIGHT NOW -->
+<section id="now" class="now">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title">Right now in Sevier County</h2>
+      <p class="sec-note"><span class="upd">Live</span> Power, weather and official alerts</p>
+    </div>
+    <div class="now-grid">
+      <article class="panel power" id="power">
+        <div class="pw-cols">
+          <div class="pw-stats">
+            <div class="panel-top"><h3 class="panel-title">Power outages</h3><span class="pw-time" id="pwTime">Updated 5:41 a.m.</span></div>
+            <p class="pw-big"><span id="pwNow">0</span> <span>customers out now</span></p>
+            <p class="panel-note" id="pwNote">Of 65,589 served by Sevier County Electric System, which covers most of Sevier County plus Townsend and part of Walland. No planned outages posted.</p>
+            <div class="pw-chart" id="pwChart" aria-label="Customers without power, last 48 hours"></div>
+            <div class="pw-axis"><span>48 hours ago</span><span>24 hours ago</span><span>Now</span></div>
+            <p class="pw-peak" id="pwPeak">Peak in the last 48 hours: <b>502 customers</b>.</p>
+            <p class="pw-links"><a class="lnk" href="https://viewer.sces.net" target="_blank" rel="noopener">Official SCES outage map →</a><span>Report an outage: <a href="tel:+18657746300">865-774-6300</a></span></p>
+          </div>
+          <div class="pw-mapwrap">
+            <div class="pw-map" id="pwMap" role="img" aria-label="Map of current power outages in Sevier County"></div>
+            <div class="pw-overlay" id="pwOverlay"><b>No outages right now</b><span>Outages appear here as dots sized by how many customers are out.</span></div>
+            <div class="pw-legend"><span><i class="lg-dot"></i>Outage</span><span><i class="lg-area"></i>Affected area</span><span><i class="lg-line"></i>Sevier County</span></div>
+            <button class="pw-demo" id="pwDemo" type="button" aria-pressed="false">Show an example</button>
+          </div>
+        </div>
+        <div class="pw-check" id="pwCheck">
+          <div class="pc-head">
+            <div><h4>Does my cabin have power?</h4><p>Type a property address, or tap the map where it is. Add more than one to check all your cabins at once.</p></div>
+          </div>
+          <form class="pc-form" id="pcForm" autocomplete="off">
+            <label class="sr" for="pcAddr">Property address</label>
+            <input id="pcAddr" type="text" placeholder="Street address, city (for example: 1011 Banner Rd, Gatlinburg)" required>
+            <button class="btn btn-sm btn-ember" type="submit">Check power</button>
+          </form>
+          <ul class="pc-list" id="pcList" aria-live="polite"></ul>
+          <p class="pc-fine">This checks the address against outages reported to Sevier County Electric. It can't see your meter. If the lights are out and nothing shows here, call <a href="tel:+18657746300">865-774-6300</a>. Addresses are looked up with free public geocoders (the U.S. Census, with Photon as a backup) and aren't saved by this site. <span id="pcSave" hidden><a href="#" id="pcLink">Bookmark this link</a> to check the same cabins next time.</span></p>
+        </div>
+      </article>
+      <article class="panel wx">
+        <div class="panel-top"><h3 class="panel-title">Gatlinburg forecast</h3><a class="lnk" href="https://forecast.weather.gov/MapClick.php?lat=35.7143&lon=-83.5102" target="_blank" rel="noopener">NWS →</a></div>
+        <ul class="wx-list" id="wxList"><li><span class="wx-n">Tuesday</span><span class="wx-t">63°</span><span class="wx-f">Sunny</span></li><li><span class="wx-n">Tuesday Night</span><span class="wx-t">39°</span><span class="wx-f">Mostly Clear</span></li><li><span class="wx-n">Wednesday</span><span class="wx-t">66°</span><span class="wx-f">Sunny</span></li><li><span class="wx-n">Wednesday Night</span><span class="wx-t">42°</span><span class="wx-f">Mostly Clear</span></li><li><span class="wx-n">Thursday</span><span class="wx-t">67°</span><span class="wx-f">Mostly Sunny</span></li></ul>
+        <p class="wx-ok" id="wxAlert">No active weather alerts for Gatlinburg.</p>
+      </article>
+      <article class="panel accts">
+        <div class="panel-top"><h3 class="panel-title">Official accounts on X</h3></div>
+        <div class="acct-list"><a class="acct" href="https://x.com/GreatSmokyNPS" target="_blank" rel="noopener"><span class="acct-x" aria-hidden="true">𝕏</span><span><b>@GreatSmokyNPS</b><em>Great Smoky Mountains NP</em><small>Road closures, trail and weather updates. The park's road-status account retired, so updates post here now.</small></span></a><a class="acct" href="https://x.com/SevierSheriff" target="_blank" rel="noopener"><span class="acct-x" aria-hidden="true">𝕏</span><span><b>@SevierSheriff</b><em>Sevier County Sheriff's Office</em><small>Crashes, road blockages and public-safety notices.</small></span></a><a class="acct" href="https://x.com/SevierCounty" target="_blank" rel="noopener"><span class="acct-x" aria-hidden="true">𝕏</span><span><b>@SevierCounty</b><em>Sevier County Government</em><small>Office closures, county events and announcements.</small></span></a><a class="acct" href="https://x.com/GatlinburgCity" target="_blank" rel="noopener"><span class="acct-x" aria-hidden="true">𝕏</span><span><b>@GatlinburgCity</b><em>City of Gatlinburg</em><small>City notices, police and fire department events.</small></span></a></div>
+        <p class="panel-note">Follow these for real-time notices. Each link opens the account on X.</p>
+      </article>
+    </div>
+    <a class="cw-strip" href="/cabin-watch/?src=today-power"><span class="fr-tag fr-auto">Free · Automatic</span><b>Get an email when power goes out, a hard freeze or a big storm hits your cabin&rsquo;s town.</b><span class="cw-strip-cta">Start Cabin Watch →</span></a>
+  </div>
+</section>

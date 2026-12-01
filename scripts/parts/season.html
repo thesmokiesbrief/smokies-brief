@@ -1,0 +1,17 @@
+<div class="season-box" id="checklists">
+      <div class="season-txt">
+        <span class="fr-tag">Free · Check off, print or add reminders</span>
+        <h3>Seasonal checklists for your cabin</h3>
+        <p>Winterizing, hot tub, gutters and spring opening, written for mountain rentals. Send a list to your cleaner or handyman in one tap.</p>
+        <a class="fr-cta" href="/checklists.html">Open the checklists &rarr;</a>
+      </div>
+      <div class="season-tiles">
+        <a href="/checklists.html#winterizing" data-m="10,11,12,1,2"><img src="/img/winter.webp" alt="" loading="lazy" width="300" height="200"><b>Winterizing</b><small>Oct to Nov</small></a>
+        <a href="/checklists.html#hot-tub" data-m="all"><img src="/img/hottub.webp" alt="" loading="lazy" width="300" height="200"><b>Hot tub</b><small>Every turnover</small></a>
+        <a href="/checklists.html#gutters" data-m="11,12,5"><img src="/img/cabin.webp" alt="" loading="lazy" width="300" height="200"><b>Gutters</b><small>Late fall and spring</small></a>
+        <a href="/checklists.html#spring-opening" data-m="3,4"><img src="/img/spring.webp" alt="" loading="lazy" width="300" height="200"><b>Spring opening</b><small>Mar to Apr</small></a>
+      </div>
+    </div>
+    <script>
+      (function(){var m=new Date().getMonth()+1;document.querySelectorAll('.season-tiles a').forEach(function(a){var d=a.getAttribute('data-m');var b=document.createElement('span');if(d==='all'){b.className='st-b st-on';b.textContent='Ongoing';}else if(d.split(',').map(Number).indexOf(m)>-1){b.className='st-b';b.textContent='Due now';}else return;a.appendChild(b);});})();
+    </script>
