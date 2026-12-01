@@ -1,1 +1,15 @@
-{"posts":[],"rules":[],"fails":{}}
+{
+ "posts": [
+  {
+   "date": "2026-12-01",
+   "at": "2026-12-01T13:29:30.388Z",
+   "key": "roads",
+   "kind": "daily",
+   "mode": "draft",
+   "id": "6b0ecbbad86d091bb4b74ef7",
+   "file": "posts/fb/2026-12-01-roads-draft.jpg"
+  }
+ ],
+ "rules": [],
+ "fails": {}
+}
