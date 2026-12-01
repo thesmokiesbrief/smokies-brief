@@ -70,6 +70,9 @@ const PNAME = { airbnb: 'Airbnb', vrbo: 'Vrbo', hospitable: 'Hospitable' };
 const MONS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const past = lbl => { const m = /^([A-Z][a-z]{2}) (\d{1,2})$/.exec(lbl || ''); if (!m || !MONS.includes(m[1])) return false; const y = +today.slice(0, 4), mo = MONS.indexOf(m[1]); let d = `${y}-${String(mo + 1).padStart(2, '0')}-${m[2].padStart(2, '0')}`; if (d > addDays(today, 200)) d = `${y - 1}${d.slice(4)}`; return d < today; };
 if (N.week) N.week = ageDays > 10 ? [] : N.week.filter(w => !past(w[0]));
+// Busy park days: only the ones still ahead (same reader as the site, busy.js)
+let busyAhead = '';
+try { const bx = { window: {} }; require('vm').runInNewContext(fs.readFileSync(path.join(root, 'busy.js'), 'utf8'), bx); busyAhead = bx.window.SBBusy(N.busyDays, today); } catch (e) { busyAhead = N.busyDays || ''; }
 const subject = `The Monday Brief: ${fmt(today)}`;
 const preview = [...(N.week || []).map(w => w[1]), ...heads.map(h => h.t)].slice(0, 2).join(' \u00b7 ') || 'This week in the Smokies for cabin owners and hosts.';
 const content = `
@@ -84,14 +87,15 @@ const content = `
   ${thisWeek.length ? h2('On the calendar this week') + ul(thisWeek.map(e => li(`<b>${esc(range(e.d, e.e))}</b> &middot; ${e.u ? `<a href="${esc(e.u)}" style="color:#9A4521">${esc(e.t)}</a>` : esc(e.t)}${e.p ? ` <span style="color:#7A817B">(${esc(e.p)})</span>` : ''}`))) : ''}
   ${bigAhead.length ? h2('Big weekends to price now') + ul(bigAhead.map(e => li(`<b>${esc(range(e.d, e.e))}</b> &middot; ${esc(e.t)}`))) : ''}
   ${(N.roads || []).length ? h2('Park roads') + ul([...N.roads, ...(N.roadsSoon ? [N.roadsSoon] : [])].map(r => li(esc(r)))) : ''}
-  ${N.busyDays ? `<p style="${s}margin:10px 0 0;font-size:15px"><b>Busiest park days ahead:</b> ${esc(N.busyDays)}. Expect full lots and slow traffic, and give guests a heads-up.</p>` : ''}
+  ${busyAhead ? `<p style="${s}margin:10px 0 0;font-size:15px"><b>Busiest park days ahead:</b> ${esc(busyAhead)}. Expect full lots and slow traffic, and give guests a heads-up.</p>` : ''}
   ${R ? h2('The market') + `<p style="${s}margin:0;font-size:15px;line-height:1.55">Last year in ${MON[m]}, the average Smokies rental got <b>$${R.adr[m]} a night</b> at <b>${R.occ[m]}% occupancy</b> (${esc(R.season[m].toLowerCase())} season).</p>` : ''}
   <!--WATCH-->
   ${h2('Free this week')}
   ${ul([
+    li(`<b>For your guests this week:</b> <a href="${SITE}/host-tools/guest-guide/?src=brief" style="color:#9A4521">a free guest guide</a> with events, weather and park roads for their dates, or a <a href="${SITE}/host-tools/check-in-message/?src=brief" style="color:#9A4521">check-in message</a> with today's info`),
     li(`<a href="${SITE}/posts.html" style="color:#9A4521">Ready-to-post images</a> for your Facebook page or groups`),
     li(`<a href="${SITE}/checklists.html" style="color:#9A4521">Seasonal cabin checklists</a> with what's due now`),
-    li(`<a href="${SITE}/#power" style="color:#9A4521">Does my cabin have power?</a> Check any address against reported outages`)
+    li(`<a href="${SITE}/today/#power" style="color:#9A4521">Does my cabin have power?</a> Check any address against reported outages`)
   ])}
   <p style="margin:24px 0 8px">${btn('Open today\u2019s Smokies Brief', SITE)}</p>
   <p style="${s}margin:16px 0 0;font-size:12px;color:#7A817B;line-height:1.5">Updated every morning at ${SITE.replace(/^https?:\/\//, '')}. Market numbers: AirROI${R ? ', ' + esc(R.period) : ''}. Forward this to another host who'd want it.</p>

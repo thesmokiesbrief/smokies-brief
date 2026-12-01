@@ -124,7 +124,7 @@ async function saveState(S) {
       if (best) { const b = byTown[best] = byTown[best] || { n: 0, mins: 1e9 }; b.n += n; b.mins = Math.min(b.mins, mins); }
     }
     S.power = seen;
-    for (const [town, b] of Object.entries(byTown)) if (b.n >= 50) { const m = b.mins >= 60 ? `${Math.floor(b.mins / 60)} hour${b.mins >= 120 ? 's' : ''}` : `${Math.floor(b.mins / 5) * 5} minutes`; add({ key: `power|${town}|${today}`, town, kind: 'power', title: `About ${Math.round(b.n / 10) * 10 || b.n} customers without power`, detail: `Sevier County Electric shows about ${b.n} customers out near ${town}, out for at least ${m}.`, url: SITE + '/#power' }); }
+    for (const [town, b] of Object.entries(byTown)) if (b.n >= 50) { const m = b.mins >= 60 ? `${Math.floor(b.mins / 60)} hour${b.mins >= 120 ? 's' : ''}` : `${Math.floor(b.mins / 5) * 5} minutes`; add({ key: `power|${town}|${today}`, town, kind: 'power', title: `About ${Math.round(b.n / 10) * 10 || b.n} customers without power`, detail: `Sevier County Electric shows about ${b.n} customers out near ${town}, out for at least ${m}.`, url: SITE + '/today/#power' }); }
   } catch (e) { problems.push('power'); }
 
   // 3. Burn-permit suspensions in the Brief's own headlines (last 2 days)
@@ -151,7 +151,7 @@ async function saveState(S) {
   // WATCH_FAKE=1 adds two made-up items (test mode only, test state only)
   if (FAKE && MODE === 'test') {
     add({ key: `fake|freeze|${now.getTime()}`, town: 'Gatlinburg', kind: 'freeze', title: 'Hard Freeze Warning', detail: 'TEST: Hard Freeze Warning issued for Gatlinburg. Until Wed 10:00 AM.', url: SITE });
-    add({ key: `fake|power|${now.getTime()}`, town: 'Wears Valley', kind: 'power', title: 'About 120 customers without power', detail: 'TEST: Sevier County Electric shows about 120 customers out near Wears Valley, out for at least 20 minutes.', url: SITE + '/#power' });
+    add({ key: `fake|power|${now.getTime()}`, town: 'Wears Valley', kind: 'power', title: 'About 120 customers without power', detail: 'TEST: Sevier County Electric shows about 120 customers out near Wears Valley, out for at least 20 minutes.', url: SITE + '/today/#power' });
   }
   const cut = etDate(new Date(now - 4 * 864e5));
   const prune = () => {

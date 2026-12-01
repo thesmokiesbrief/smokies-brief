@@ -29,7 +29,7 @@ jobs:
         run: |
           git config user.name "smokies-brief-bot"
           git config user.email "bot@thesmokiesbrief.com"
-          git add index.html data/headlines.json
+          git add index.html news/index.html data/headlines.json
           git commit -m "Headlines $(date -u +%FT%H:%MZ)" || { echo "No new headlines"; exit 0; }
           git pull --rebase -X theirs origin main
           git push

@@ -100,7 +100,7 @@ async function outageAlert(sample) {
   const towns = Object.entries(c.by).sort((a, b) => b[1] - a[1]).slice(0, 4);
   const h1 = `About ${fmt(c.total)} customers without power in Sevier County`;
   const a = { img: 'cabin', kick: 'Power outage', h1, tagw: 190, rows: towns.map(([t, n]) => [fmt(n), esc(t === 'Sevier County' ? 'Elsewhere in the county' : 'Near ' + t), 'customers out right now']), note: '<b>When it’s back:</b> have someone check the hot tub, the fridge and any breakers that tripped.', credit: 'Source: Sevier County Electric System outage map' };
-  const caption = `${h1} right now, according to Sevier County Electric, out at least 15 minutes. ${towns.map(([t, n]) => `${t === 'Sevier County' ? 'Elsewhere in the county' : t}: about ${fmt(n)}`).join('. ')}.\n\nIf you have guests in, give them a heads-up. When it's back, have someone check the hot tub, the fridge and any breakers that tripped.\n\nLive outage map: ${SITE}/#power\nFree Cabin Watch alerts for your cabin's town: ${SITE}/cabin-watch/\n\n${TAGS} #PowerOutage`;
+  const caption = `${h1} right now, according to Sevier County Electric, out at least 15 minutes. ${towns.map(([t, n]) => `${t === 'Sevier County' ? 'Elsewhere in the county' : t}: about ${fmt(n)}`).join('. ')}.\n\nIf you have guests in, give them a heads-up. When it's back, have someone check the hot tub, the fridge and any breakers that tripped.\n\nLive outage map: ${SITE}/today/#power\nFree Cabin Watch alerts for your cabin's town: ${SITE}/cabin-watch/\n\n${TAGS} #PowerOutage`;
   return { key: 'outage', kind: 'outage', query: 't=alert&a=' + encodeURIComponent(JSON.stringify(a)), caption };
 }
 
