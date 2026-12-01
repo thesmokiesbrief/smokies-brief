@@ -193,7 +193,7 @@ async function saveState(S) {
     ${es.map(e => `<p style="${s}margin:0 0 8px;font-size:15px;line-height:1.5"><b>${esc(e.town)}:</b> ${esc(e.detail)} <a href="${esc(e.kind === 'power' ? M.link('power', 'watch-alert') : e.url)}" style="color:#9A4521">Details</a></p>`).join('')}
     <p style="${s}margin:8px 0 0;font-size:14px;line-height:1.5;color:#4A524C">${TIP[k]}</p></div>`).join('')}
   ${far ? `<p style="${s}margin:18px 0 0;font-size:13px;line-height:1.5;color:#7A817B"><b>From our publisher:</b> no one nearby to check? <a href="${M.link('fullcare', 'watch-alert')}" style="color:#9A4521">Againstay</a> does freeze and storm checks for owners who live away. Full care from $549 a month.</p>` : ''}
-  ${M.footer(s, `You\u2019re getting this because you signed up for Cabin Watch for ${esc(towns.join(', '))} at thesmokiesbrief.com. One Cabin Watch email a day at most.`)}
+  ${M.footer(s, `You\u2019re getting this because you signed up for Cabin Watch for ${esc(towns.join(', '))} at thesmokiesbrief.com. One Cabin Watch email a day at most.`, 'watch')}
 </div>`, 'watch-alert');
     if (!preview) preview = `<p style="font:13px Arial;color:#7A817B">Subject: <b>${esc(subject)}</b></p>` + html.replace(/\{\{C\}\}/g, 'PREVIEW');
     if (DRY) { n++; continue; }

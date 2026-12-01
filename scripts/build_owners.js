@@ -259,7 +259,7 @@ ${method}`;
       ['How often will I get emails?', 'Only when something happens in a town you picked, and never more than one Cabin Watch email a day, even if you pick several towns. You also get the Monday Brief if you leave that box checked.'],
       ['Where do the alerts come from?', 'The National Weather Service (freeze, storm, wind, flood and red flag warnings, and forecast lows), the Sevier County Electric System outage map, the National Park Service (park road closures), and local news for burn-permit suspensions.'],
       ['Which towns are covered?', TOWNS.join(', ') + '. Power outage alerts use the Sevier County Electric System map, which covers Sevier County and Townsend. Parts of Walland get power from Alcoa Electric, so a Walland outage may not show up.'],
-      ['How do I stop it?', 'Every email has an unsubscribe link at the bottom. Click it, then press the button to confirm, and all Brief emails stop.']
+      ['How do I stop it?', 'Every email has an unsubscribe link at the bottom. Click it to stop just Cabin Watch and keep the Monday Brief, or stop every Brief email.']
     ];
     const body = `<header class="pg-head oh">
   <p class="kicker">Free · Cabin Watch</p>

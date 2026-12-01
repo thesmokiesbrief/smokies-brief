@@ -65,7 +65,7 @@ const content = `
 (async () => {
   if (HLM) {
     const M = require('./hl_mail.js');
-    const html = M.tagSite(`<div style="display:none;max-height:0;overflow:hidden">${esc(preview)}</div>` + content.replace(/<\/div>\s*$/, M.footer(s, 'You\u2019re getting this because you signed up for big weekend alerts at thesmokiesbrief.com.') + '</div>'), 'weekend-alert');
+    const html = M.tagSite(`<div style="display:none;max-height:0;overflow:hidden">${esc(preview)}</div>` + content.replace(/<\/div>\s*$/, M.footer(s, 'You\u2019re getting this because you signed up for big weekend alerts at thesmokiesbrief.com.', 'weekends') + '</div>'), 'weekend-alert');
     const list = await M.listContacts('list: big weekends');
     if (DRY) { fs.writeFileSync(path.join(root, 'data', 'alert-preview.html'), `<!doctype html><meta charset="utf-8"><body style="margin:0;padding:24px;background:#F4EFE6"><p style="font:13px Arial;color:#7A817B">Subject: <b>${esc(subject)}</b></p>${html.replace(/\{\{C\}\}/g, 'PREVIEW')}</body>`); console.log(`DRY RUN. ${subject}. Would send to ${list.length}.`); return; }
     const r = await M.sendAll(list, subject, html);

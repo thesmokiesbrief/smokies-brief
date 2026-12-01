@@ -46,7 +46,9 @@ async function listContacts(tag, { only = TEST } = {}) {
   return out;
 }
 
-const footer = (s, why) => `<p style="${s}margin:22px 0 0;font-size:12px;color:#7A817B;line-height:1.5">${why} <a href="${JOIN}/u?c={{C}}" style="color:#9A4521">Unsubscribe</a> from every Smokies Brief email. The Smokies Brief, PO Box 115, Alcoa, TN 37701.</p>`;
+const NAMES = { brief: 'the Monday Brief', weekends: 'Big weekend alerts', watch: 'Cabin Watch' };
+// list: which list this email is for, so its link can stop just that one ("brief", "weekends" or "watch").
+const footer = (s, why, list) => `<p style="${s}margin:22px 0 0;font-size:12px;color:#7A817B;line-height:1.5">${why} ${NAMES[list] ? `<a href="${JOIN}/u?c={{C}}&l=${list}" style="color:#9A4521">Unsubscribe from ${NAMES[list]}</a> or <a href="${JOIN}/u?c={{C}}" style="color:#9A4521">choose which emails you get</a>.` : `<a href="${JOIN}/u?c={{C}}" style="color:#9A4521">Unsubscribe</a> or choose which emails you get.`} The Smokies Brief, PO Box 115, Alcoa, TN 37701.</p>`;
 const link = (key, src) => `${JOIN}/go?c={{C}}&l=${key}&s=${src}`;
 
 // Sends html (with {{C}} placeholders for the contact id) to each contact. personalize(c, html) can tailor it.

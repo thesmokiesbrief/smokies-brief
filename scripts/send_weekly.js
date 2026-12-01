@@ -112,7 +112,7 @@ let WATCH_URL = SITE + '/cabin-watch/?src=brief';
     const M = require('./hl_mail.js');
     WATCH_URL = M.link('watch', 'brief');
     const pre = `<div style="display:none;max-height:0;overflow:hidden">${esc(preview)}</div>`;
-    const html = M.tagSite(pre + content.replace(/<\/div>\s*$/, M.footer(s, 'You\u2019re getting this because you signed up for the Monday Brief at thesmokiesbrief.com.') + '</div>'), 'monday-brief');
+    const html = M.tagSite(pre + content.replace(/<\/div>\s*$/, M.footer(s, 'You\u2019re getting this because you signed up for the Monday Brief at thesmokiesbrief.com.', 'brief') + '</div>'), 'monday-brief');
     const list = await M.listContacts('list: monday brief');
     const F = await M.api('GET', '/locations/{loc}/customFields');
     const townsId = ((F.data && F.data.customFields) || []).find(f => f.fieldKey === 'contact.cabin_towns')?.id;

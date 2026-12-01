@@ -1,6 +1,6 @@
 // The Smokies Brief signup service (join.thesmokiesbrief.com), a Cloudflare Worker. No AI, no tracking.
 //   POST /signup        the Brief's own forms (Monday Brief, Big weekend alerts, Cabin Watch) -> HighLevel contact + tags
-//   GET|POST /u         unsubscribe from every Smokies Brief email (link in every email: /u?c=<contactId>)
+//   GET|POST /u         unsubscribe page (link in every email: /u?c=<contactId>&l=<list>): stop one list, choose lists, or stop everything
 //   POST /unsub-email   the privacy page's unsubscribe form (by email address)
 //   GET /go             email link redirect: tags the reader's click in HighLevel, then sends them on (/go?c=<id>&l=<key>)
 //   POST /admin/hl      HighLevel API pass-through for the site's GitHub jobs (needs ADMIN_KEY)
@@ -63,7 +63,7 @@ const arr = (v) => (v === undefined || v === null || v === '' ? [] : [].concat(v
 
 function page(title, body) {
   return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)} · The Smokies Brief</title>
-<style>body{margin:0;background:#F4EFE6;color:#1F2A24;font:17px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:560px;margin:12vh auto;padding:0 24px}h1{font:500 34px/1.15 Georgia,serif;margin:0 0 14px}a{color:#B4532A}button{font:600 16px system-ui;background:#1F3329;color:#fff;border:0;border-radius:999px;padding:12px 22px;cursor:pointer}.k{font:700 12px system-ui;letter-spacing:.12em;text-transform:uppercase;color:#B4532A}</style></head><body><main><p class="k">The Smokies Brief</p>${body}</main></body></html>`, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+<style>body{margin:0;background:#F4EFE6;color:#1F2A24;font:17px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:560px;margin:12vh auto;padding:0 24px}h1{font:500 34px/1.15 Georgia,serif;margin:0 0 14px}a{color:#B4532A}button{font:600 16px system-ui;background:#1F3329;color:#fff;border:0;border-radius:999px;padding:12px 22px;cursor:pointer}.k{font:700 12px system-ui;letter-spacing:.12em;text-transform:uppercase;color:#B4532A}h2{font:500 22px/1.2 Georgia,serif;margin:34px 0 10px}.ck{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #DDD5C7;border-radius:12px;padding:12px 14px;margin:0 0 10px;cursor:pointer;line-height:1.4}.ck input{width:20px;height:20px;margin:2px 0 0;accent-color:#1F3329;flex:none}.ck span{font-size:15px;color:#4A524C}.ck b{color:#1F2A24;font-size:16px}form button{margin-top:6px}button.alt{background:transparent;color:#1F3329;border:1.5px solid #1F3329}.or{margin:22px 0 4px;font-size:15px;color:#4A524C}</style></head><body><main><p class="k">The Smokies Brief</p>${body}</main></body></html>`, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
 }
 
 async function signup(req, env, ctx) {
@@ -126,12 +126,57 @@ async function unsubscribeId(env, id) {
   return ok;
 }
 
+// Removes just some lists (never adds one). Removing the last list turns off email entirely, same as "everything".
+async function removeLists(env, id, keys) {
+  const tags = keys.map((k) => LISTS[k]);
+  const t = await hl(env, 'DELETE', `/contacts/${id}/tags`, { tags });
+  if (!t.ok) { console.log('list removal failed', t.status); return false; }
+  const g = await hl(env, 'GET', `/contacts/${id}`);
+  const c = g.ok && g.data && g.data.contact;
+  const ok = !!c && !tags.some((l) => (c.tags || []).includes(l));
+  if (!ok) console.log('list removal readback did not match');
+  return ok;
+}
+
+const NAMES = { brief: 'the Monday Brief', weekends: 'Big weekend alerts', watch: 'Cabin Watch' };
+const ABOUT = { brief: 'The week in the Smokies, every Monday morning', weekends: 'A heads-up 30 days before busy weekends', watch: 'Freeze, outage and storm alerts for your cabin\u2019s town' };
+const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+const listText = (keys) => keys.map((k) => NAMES[k]).join(keys.length > 2 ? ', ' : ' and ').replace(/, ([^,]*)$/, ' and $1');
+
+// The link in every email: /u?c=<contactId>&l=<list>. GET only shows a page (mail scanners open links); buttons POST.
 async function unsub(req, env, url) {
-  const c = req.method === 'POST' ? (await readBody(req)).c : url.searchParams.get('c');
+  const b = req.method === 'POST' ? await readBody(req) : {};
+  const c = req.method === 'POST' ? b.c : url.searchParams.get('c');
+  const L = req.method === 'POST' ? '' : url.searchParams.get('l');
   if (!okId(c)) return page('Unsubscribe', '<h1>That link is missing a piece.</h1><p>Use the unsubscribe form on our <a href="https://thesmokiesbrief.com/privacy.html#unsubscribe">privacy page</a> instead. It takes your email address.</p>');
-  if (req.method !== 'POST') return page('Unsubscribe', `<h1>Stop all Smokies Brief emails?</h1><p>This stops the Monday Brief, Big weekend alerts and Cabin Watch.</p><form method="post" action="/u"><input type="hidden" name="c" value="${esc(c)}"><button>Unsubscribe me</button></form>`);
-  const ok = await unsubscribeId(env, c);
-  return page('Unsubscribed', ok ? '<h1>You’re unsubscribed.</h1><p>You won’t get any more Smokies Brief emails. Changed your mind? <a href="https://thesmokiesbrief.com/#subscribe">Sign up again</a> any time.</p>' : '<h1>That didn’t go through.</h1><p>Please try the button again in a minute, use the form on our <a href="https://thesmokiesbrief.com/privacy.html#unsubscribe">privacy page</a>, or email hello@thesmokiesbrief.com and we’ll take you off by hand.</p>');
+  const allForm = (label = 'Unsubscribe me', alt = false) => `<form method="post" action="/u"><input type="hidden" name="c" value="${esc(c)}"><input type="hidden" name="do" value="all"><button${alt ? ' class="alt"' : ''}>${label}</button></form>`;
+  const g = await hl(env, 'GET', `/contacts/${c}`);
+  const ct = g.ok && g.data && g.data.contact;
+  const off = !!ct && (ct.dnd || ((ct.dndSettings || {}).Email || {}).status === 'active');
+  const on = ct ? Object.keys(LISTS).filter((k) => (ct.tags || []).includes(LISTS[k])) : [];
+  const again = 'Changed your mind? <a href="https://thesmokiesbrief.com/#subscribe">Sign up again</a> any time.';
+  const fail = '<h1>That didn\u2019t go through.</h1><p>Please try the button again in a minute, use the form on our <a href="https://thesmokiesbrief.com/privacy.html#unsubscribe">privacy page</a>, or email hello@thesmokiesbrief.com and we\u2019ll take you off by hand.</p>';
+
+  if (req.method === 'POST') {
+    if (b.do === 'all' || !ct) return page('Unsubscribed', (await unsubscribeId(env, c)) ? `<h1>You\u2019re unsubscribed.</h1><p>You won\u2019t get any more Smokies Brief emails. ${again}</p>` : fail);
+    const keep = arr(b.keep).filter((k) => on.includes(k));
+    const drop = on.filter((k) => !keep.includes(k));
+    if (!keep.length) return page('Unsubscribed', (await unsubscribeId(env, c)) ? `<h1>You\u2019re unsubscribed.</h1><p>You won\u2019t get any more Smokies Brief emails. ${again}</p>` : fail);
+    if (!drop.length) return page('No changes', `<h1>No changes.</h1><p>You\u2019ll keep getting ${listText(keep)}.</p>`);
+    return page('Saved', (await removeLists(env, c, drop)) ? `<h1>Done.</h1><p>You won\u2019t get ${listText(drop)} anymore. You\u2019ll still get ${listText(keep)}.</p><p>Want nothing at all?</p>${allForm('Unsubscribe from everything', true)}` : fail);
+  }
+
+  // Couldn't read the contact: fall back to the one-button page.
+  if (!ct) return page('Unsubscribe', `<h1>Stop all Smokies Brief emails?</h1><p>This stops the Monday Brief, Big weekend alerts and Cabin Watch.</p>${allForm()}`);
+  if (off || !on.length) return page('Unsubscribe', `<h1>You\u2019re not getting any Smokies Brief emails.</h1><p>Nothing else to do. ${again}</p>`);
+  const boxes = on.map((k) => `<label class="ck"><input type="checkbox" name="keep" value="${k}" checked><span><b>${cap(NAMES[k])}</b><br>${ABOUT[k]}</span></label>`).join('');
+  const choose = on.length > 1 ? `<form method="post" action="/u"><input type="hidden" name="c" value="${esc(c)}"><input type="hidden" name="do" value="save">${boxes}<button>Save my choices</button></form><p class="or">Or stop everything:</p>${allForm('Unsubscribe from everything', true)}` : allForm('Stop all Smokies Brief emails');
+  if (on.length > 1 && on.includes(L)) {
+    const others = on.filter((k) => k !== L);
+    return page('Unsubscribe', `<h1>Stop ${NAMES[L]}?</h1><p>You\u2019ll still get ${listText(others)}.</p><form method="post" action="/u"><input type="hidden" name="c" value="${esc(c)}"><input type="hidden" name="do" value="save">${others.map((k) => `<input type="hidden" name="keep" value="${k}">`).join('')}<button>Stop ${NAMES[L]} only</button></form><h2>Or choose which emails you get</h2>${choose}`);
+  }
+  if (on.length > 1) return page('Your emails', `<h1>Choose your Smokies Brief emails.</h1><p>Uncheck anything you don\u2019t want, then save.</p>${choose}`);
+  return page('Unsubscribe', `<h1>Stop ${NAMES[on[0]]}?</h1><p>It\u2019s the only Smokies Brief email you get, so this stops all our emails.</p>${choose}`);
 }
 
 async function unsubEmail(req, env) {
@@ -229,13 +274,13 @@ const P = (h) => `<p style="${st}margin:0 0 14px;font-size:16px;line-height:1.6"
 const A = (href, t) => `<a href="${href}" style="color:#9A4521">${t}</a>`;
 const BTN = (href, t) => `<p style="margin:20px 0"><a href="${href}" style="${st}display:inline-block;background:#B9572B;color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px;padding:12px 22px;border-radius:999px">${t}</a></p>`;
 const LI = (items) => `<ul style="${st}margin:0 0 16px;padding-left:20px;font-size:16px;line-height:1.6">${items.map((i) => `<li style="margin:0 0 8px">${i}</li>`).join('')}</ul>`;
-function shell(c, kicker, title, inner, publisher) {
+function shell(c, kicker, title, inner, publisher, list = 'watch') {
   return `<div style="${st}max-width:600px;padding-top:18px">
   <a href="${golink(c.id, 'brief', 'welcome')}" style="text-decoration:none"><img src="${SITE}/img/email-header.png" width="600" alt="The Smokies Brief" style="display:block;width:100%;max-width:600px;height:auto;border:0;border-radius:12px;margin:0 0 22px"></a>
   <p style="${st}margin:0 0 6px;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:${publisher ? '#7A817B' : '#3E6B57'}">${kicker}</p>
   <p style="${st}margin:0 0 16px;font-size:26px;line-height:1.2;font-family:Georgia,serif">${title}</p>
   ${inner}
-  <p style="${st}margin:26px 0 0;font-size:12px;color:#7A817B;line-height:1.5">You're getting this because you signed up at thesmokiesbrief.com. ${A(`${JOIN}/u?c=${c.id}`, 'Unsubscribe')} from every Smokies Brief email. The Smokies Brief, PO Box 115, Alcoa, TN 37701.</p>
+  <p style="${st}margin:26px 0 0;font-size:12px;color:#7A817B;line-height:1.5">You're getting this because you signed up at thesmokiesbrief.com. ${A(`${JOIN}/u?c=${c.id}&l=${list}`, 'Unsubscribe from ' + NAMES[list])} or ${A(`${JOIN}/u?c=${c.id}`, 'choose which emails you get')}. The Smokies Brief, PO Box 115, Alcoa, TN 37701.</p>
 </div>`;
 }
 const townsOf = (c) => { const t = String((c.fields && c.fields.cabin_towns) || '').split(', ').filter(Boolean); return !t.length ? 'your town' : t.length === 1 ? t[0] : t.slice(0, -1).join(', ') + ' and ' + t.at(-1); };
@@ -247,7 +292,7 @@ function welcome(c, step, lists = []) {
       P(wk ? 'Thirty days before every big weekend, holiday and convention in the Smokies, you\u2019ll get a short email with last year\u2019s average rate for that month and a quick pricing checklist.' : 'Every Monday morning you\u2019ll get the week in the Smokies for cabin owners and hosts: the news that matters, Rules Watch, big weekends to price for and the market numbers. Five minutes, free.'),
       P(`Add hello@thesmokiesbrief.com to your contacts so we don\u2019t land in spam. If your cabin is far from home, try ${A(golink(c.id, 'watch', 'welcome-brief'), 'Cabin Watch')}: a free heads-up when a freeze, outage or storm hits your town.`),
       P('Mike Merrell<br><span style="color:#7A817B">The Smokies Brief</span>')
-    ].join('')) };
+    ].join(''), false, wk ? 'weekends' : 'brief') };
   }
   if (step === 1) return { subject: `You\u2019re on Cabin Watch for ${T}`, html: shell(c, 'Cabin Watch', 'You\u2019re on the watch list.', [
     P(`When one of these hits ${esc(T)}, we\u2019ll send you a short email. One a day at most, only when it matters.`),
