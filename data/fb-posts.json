@@ -8,10 +8,18 @@
    "mode": "draft",
    "id": "6b0ecbbad86d091bb4b74ef7",
    "file": "posts/fb/2026-12-01-roads-draft.jpg"
+  },
+  {
+   "date": "2026-12-01",
+   "at": "2026-12-01T13:31:00.000Z",
+   "key": "roads",
+   "kind": "daily",
+   "mode": "live",
+   "id": "",
+   "status": "in_progress",
+   "file": "posts/fb/2026-12-01-roads.jpg"
   }
  ],
  "rules": [],
- "fails": {
-  "2026-12-01|roads": 1
- }
+ "fails": {}
 }

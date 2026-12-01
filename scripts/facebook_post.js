@@ -191,10 +191,22 @@ async function post() {
     for (let i = 0; i < 24; i++) { const h = await fetch(url, { method: 'HEAD' }).catch(() => ({})); if (h.ok) break; await sleep(5000); }
     const body = { accountIds: [a.id], summary: it.caption, media: [{ url, type: 'image/jpeg' }], status: MODE === 'live' ? 'published' : 'draft', type: 'post', userId: USER_ID, facebookPostDetails: { type: 'post' } };
     const res = await M.api('POST', '/social-media-posting/{loc}/posts', body);
-    const p = res.data && res.data.results && res.data.results.post;
-    const ok = res.ok && p && p.status !== 'failed';
-    console.log(`${it.key}: HighLevel ${res.status} ${ok ? 'ok' : 'FAILED'} ${p ? `(post ${p._id}, ${p.status})` : JSON.stringify(res.data || {}).slice(0, 400)}`);
-    if (ok) { S.posts.push({ date: P.date, at: new Date().toISOString(), key: it.key, kind: it.kind, mode: MODE, id: p._id, file: it.file }); if (it.rulesUrl && MODE === 'live') S.rules.push(it.rulesUrl); }
+    // Live posts come back as just { success: true } and publish a minute or two later, so we look the post up to confirm.
+    let p = res.data && res.data.results && res.data.results.post, ok = !!(res.ok && res.data && res.data.success !== false && (!p || p.status !== 'failed')), status = p ? p.status : '';
+    if (ok && MODE === 'live') {
+      const from = new Date(Date.now() - 15 * 60e3).toISOString();
+      for (let i = 0; i < 16; i++) {
+        await sleep(15000);
+        const L = await M.api('POST', '/social-media-posting/{loc}/posts/list', { type: 'all', accounts: a.id, skip: '0', limit: '20', fromDate: from, toDate: new Date(Date.now() + 60e3).toISOString() });
+        const f = ((L.data && L.data.results && L.data.results.posts) || []).find(x => x.summary === it.caption && x.status !== 'draft');
+        if (f) { p = f; status = f.status; if (status === 'published' || status === 'failed') break; }
+      }
+      if (status === 'failed') { ok = false; console.log('HighLevel says: ' + (p.error || 'failed')); }
+      else if (status !== 'published') console.log(`Still ${status || 'not listed'} after 4 minutes; check the Page.`);
+      else if (p.previewLink) console.log('Live: ' + p.previewLink);
+    }
+    console.log(`${it.key}: HighLevel ${res.status} ${ok ? 'ok' : 'FAILED'} ${p ? `(post ${p._id}, ${status})` : JSON.stringify(res.data || {}).slice(0, 400)}`);
+    if (ok) { S.posts.push({ date: P.date, at: new Date().toISOString(), key: it.key, kind: it.kind, mode: MODE, id: p ? p._id : '', status, file: it.file }); if (it.rulesUrl && MODE === 'live') S.rules.push(it.rulesUrl); }
     else { bad++; const k = P.date + '|' + it.key; S.fails[k] = (S.fails[k] || 0) + 1; }
   }
   S.posts = S.posts.slice(-200); S.rules = S.rules.slice(-200);
