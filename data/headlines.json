@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T23:37:04.644Z",
+ "updated": "2026-12-01T02:48:04.124Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -10,11 +10,41 @@
  "top": [
   "https://smokies.live/2026/11/30/christmas-in-the-village-opens-at-great-smoky-mountains-heritage-center/",
   "https://smokies.live/2026/11/27/tanger-outlets-sevierville-opens-early-for-black-friday-shopping-shoppers-urged-to-bundle-up/",
+  "https://smokies.live/2026/11/30/road-closure-planned-on-acquoni-road-in-cherokee-through-friday/",
   "https://smokies.live/2026/11/28/leftover-thanksgiving-turkey-soup/",
-  "https://smokies.live/2026/11/28/no-5-tennessee-travels-to-nashville-for-regular-season-finale-against-vanderbilt/",
-  "https://www.wvlt.tv/2026/11/23/pigeon-forge-revenue-up-through-september-thanksgiving-week-begins/"
+  "https://smokies.live/2026/11/28/no-5-tennessee-travels-to-nashville-for-regular-season-finale-against-vanderbilt/"
  ],
  "items": [
+  {
+   "t": "Historic East TN barn engulfed in flames, community and fire chiefs speak out",
+   "u": "https://www.wvlt.tv/2026/12/01/historic-east-tn-barn-engulfed-flames-community-fire-chiefs-speak-out/",
+   "d": "2026-11-30",
+   "at": "2026-12-01T01:54:48.000Z",
+   "src": "WVLT",
+   "tag": "Local",
+   "w": 1,
+   "dek": "A fire Saturday night destroyed the Tuckaleechee Barn, a historic Townsend landmark where Dolly Parton once performed. No one was hurt."
+  },
+  {
+   "t": "Road closure planned on Acquoni Road in Cherokee through Friday",
+   "u": "https://smokies.live/2026/11/30/road-closure-planned-on-acquoni-road-in-cherokee-through-friday/",
+   "d": "2026-11-30",
+   "at": "2026-12-01T00:26:40.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Roads",
+   "w": 6,
+   "dek": "Daily closures will affect through traffic between the roundabout and Cherokee Boys Club […] The post Road closure planned on Acquoni Road in Cherokee through Friday appeared first on Smokies Live ."
+  },
+  {
+   "t": "10 years after the Gatlinburg wildfires, families continue fighting lawsuits",
+   "u": "https://www.wbir.com/article/news/local/wildfire/10-years-after-gatlinburg-wildfires-lawsuits/51-2954ee9e-47f5-40fb-a1cf-b79a1aeaf961",
+   "d": "2026-11-30",
+   "at": "2026-11-30T23:53:52.000Z",
+   "src": "WBIR",
+   "tag": "Safety",
+   "w": 5,
+   "dek": "A decade after deadly wildfires tore through the Great Smoky Mountains, litigation continues as people allege the National Park Service failed to properly warn them."
+  },
   {
    "t": "Fire destroys historic theatre, local landmark in Townsend",
    "u": "https://www.wbir.com/article/news/community/fire-destroys-historic-theatre-local-landmark-in-townsend/51-7a6f4e47-db5f-4859-b2d7-d894a6d88bcb",
