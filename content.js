@@ -1,15 +1,15 @@
 // The "now" snapshot, "today" and "updated" are refreshed by scripts/build_now.js every morning and every hour.
 window.CONTENT = {
-  updated: "Tue, Dec 1, 8:23 a.m.",
+  updated: "Tue, Dec 1, 10:27 a.m.",
   today: "2026-12-01",
   // today's snapshot used by the check-in builder, guest sheet and share cards (rebuilt by the morning job)
   now: {
     week: [["$699","Average nightly rate here last December"],["50%","Average occupancy here last December"],["Dec 31","New Year's Eve celebration and fireworks at The Island"],["Jan 16","Martin Luther King Jr. Day weekend"]],
-    wxChecked: "2026-12-01T13:23:54.740Z",
-    parkChecked: "2026-12-01T13:23:54.740Z",
+    wxChecked: "2026-12-01T15:27:49.841Z",
+    parkChecked: "2026-12-01T15:27:49.841Z",
     park: [{"cat":"Park Closure","title":"Seasonal road closures","text":"Kuwohi Road, Heintooga Ridge Road, Parson Branch Road, and Rich Mountain Road are closed for the season.","road":"Kuwohi Road, Heintooga Ridge Road, Parson Branch Road, and Rich Mountain Road are closed for the season.","date":"2026-11-30","url":"https://www.nps.gov/grsm/planyourvisit/seasonalroads.htm"},{"cat":"Park Closure","title":"Single lane closure on Gatlinburg Bypass for hazard tree removal","text":"The park is conducting single lane closures on the Gatlinburg Bypass from 8 a.m. to 5 p.m. Nov. 30 to Dec. 2 for hazard tree removal. Please follow all posted signage and drive with caution in work…","road":"Single lane closure on Gatlinburg Bypass for hazard tree removal.","date":"2026-11-30","url":"https://www.nps.gov/grsm/planyourvisit/conditions.htm"},{"cat":"Park Closure","title":"Park Headquarters Road is closed","text":"Park Headquarters Road is closed due to rehabilitation work on the Sugarlands water and wastewater systems.","road":"Park Headquarters Road is closed due to rehabilitation work on the Sugarlands water and wastewater systems.","date":"2026-06-26","url":"https://www.nps.gov/grsm/planyourvisit/conditions.htm"},{"cat":"Park Closure","title":"Straight Fork and the one-way section of Balsam Mountain Road closed","text":"Straight Fork and the one-way section of Balsam Mountain Road (Heintooga Round-Bottom Road) are closed.","road":"Straight Fork and the one-way section of Balsam Mountain Road (Heintooga Round-Bottom Road) are closed.","date":"2025-11-12","url":"https://www.nps.gov/grsm/planyourvisit/seasonalroads.htm"},{"cat":"Information","title":"Most visitors need a parking tag","text":"All vehicles parking for longer than 15 minutes require a parking tag. Three tag durations are available for purchase for all vehicle sizes and types: Daily ($5), Weekly ($15), or Annual ($40).","road":"","date":"2024-02-08","url":"https://www.nps.gov/grsm/planyourvisit/fees.htm"}],
-    wxAlerts: [{"event":"Special Weather Statement","until":"2026-12-01T09:00","text":"Special Weather Statement issued December 1 at 4:10AM EST by NWS Morristown TN"}],
-    weatherChecked: "2026-12-01T13:23:54.740Z",
+    wxAlerts: [],
+    weatherChecked: "2026-12-01T15:27:49.841Z",
     weatherSrc: "NWS",
     weather: [["Today",59,"Mostly Sunny",1,"2026-12-01"],["Tonight",37,"Mostly Clear",0,"2026-12-01"],["Wednesday",62,"Sunny",1,"2026-12-02"],["Wednesday Night",43,"Mostly Cloudy",0,"2026-12-02"],["Thursday",66,"Partly Sunny",1,"2026-12-03"],["Thursday Night",48,"Mostly Cloudy then Chance Rain Showers",0,"2026-12-03"],["Friday",66,"Showers And Thunderstorms",1,"2026-12-04"],["Friday Night",55,"Showers And Thunderstorms",0,"2026-12-04"]],
     roads: ["Kuwohi Road, Heintooga Ridge Road, Parson Branch Road, and Rich Mountain Road are closed for the season.","Single lane closure on Gatlinburg Bypass for hazard tree removal.","Park Headquarters Road is closed due to rehabilitation work on the Sugarlands water and wastewater systems.","Straight Fork and the one-way section of Balsam Mountain Road (Heintooga Round-Bottom Road) are closed."],
