@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T15:05:48.297Z",
+ "updated": "2026-12-01T18:35:14.074Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -8,11 +8,11 @@
   "National Park Service"
  ],
  "top": [
+  "https://www.wvlt.tv/2026/12/01/harry-potter-experience-coming-pigeon-forge-heres-when-it-will-open/",
   "https://smokies.live/2026/11/30/christmas-in-the-village-opens-at-great-smoky-mountains-heritage-center/",
   "https://smokies.live/2026/11/27/tanger-outlets-sevierville-opens-early-for-black-friday-shopping-shoppers-urged-to-bundle-up/",
   "https://smokies.live/2026/11/30/road-closure-planned-on-acquoni-road-in-cherokee-through-friday/",
-  "https://www.wbir.com/article/news/local/wildfire/10-years-after-gatlinburg-wildfires-lawsuits/51-2954ee9e-47f5-40fb-a1cf-b79a1aeaf961",
-  "https://www.wbir.com/article/news/local/wildfire/i-have-such-vivid-memories-former-gov-haslam-reflects-2016-wildfires/51-f100746c-eb6b-430f-85b9-647756f07f1c"
+  "https://www.wbir.com/article/news/local/wildfire/10-years-after-gatlinburg-wildfires-lawsuits/51-2954ee9e-47f5-40fb-a1cf-b79a1aeaf961"
  ],
  "items": [
   {
@@ -1406,14 +1406,34 @@
    "dek": "Two popular scenic roads in the Great Smoky Mountains National Park are scheduled to close over the weekend during a race. Cades Cove Loop Road and Laurel Creek Road will be closed on Sunday, November 8, until around 11…"
   },
   {
-   "t": "'Everything we do is the traditions' Sevierville favorite celebrates 50 years",
-   "u": "https://www.wate.com/news/sevier-county-news/apple-barn-50-years-sevierville/",
-   "d": "2026-11-01",
-   "at": "2026-11-01T18:20:16.000Z",
-   "src": "WATE",
+   "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
+   "u": "https://www.wvlt.tv/2026/12/01/harry-potter-experience-coming-pigeon-forge-heres-when-it-will-open/",
+   "d": "2026-12-01",
+   "at": "2026-12-01T16:37:46.000Z",
+   "src": "WVLT",
+   "tag": "New Supply",
+   "w": 8,
+   "dek": "Timed-entry tickets start at $43.90 for adults and $35.90 for children."
+  },
+  {
+   "t": "Smokies artisans bring Appalachian traditions to the holiday shopping season",
+   "u": "https://smokies.live/2026/12/01/smokies-artisans-bring-appalachian-traditions-to-the-holiday-shopping-season/",
+   "d": "2026-12-01",
+   "at": "2026-12-01T17:41:00.000Z",
+   "src": "Smokies.LIVE",
    "tag": "Events",
    "w": 4,
-   "dek": "This month, a must-stop Sevierville destination celebrated 50 years of business. The Apple Barn opened up its doors in 1981 after primarily serving as a cattle and tobacco farm. Originally, a pharmacist named Bill…"
+   "dek": "From Gatlinburg’s historic Arts and Crafts Community to Cherokee and Asheville, local makers…"
+  },
+  {
+   "t": "Christmas lights bring the Smokies to life after dark",
+   "u": "https://smokies.live/2026/12/01/christmas-lights-bring-the-smokies-to-life-after-dark/",
+   "d": "2026-12-01",
+   "at": "2026-12-01T15:38:22.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Events",
+   "w": 4,
+   "dek": "From Dollywood and Pigeon Forge to Gatlinburg and Townsend, visitors have several ways…"
   }
  ]
 }
