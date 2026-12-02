@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T00:15:17.525Z",
+ "updated": "2026-12-02T03:00:19.651Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -11,8 +11,8 @@
   "https://www.wate.com/news/sevier-county-news/new-harry-potter-attraction-pigeon-forge/",
   "https://www.wvlt.tv/2026/12/01/harry-potter-experience-coming-pigeon-forge-heres-when-it-will-open/",
   "https://smokies.live/2026/11/30/christmas-in-the-village-opens-at-great-smoky-mountains-heritage-center/",
-  "https://smokies.live/2026/11/27/tanger-outlets-sevierville-opens-early-for-black-friday-shopping-shoppers-urged-to-bundle-up/",
-  "https://smokies.live/2026/11/30/road-closure-planned-on-acquoni-road-in-cherokee-through-friday/"
+  "https://www.wbir.com/article/news/community/sevier-county-residents-call-traffic-light-dangerous-intersection-strawberry-plains/51-0c7fad34-8b48-49af-ad58-3473e3126f7a",
+  "https://smokies.live/2026/11/27/tanger-outlets-sevierville-opens-early-for-black-friday-shopping-shoppers-urged-to-bundle-up/"
  ],
  "items": [
   {
@@ -1454,6 +1454,16 @@
    "tag": "Local",
    "w": 1,
    "dek": "A property owners association in English Mountain, Tennessee, filed 574 liens against homeowners for unpaid assessments, sparking a dispute over whether such fees are mandatory under existing covenants."
+  },
+  {
+   "t": "Sevier County residents call for traffic light at dangerous intersection in Strawberry Plains",
+   "u": "https://www.wbir.com/article/news/community/sevier-county-residents-call-traffic-light-dangerous-intersection-strawberry-plains/51-0c7fad34-8b48-49af-ad58-3473e3126f7a",
+   "d": "2026-12-01",
+   "at": "2026-12-02T00:02:02.000Z",
+   "src": "WBIR",
+   "tag": "Roads",
+   "w": 6,
+   "dek": "Residents of Sevier County urge the implementation of safety measures at the intersection of Asheville Highway and Douglas Dam Road."
   }
  ]
 }
