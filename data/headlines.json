@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T14:59:09.419Z",
+ "updated": "2026-12-02T18:33:24.670Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -1396,16 +1396,6 @@
    "dek": "Occupancy reached 68%, up from 62.2% a year earlier, per the Gatlinburg Convention and Visitors Bureau. Owners say guests now book far closer to their stay."
   },
   {
-   "t": "Cades Cove Loop Road, Laurel Creek Road to close for footrace: What to know",
-   "u": "https://www.wate.com/news/smoky-mountains/cades-cove-loop-road-closure-nov-8/",
-   "d": "2026-11-02",
-   "at": "2026-11-02T15:13:35.000Z",
-   "src": "WATE",
-   "tag": "Roads",
-   "w": 6,
-   "dek": "Two popular scenic roads in the Great Smoky Mountains National Park are scheduled to close over the weekend during a race. Cades Cove Loop Road and Laurel Creek Road will be closed on Sunday, November 8, until around 11…"
-  },
-  {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
    "u": "https://www.wvlt.tv/2026/12/01/harry-potter-experience-coming-pigeon-forge-heres-when-it-will-open/",
    "d": "2026-12-01",
@@ -1484,6 +1474,26 @@
    "tag": "Weather",
    "w": 6,
    "dek": "Rain is expected throughout the day, with thunderstorms possible as visitors and parade…"
+  },
+  {
+   "t": "Former Sevier County Utility District president pleaded guilty after Comptroller’s investigation",
+   "u": "https://www.wate.com/news/crime/matthew-ballard-guilty-plea/",
+   "d": "2026-12-02",
+   "at": "2026-12-02T15:57:21.000Z",
+   "src": "WATE",
+   "tag": "Sevier County",
+   "w": 2,
+   "dek": "A former Sevier County Utility District president has pleaded guilty to conspiracy to commit bribery, theft of property, and theft of services. Matthew Ballard's plea was submitted to the court on November 12. It…"
+  },
+  {
+   "t": "Ober Gatlinburg to host Breakfast with Santa on Dec. 19",
+   "u": "https://smokies.live/2026/12/02/ober-gatlinburg-to-host-breakfast-with-santa-on-dec-19/",
+   "d": "2026-12-02",
+   "at": "2026-12-02T15:01:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Attractions",
+   "w": 3,
+   "dek": "Families can enjoy a holiday breakfast, children’s activities and a special visit with…"
   }
  ]
 }
