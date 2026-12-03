@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T18:33:24.670Z",
+ "updated": "2026-12-03T07:05:33.696Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -11,8 +11,8 @@
   "https://www.wate.com/news/sevier-county-news/new-harry-potter-attraction-pigeon-forge/",
   "https://www.wvlt.tv/2026/12/01/harry-potter-experience-coming-pigeon-forge-heres-when-it-will-open/",
   "https://smokies.live/2026/11/30/christmas-in-the-village-opens-at-great-smoky-mountains-heritage-center/",
-  "https://smokies.live/2026/12/02/storms-could-impact-gatlinburg-christmas-parade-friday-evening/",
-  "https://www.wbir.com/article/news/community/sevier-county-residents-call-traffic-light-dangerous-intersection-strawberry-plains/51-0c7fad34-8b48-49af-ad58-3473e3126f7a"
+  "https://www.wbir.com/article/news/community/sevier-county-residents-call-traffic-light-dangerous-intersection-strawberry-plains/51-0c7fad34-8b48-49af-ad58-3473e3126f7a",
+  "https://smokies.live/2026/11/27/tanger-outlets-sevierville-opens-early-for-black-friday-shopping-shoppers-urged-to-bundle-up/"
  ],
  "items": [
   {
@@ -1494,6 +1494,16 @@
    "tag": "Attractions",
    "w": 3,
    "dek": "Families can enjoy a holiday breakfast, children’s activities and a special visit with…"
+  },
+  {
+   "t": "New Harry Potter experience brings global phenomenon to Pigeon Forge",
+   "u": "https://www.wate.com/news/sevier-county-news/harry-potter-pigeon-forge-attraction/",
+   "d": "2026-12-02",
+   "at": "2026-12-02T22:51:41.000Z",
+   "src": "WATE",
+   "tag": "Pigeon Forge",
+   "w": 2,
+   "dek": "A new limited-time attraction is opening in Pigeon Forge this spring, and those who grew up watching and reading Harry Potter are in for a magical experience."
   }
  ]
 }
