@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T07:05:33.696Z",
+ "updated": "2026-12-03T15:00:58.312Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -8,11 +8,11 @@
   "National Park Service"
  ],
  "top": [
+  "https://smokies.live/2026/12/03/gatlinburg-to-open-expanded-public-safety-building-on-dec-15/",
   "https://www.wate.com/news/sevier-county-news/new-harry-potter-attraction-pigeon-forge/",
   "https://www.wvlt.tv/2026/12/01/harry-potter-experience-coming-pigeon-forge-heres-when-it-will-open/",
   "https://smokies.live/2026/11/30/christmas-in-the-village-opens-at-great-smoky-mountains-heritage-center/",
-  "https://www.wbir.com/article/news/community/sevier-county-residents-call-traffic-light-dangerous-intersection-strawberry-plains/51-0c7fad34-8b48-49af-ad58-3473e3126f7a",
-  "https://smokies.live/2026/11/27/tanger-outlets-sevierville-opens-early-for-black-friday-shopping-shoppers-urged-to-bundle-up/"
+  "https://www.wbir.com/article/news/community/sevier-county-residents-call-traffic-light-dangerous-intersection-strawberry-plains/51-0c7fad34-8b48-49af-ad58-3473e3126f7a"
  ],
  "items": [
   {
@@ -1386,16 +1386,6 @@
    "dek": "With fall colors on full display in the Great Smoky Mountains National Park, soon it will be time for the park's seasonal road closures to go into place before more wintry weather arrives. At the end of October, the…"
   },
   {
-   "t": "Gatlinburg Rental Occupancy Hits 68% in October as Bookings Come Late",
-   "u": "https://news.kingsofrealestate.com/gatlinburg-short-term-rental-occupancy-68-percent-october-booking-window-2026/",
-   "d": "2026-11-03",
-   "at": "2026-11-03T12:00:00.000Z",
-   "src": "Real Estate Insider",
-   "tag": "The Numbers",
-   "w": 9,
-   "dek": "Occupancy reached 68%, up from 62.2% a year earlier, per the Gatlinburg Convention and Visitors Bureau. Owners say guests now book far closer to their stay."
-  },
-  {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
    "u": "https://www.wvlt.tv/2026/12/01/harry-potter-experience-coming-pigeon-forge-heres-when-it-will-open/",
    "d": "2026-12-01",
@@ -1504,6 +1494,16 @@
    "tag": "Pigeon Forge",
    "w": 2,
    "dek": "A new limited-time attraction is opening in Pigeon Forge this spring, and those who grew up watching and reading Harry Potter are in for a magical experience."
+  },
+  {
+   "t": "Gatlinburg to open expanded Public Safety Building on Dec. 15",
+   "u": "https://smokies.live/2026/12/03/gatlinburg-to-open-expanded-public-safety-building-on-dec-15/",
+   "d": "2026-12-03",
+   "at": "2026-12-03T13:02:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "New Supply",
+   "w": 8,
+   "dek": "New addition includes expanded police and fire facilities, along with a modern Emergency…"
   }
  ]
 }
