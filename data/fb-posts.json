@@ -28,6 +28,16 @@
    "id": "6b102e46149e5d8032f947ce",
    "status": "published",
    "file": "posts/fb/2026-12-02-rates.jpg"
+  },
+  {
+   "date": "2026-12-03",
+   "at": "2026-12-03T12:54:32.239Z",
+   "key": "busy",
+   "kind": "daily",
+   "mode": "live",
+   "id": "6b116669cded53966d6b045e",
+   "status": "published",
+   "file": "posts/fb/2026-12-03-busy.jpg"
   }
  ],
  "rules": [],
