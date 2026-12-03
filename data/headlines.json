@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T15:00:58.312Z",
+ "updated": "2026-12-03T20:42:43.660Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -1376,16 +1376,6 @@
    "dek": "It’s Election Day in Sevier County, and voters are to decide who will win in several key races. Residents have the opportunity to vote for Tennessee's next governor and on three proposed amendments to the state…"
   },
   {
-   "t": "When does Kuwohi Road close? Smokies seasonal road closures",
-   "u": "https://www.wate.com/news/smoky-mountains/when-does-kuwohi-road-close-smokies-seasonal-road-closures/",
-   "d": "2026-11-03",
-   "at": "2026-11-03T20:16:39.000Z",
-   "src": "WATE",
-   "tag": "Roads",
-   "w": 6,
-   "dek": "With fall colors on full display in the Great Smoky Mountains National Park, soon it will be time for the park's seasonal road closures to go into place before more wintry weather arrives. At the end of October, the…"
-  },
-  {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
    "u": "https://www.wvlt.tv/2026/12/01/harry-potter-experience-coming-pigeon-forge-heres-when-it-will-open/",
    "d": "2026-12-01",
@@ -1504,6 +1494,26 @@
    "tag": "New Supply",
    "w": 8,
    "dek": "New addition includes expanded police and fire facilities, along with a modern Emergency…"
+  },
+  {
+   "t": "Former Sevier County substitute teacher pleads guilty to statutory rape, sexual exploitation",
+   "u": "https://www.wate.com/news/crime/porterfield-guilty-plea/",
+   "d": "2026-12-03",
+   "at": "2026-12-03T16:22:59.000Z",
+   "src": "WATE",
+   "tag": "Sevier County",
+   "w": 2,
+   "dek": "A former substitute teacher with Sevier County Schools has pleaded guilty to two counts of aggravated statutory rape and one count of solicitation of sexual exploitation of a minor. Jacqueline Porterfield entered the…"
+  },
+  {
+   "t": "Food City to acquire Townsend IGA",
+   "u": "https://www.wbir.com/article/life/food/food-city-acquire-townsend-iga/51-a9d9185b-54ef-4910-86a5-50437cd70226",
+   "d": "2026-12-03",
+   "at": "2026-12-03T19:17:15.000Z",
+   "src": "WBIR",
+   "tag": "Local",
+   "w": 1,
+   "dek": "Townsend is home to several convenience stores and small markets, but the IGA is the only full-service grocery store in the city limits."
   }
  ]
 }
