@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T00:23:21.561Z",
+ "updated": "2026-12-04T05:42:48.261Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -12,7 +12,7 @@
   "https://www.wate.com/news/sevier-county-news/new-harry-potter-attraction-pigeon-forge/",
   "https://www.wvlt.tv/2026/12/01/harry-potter-experience-coming-pigeon-forge-heres-when-it-will-open/",
   "https://smokies.live/2026/11/30/christmas-in-the-village-opens-at-great-smoky-mountains-heritage-center/",
-  "https://smokies.live/2026/12/03/rain-and-thunderstorms-could-impact-gatlinburg-and-knoxville-christmas-parades-friday/"
+  "https://www.nps.gov/grsm/learn/news/great-smoky-mountains-to-remove-hazard-trees-on-u-s-441-newfound-gap-road-dec-7-18.htm"
  ],
  "items": [
   {
@@ -1354,16 +1354,6 @@
    "tag": "Park",
    "w": 5,
    "dek": "More than two years after Hurricane Helene, the Great Smoky Mountains National Park has reopened a section of a trail that was damaged by heavy rainfall."
-  },
-  {
-   "t": "Harshbarger wins reelection to Congress",
-   "u": "https://www.wate.com/news/harshbarger-wins-reelection-to-congress/",
-   "d": "2026-11-03",
-   "at": "2026-11-04T03:40:25.000Z",
-   "src": "WATE",
-   "tag": "Local",
-   "w": 1,
-   "dek": "Diana Harshbarger has been reelected to the U.S. House of Representatives for Tennessee's First Congressional District. Harshbarger defeated Democratic challenger Kristi Burke in the Nov. 3 election. She was first…"
   },
   {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
