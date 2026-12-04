@@ -38,6 +38,16 @@
    "id": "6b116669cded53966d6b045e",
    "status": "published",
    "file": "posts/fb/2026-12-03-busy.jpg"
+  },
+  {
+   "date": "2026-12-04",
+   "at": "2026-12-04T11:47:44.765Z",
+   "key": "weekend",
+   "kind": "daily",
+   "mode": "live",
+   "id": "6b12a842d46189f84a8b4bea",
+   "status": "published",
+   "file": "posts/fb/2026-12-04-weekend.jpg"
   }
  ],
  "rules": [],
