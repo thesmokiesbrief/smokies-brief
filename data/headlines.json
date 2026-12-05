@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T05:35:11.060Z",
+ "updated": "2026-12-05T17:28:15.314Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -1346,16 +1346,6 @@
    "dek": ""
   },
   {
-   "t": "Portion of Smokies trail damaged during Hurricane Helene reopened",
-   "u": "https://www.wate.com/news/smoky-mountains/portion-of-gsmnp-trail-damaged-during-helene-reopened/",
-   "d": "2026-11-05",
-   "at": "2026-11-05T15:53:04.000Z",
-   "src": "WATE",
-   "tag": "Park",
-   "w": 5,
-   "dek": "More than two years after Hurricane Helene, the Great Smoky Mountains National Park has reopened a section of a trail that was damaged by heavy rainfall."
-  },
-  {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
    "u": "https://www.wvlt.tv/2026/12/01/harry-potter-experience-coming-pigeon-forge-heres-when-it-will-open/",
    "d": "2026-12-01",
@@ -1564,6 +1554,16 @@
    "tag": "Events",
    "w": 4,
    "dek": "Great Smoky Mountains National Park will host two free events in December that celebrate Appalachian holiday traditions through crafts, music and hands-on activities highlighting the cultural heritage of the Smokies."
+  },
+  {
+   "t": "Sevierville Christmas Parade what you need to know to see the parade",
+   "u": "https://smokies.live/2026/12/05/sevierville-christmas-parade-what-you-need-to-know-to-see-the-parade/",
+   "d": "2026-12-05",
+   "at": "2026-12-05T13:30:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Events",
+   "w": 4,
+   "dek": "The 64th annual parade begins at 11 a.m. and will travel through historic…"
   }
  ]
 }
