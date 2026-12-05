@@ -48,6 +48,16 @@
    "id": "6b12a842d46189f84a8b4bea",
    "status": "published",
    "file": "posts/fb/2026-12-04-weekend.jpg"
+  },
+  {
+   "date": "2026-12-05",
+   "at": "2026-12-05T11:30:04.134Z",
+   "key": "market",
+   "kind": "daily",
+   "mode": "live",
+   "id": "6b13f59d852a4e3792e3d4eb",
+   "status": "published",
+   "file": "posts/fb/2026-12-05-market.jpg"
   }
  ],
  "rules": [],
