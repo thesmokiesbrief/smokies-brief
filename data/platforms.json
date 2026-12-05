@@ -1,19 +1,28 @@
 {
  "sources": {
   "airbnb": {
-   "ok": "2026-12-04",
+   "ok": "2026-12-05",
    "n": 6
   },
   "vrbo": {
-   "ok": "2026-12-04",
+   "ok": "2026-12-05",
    "n": 4
   },
   "hospitable": {
-   "ok": "2026-12-04",
+   "ok": "2026-12-05",
    "n": 10
   }
  },
  "items": [
+  {
+   "p": "hospitable",
+   "t": "Guest Damage Waiver upgrades and smarter Inbox AI!",
+   "d": "2026-12-04",
+   "u": "https://community.hospitable.com/product-updates-3/guest-damage-waiver-upgrades-and-smarter-inbox-ai-december-4-2026-2719",
+   "s": "You can now offer Guest Damage Waivers as an alternative to Security Deposits to your guests!",
+   "tag": "Protection",
+   "seen": "2026-12-05"
+  },
   {
    "p": "hospitable",
    "t": "Guest Damage Insurance goes worldwide, plus owner payment and Knowledge Hub upgrades!",
@@ -168,5 +177,5 @@
    "seen": "2026-12-01"
   }
  ],
- "updated": "2026-12-04T11:32:20.958Z"
+ "updated": "2026-12-05T11:28:11.097Z"
 }
