@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T17:28:15.314Z",
+ "updated": "2026-12-06T11:29:30.238Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -9,10 +9,10 @@
  ],
  "top": [
   "https://smokies.live/2026/12/03/gatlinburg-to-open-expanded-public-safety-building-on-dec-15/",
+  "https://smokies.live/2026/12/06/smokies-live-storm-center-alert/",
   "https://www.wate.com/news/sevier-county-news/new-harry-potter-attraction-pigeon-forge/",
   "https://www.wvlt.tv/2026/12/01/harry-potter-experience-coming-pigeon-forge-heres-when-it-will-open/",
-  "https://smokies.live/2026/12/04/gatlinburg-announces-road-closures-and-traffic-changes-for-christmas-parade/",
-  "https://smokies.live/2026/11/30/christmas-in-the-village-opens-at-great-smoky-mountains-heritage-center/"
+  "https://smokies.live/2026/12/04/gatlinburg-announces-road-closures-and-traffic-changes-for-christmas-parade/"
  ],
  "items": [
   {
@@ -1564,6 +1564,16 @@
    "tag": "Events",
    "w": 4,
    "dek": "The 64th annual parade begins at 11 a.m. and will travel through historic…"
+  },
+  {
+   "t": "SMOKIES.LIVE STORM CENTER ALERT",
+   "u": "https://smokies.live/2026/12/06/smokies-live-storm-center-alert/",
+   "d": "2026-12-06",
+   "at": "2026-12-06T11:10:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Weather",
+   "w": 6,
+   "dek": "Storms, Flooding and Damaging Winds Possible Sunday Periods of rain and thunderstorms are…"
   }
  ]
 }
