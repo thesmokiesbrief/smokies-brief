@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T13:44:01.621Z",
+ "updated": "2026-12-06T17:27:25.143Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -9,10 +9,10 @@
  ],
  "top": [
   "https://smokies.live/2026/12/03/gatlinburg-to-open-expanded-public-safety-building-on-dec-15/",
-  "https://smokies.live/2026/12/06/smokies-live-storm-center-alert/",
-  "https://www.wate.com/news/sevier-county-news/new-harry-potter-attraction-pigeon-forge/",
-  "https://www.wvlt.tv/2026/12/01/harry-potter-experience-coming-pigeon-forge-heres-when-it-will-open/",
-  "https://smokies.live/2026/12/04/gatlinburg-announces-road-closures-and-traffic-changes-for-christmas-parade/"
+  "https://smokies.live/2026/12/06/lane-closures-planned-on-newfound-gap-road-for-tree-removal/",
+  "https://smokies.live/2026/12/06/update-high-winds-force-multiple-road-closures-in-great-smoky-mountains-national-park/",
+  "https://smokies.live/2026/12/06/tornado-watch-issued-for-parts-of-the-great-smoky-mountains/",
+  "https://smokies.live/2026/12/06/smokies-live-storm-center-alert/"
  ],
  "items": [
   {
@@ -1584,6 +1584,36 @@
    "tag": "Local",
    "w": 1,
    "dek": "Visibility could drop to a quarter-mile or less through 10 a.m. Sunday, creating…"
+  },
+  {
+   "t": "Lane Closures Planned on Newfound Gap Road for Tree Removal",
+   "u": "https://smokies.live/2026/12/06/lane-closures-planned-on-newfound-gap-road-for-tree-removal/",
+   "d": "2026-12-06",
+   "at": "2026-12-06T17:22:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Roads",
+   "w": 6,
+   "dek": "Great Smoky Mountains National Park schedules weekday traffic restrictions Dec. 7-18. GATLINBURG, Tenn.…"
+  },
+  {
+   "t": "UPDATE: High winds force multiple road closures in Great Smoky Mountains National Park",
+   "u": "https://smokies.live/2026/12/06/update-high-winds-force-multiple-road-closures-in-great-smoky-mountains-national-park/",
+   "d": "2026-12-06",
+   "at": "2026-12-06T17:14:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Roads",
+   "w": 6,
+   "dek": "Several major roadways, including Newfound Gap Road and Cades Cove Loop Road, are…"
+  },
+  {
+   "t": "Tornado Watch issued for parts of the Great Smoky Mountains",
+   "u": "https://smokies.live/2026/12/06/tornado-watch-issued-for-parts-of-the-great-smoky-mountains/",
+   "d": "2026-12-06",
+   "at": "2026-12-06T17:09:29.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Weather",
+   "w": 6,
+   "dek": "The watch includes three East Tennessee counties and one Western North Carolina county…"
   }
  ]
 }
