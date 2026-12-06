@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T11:29:30.238Z",
+ "updated": "2026-12-06T13:44:01.621Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -1336,16 +1336,6 @@
    "dek": "Wear Farm Park reopened on Monday after being temporarily closed as wildlife officers investigated what the city referred to as a \"nuisance bear.\""
   },
   {
-   "t": "Gatlinburg launches drone program to help police, firefighters during emergencies",
-   "u": "https://www.wate.com/news/sevier-county-news/gatlinburg-drone-public-safety/",
-   "d": "2026-11-06",
-   "at": "2026-11-06T12:00:00.000Z",
-   "src": "WATE",
-   "tag": "Gatlinburg",
-   "w": 2,
-   "dek": ""
-  },
-  {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
    "u": "https://www.wvlt.tv/2026/12/01/harry-potter-experience-coming-pigeon-forge-heres-when-it-will-open/",
    "d": "2026-12-01",
@@ -1574,6 +1564,26 @@
    "tag": "Weather",
    "w": 6,
    "dek": "Storms, Flooding and Damaging Winds Possible Sunday Periods of rain and thunderstorms are…"
+  },
+  {
+   "t": "Local Business Brings Christmas Magic to Smoky Mountain Cabins",
+   "u": "https://smokies.live/2026/12/06/local-business-brings-christmas-magic-to-smoky-mountain-cabins/",
+   "d": "2026-12-06",
+   "at": "2026-12-06T13:06:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Events",
+   "w": 4,
+   "dek": "Heart Decor creates traditional holiday displays for vacation rentals, helping visitors feel at…"
+  },
+  {
+   "t": "Dense fog advisory issued for areas of the Tennessee Smokies",
+   "u": "https://smokies.live/2026/12/06/dense-fog-advisory-issued-for-areas-east-of-the-smokies/",
+   "d": "2026-12-06",
+   "at": "2026-12-06T12:08:23.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Local",
+   "w": 1,
+   "dek": "Visibility could drop to a quarter-mile or less through 10 a.m. Sunday, creating…"
   }
  ]
 }
