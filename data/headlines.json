@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T20:07:30.793Z",
+ "updated": "2026-12-07T21:37:35.138Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -8,11 +8,11 @@
   "National Park Service"
  ],
  "top": [
+  "https://smokies.live/2026/12/07/snow-threat-develops-across-the-smokies-late-thursday-into-friday/",
   "https://smokies.live/2026/12/03/gatlinburg-to-open-expanded-public-safety-building-on-dec-15/",
   "https://smokies.live/2026/12/06/lane-closures-planned-on-newfound-gap-road-for-tree-removal/",
   "https://smokies.live/2026/12/06/update-high-winds-force-multiple-road-closures-in-great-smoky-mountains-national-park/",
-  "https://www.wvlt.tv/2026/12/07/you-just-cant-erase-it-pigeon-forge-man-says-campground-fire-smoke-took-him-back-2016-gatlinburg-wildfires/",
-  "https://www.wbir.com/article/news/local/sevierville-sevier/pigeon-forge-koa-campground-storage-building-laundry-facility-fire/51-70854b5c-1bcd-4f58-a942-ef4bcb9fe765"
+  "https://www.wvlt.tv/2026/12/07/you-just-cant-erase-it-pigeon-forge-man-says-campground-fire-smoke-took-him-back-2016-gatlinburg-wildfires/"
  ],
  "items": [
   {
@@ -1674,6 +1674,26 @@
    "tag": "Safety",
    "w": 5,
    "dek": "A fire broke out at a Pigeon Forge campground late Sunday."
+  },
+  {
+   "t": "Charge dismissed against Sevierville City Administrator placed on leave after domestic violence allegations",
+   "u": "https://www.wbir.com/article/news/crime/charge-dismissed-against-sevierville-city-administrator-placed-on-leave-domestic-violence-allegations/51-0bb771e7-94e9-41de-a24a-ea976cefb769",
+   "d": "2026-12-07",
+   "at": "2026-12-07T21:10:53.000Z",
+   "src": "WBIR",
+   "tag": "Sevierville",
+   "w": 2,
+   "dek": "The city said a Washington County judge dismissed the domestic violence charge against Sevierville City Administrator Dustin Smith on Dec. 7."
+  },
+  {
+   "t": "Snow threat develops across the Smokies late Thursday into Friday",
+   "u": "https://smokies.live/2026/12/07/snow-threat-develops-across-the-smokies-late-thursday-into-friday/",
+   "d": "2026-12-07",
+   "at": "2026-12-07T21:27:05.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "New Supply",
+   "w": 8,
+   "dek": "Rain is expected to change to snow Thursday night as colder air moves…"
   }
  ]
 }
