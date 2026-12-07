@@ -54,7 +54,7 @@ function siteHead(file = '', { sub = true, localSub = false } = {}) {
   <div class="sh-panel" id="shPanel" hidden><div class="wrap sh-panel-in">${panel}<p class="sh-panel-cta"><a class="btn btn-ember" href="/#subscribe">Get the Monday Brief</a><span>Free every Monday. Five minutes.</span></p></div></div>
   ${subnav}
 </header>
-<script src="/nav.js?v=1" defer></script>`;
+<script src="/nav.js?v=2" defer></script>`;
 }
 
 const EMB = `<div class="emb"><div class="emb-top"><i></i><svg class="bm" viewBox="0 0 64 56" aria-hidden="true"><path d="M6 10 H10 V48 a3 3 0 0 1 -6 0 V12 a2 2 0 0 1 2 -2 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="10" y="4" width="50" height="47" rx="3" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M17 22.5 L26 14 L35 22.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 21 V30 H32.5 V21" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="24.2" y="24.5" width="3.6" height="5.5" fill="currentColor"/><rect x="39" y="14" width="15" height="3" rx="1.5" fill="currentColor"/><rect x="39" y="20.5" width="15" height="3" rx="1.5" fill="currentColor"/><rect x="39" y="27" width="15" height="3" rx="1.5" fill="currentColor"/><rect x="17" y="35" width="37" height="3" rx="1.5" fill="currentColor"/><rect x="17" y="41.5" width="37" height="3" rx="1.5" fill="currentColor"/></svg><i></i></div><div class="emb-wm"><span>The</span>Smokies Brief</div><div class="emb-bar"></div><div class="emb-tag">News · Analysis · Insights</div></div>`;
