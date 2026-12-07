@@ -8,7 +8,7 @@ X-PUBLISHED-TTL:PT12H
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 BEGIN:VEVENT
 UID:tsb-c321851a98c2d882@thesmokiesbrief.com
-DTSTAMP:20261204T060000Z
+DTSTAMP:20261207T060000Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20261228
 SUMMARY:Mountain Mile Christmas Market (Fridays and Saturdays)
@@ -17,17 +17,8 @@ URL:https://www.knoxnews.com/story/entertainment/2026/11/06/christmas-mark
  ets-in-knoxville-gatlinburg-pigeon-forge-2026/92561135007/
 END:VEVENT
 BEGIN:VEVENT
-UID:tsb-f099c6a472065ad1@thesmokiesbrief.com
-DTSTAMP:20261204T060000Z
-DTSTART;VALUE=DATE:20261204
-DTEND;VALUE=DATE:20261207
-SUMMARY:Yama-Con anime and gaming convention
-LOCATION:LeConte Center
-URL:https://www.pigeonforge.com/area/leconte-center/events/
-END:VEVENT
-BEGIN:VEVENT
 UID:tsb-6dea660068dcc03e@thesmokiesbrief.com
-DTSTAMP:20261204T060000Z
+DTSTAMP:20261207T060000Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:Board of Mayor and Aldermen\, 6 p.m.
@@ -36,7 +27,7 @@ URL:https://www.seviervilletn.org/calendar.aspx?view=list&CID=14
 END:VEVENT
 BEGIN:VEVENT
 UID:tsb-317dc27bba89bcd4@thesmokiesbrief.com
-DTSTAMP:20261204T060000Z
+DTSTAMP:20261207T060000Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:Board of Mayor and Aldermen\, 6 p.m.
@@ -45,7 +36,7 @@ URL:https://www.seviervilletn.org/calendar.aspx?view=list&CID=14
 END:VEVENT
 BEGIN:VEVENT
 UID:tsb-5a309834800bfc27@thesmokiesbrief.com
-DTSTAMP:20261204T060000Z
+DTSTAMP:20261207T060000Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261231
 SUMMARY:Strength to Stand December Conference
@@ -55,7 +46,7 @@ URL:https://www.mypigeonforge.com/calendar/list/page/7/?tribe-bar-date=202
 END:VEVENT
 BEGIN:VEVENT
 UID:tsb-6f9951233e923fec@thesmokiesbrief.com
-DTSTAMP:20261204T060000Z
+DTSTAMP:20261207T060000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:New Year's Eve celebration and fireworks at The Island
@@ -65,7 +56,7 @@ URL:https://www.mypigeonforge.com/calendar/list/page/7/?tribe-bar-date=202
 END:VEVENT
 BEGIN:VEVENT
 UID:tsb-68c97050027bba2d@thesmokiesbrief.com
-DTSTAMP:20261204T060000Z
+DTSTAMP:20261207T060000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270108
 SUMMARY:Wilderness Wildlife Week
@@ -74,7 +65,7 @@ URL:https://www.pigeonforge.com/area/leconte-center/events/
 END:VEVENT
 BEGIN:VEVENT
 UID:tsb-469b87763fc13583@thesmokiesbrief.com
-DTSTAMP:20261204T060000Z
+DTSTAMP:20261207T060000Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270119
 SUMMARY:Strength to Stand January Conference
@@ -84,7 +75,7 @@ URL:https://www.mypigeonforge.com/calendar/list/page/7/?tribe-bar-date=202
 END:VEVENT
 BEGIN:VEVENT
 UID:tsb-16733ca0767ebe2d@thesmokiesbrief.com
-DTSTAMP:20261204T060000Z
+DTSTAMP:20261207T060000Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270119
 SUMMARY:Martin Luther King Jr. Day weekend
@@ -93,7 +84,7 @@ URL:https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/
 END:VEVENT
 BEGIN:VEVENT
 UID:tsb-9af7eaee31c5836e@thesmokiesbrief.com
-DTSTAMP:20261204T060000Z
+DTSTAMP:20261207T060000Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270125
 SUMMARY:Resurrection Youth Conference
@@ -103,7 +94,7 @@ URL:https://www.mypigeonforge.com/calendar/list/page/7/?tribe-bar-date=202
 END:VEVENT
 BEGIN:VEVENT
 UID:tsb-8ffd5b1712e514a4@thesmokiesbrief.com
-DTSTAMP:20261204T060000Z
+DTSTAMP:20261207T060000Z
 DTSTART;VALUE=DATE:20270204
 DTEND;VALUE=DATE:20270206
 SUMMARY:Smoky Mountain Jubilee
@@ -113,7 +104,7 @@ URL:https://www.mypigeonforge.com/calendar/list/page/7/?tribe-bar-date=202
 END:VEVENT
 BEGIN:VEVENT
 UID:tsb-3c2a6ce2e22de75e@thesmokiesbrief.com
-DTSTAMP:20261204T060000Z
+DTSTAMP:20261207T060000Z
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270207
 SUMMARY:February Freeze 5K on the Riverwalk
@@ -123,7 +114,7 @@ URL:https://www.mypigeonforge.com/calendar/list/page/7/?tribe-bar-date=202
 END:VEVENT
 BEGIN:VEVENT
 UID:tsb-2f3adf2fd01b4196@thesmokiesbrief.com
-DTSTAMP:20261204T060000Z
+DTSTAMP:20261207T060000Z
 DTSTART;VALUE=DATE:20270211
 DTEND;VALUE=DATE:20270216
 SUMMARY:Make It Count Spectacular gymnastics meet
@@ -133,7 +124,7 @@ URL:https://www.mypigeonforge.com/calendar/list/page/7/?tribe-bar-date=202
 END:VEVENT
 BEGIN:VEVENT
 UID:tsb-b88b2e0630b5c4bf@thesmokiesbrief.com
-DTSTAMP:20261204T060000Z
+DTSTAMP:20261207T060000Z
 DTSTART;VALUE=DATE:20270213
 DTEND;VALUE=DATE:20270216
 SUMMARY:Presidents' Day weekend
@@ -142,7 +133,7 @@ URL:https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/
 END:VEVENT
 BEGIN:VEVENT
 UID:tsb-bfd71a76496e9a4b@thesmokiesbrief.com
-DTSTAMP:20261204T060000Z
+DTSTAMP:20261207T060000Z
 DTSTART;VALUE=DATE:20270311
 DTEND;VALUE=DATE:20270312
 SUMMARY:Dollywood opens its I Will Always Love You Festival
@@ -151,7 +142,7 @@ URL:https://www.mypigeonforge.com/events/dollywood/
 END:VEVENT
 BEGIN:VEVENT
 UID:tsb-4e5a55501d355e9a@thesmokiesbrief.com
-DTSTAMP:20261204T060000Z
+DTSTAMP:20261207T060000Z
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270329
 SUMMARY:Easter weekend
@@ -159,7 +150,7 @@ LOCATION:Holiday weekend
 END:VEVENT
 BEGIN:VEVENT
 UID:tsb-8f9aade324da24d2@thesmokiesbrief.com
-DTSTAMP:20261204T060000Z
+DTSTAMP:20261207T060000Z
 DTSTART;VALUE=DATE:20270408
 DTEND;VALUE=DATE:20270411
 SUMMARY:Corvette Expo
@@ -168,7 +159,7 @@ URL:https://www.pigeonforge.com/area/leconte-center/events/
 END:VEVENT
 BEGIN:VEVENT
 UID:tsb-8a7a5ad7019b0e44@thesmokiesbrief.com
-DTSTAMP:20261204T060000Z
+DTSTAMP:20261207T060000Z
 DTSTART;VALUE=DATE:20270507
 DTEND;VALUE=DATE:20270508
 SUMMARY:Dollywood's Flower & Food Festival opens
@@ -177,7 +168,7 @@ URL:https://www.mypigeonforge.com/events/dollywood/
 END:VEVENT
 BEGIN:VEVENT
 UID:tsb-1c39851bc17ba186@thesmokiesbrief.com
-DTSTAMP:20261204T060000Z
+DTSTAMP:20261207T060000Z
 DTSTART;VALUE=DATE:20270520
 DTEND;VALUE=DATE:20270523
 SUMMARY:Spring Rod Run (new May dates for 2027)
@@ -186,7 +177,7 @@ URL:https://www.pigeonforge.com/area/leconte-center/events/
 END:VEVENT
 BEGIN:VEVENT
 UID:tsb-e7336a5d25160036@thesmokiesbrief.com
-DTSTAMP:20261204T060000Z
+DTSTAMP:20261207T060000Z
 DTSTART;VALUE=DATE:20270529
 DTEND;VALUE=DATE:20270601
 SUMMARY:Memorial Day weekend
@@ -195,7 +186,7 @@ URL:https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/
 END:VEVENT
 BEGIN:VEVENT
 UID:tsb-db83c94576cb6ff1@thesmokiesbrief.com
-DTSTAMP:20261204T060000Z
+DTSTAMP:20261207T060000Z
 DTSTART;VALUE=DATE:20261105
 DTEND;VALUE=DATE:20270216
 SUMMARY:Gatlinburg & Sevierville Winterfest lights
@@ -204,7 +195,7 @@ URL:https://visitsevierville.com/winterfest.aspx
 END:VEVENT
 BEGIN:VEVENT
 UID:tsb-d410423493dcef3f@thesmokiesbrief.com
-DTSTAMP:20261204T060000Z
+DTSTAMP:20261207T060000Z
 DTSTART;VALUE=DATE:20261106
 DTEND;VALUE=DATE:20270201
 SUMMARY:Pigeon Forge Winterfest lights
@@ -213,7 +204,7 @@ URL:https://www.mypigeonforge.com/event/winterfest/
 END:VEVENT
 BEGIN:VEVENT
 UID:tsb-ff0534a01611a8ab@thesmokiesbrief.com
-DTSTAMP:20261204T060000Z
+DTSTAMP:20261207T060000Z
 DTSTART;VALUE=DATE:20261106
 DTEND;VALUE=DATE:20270104
 SUMMARY:Dollywood's Smoky Mountain Christmas
@@ -222,7 +213,7 @@ URL:https://www.mypigeonforge.com/events/dollywood/
 END:VEVENT
 BEGIN:VEVENT
 UID:tsb-cbea64e369d08a9c@thesmokiesbrief.com
-DTSTAMP:20261204T060000Z
+DTSTAMP:20261207T060000Z
 DTSTART;VALUE=DATE:20270311
 DTEND;VALUE=DATE:20270412
 SUMMARY:Dollywood's I Will Always Love You Festival
@@ -231,7 +222,7 @@ URL:https://www.mypigeonforge.com/events/dollywood/
 END:VEVENT
 BEGIN:VEVENT
 UID:tsb-9a00651d195ef80a@thesmokiesbrief.com
-DTSTAMP:20261204T060000Z
+DTSTAMP:20261207T060000Z
 DTSTART;VALUE=DATE:20270507
 DTEND;VALUE=DATE:20270621
 SUMMARY:Dollywood's Flower & Food Festival

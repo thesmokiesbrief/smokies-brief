@@ -5,11 +5,11 @@
  "rules/sevierville.html": "2026-12-05",
  "rules/index.html": "2026-12-05",
  "market/2026-10.html": "2026-11-17",
- "market/index.html": "2026-12-06",
+ "market/index.html": "2026-12-07",
  "big-weekends/index.html": "2026-12-05",
  "brief/2026-11-16.html": "2026-11-22",
- "brief/index.html": "2026-12-01",
- "index.html": "2026-12-06",
+ "brief/index.html": "2026-12-07",
+ "index.html": "2026-12-07",
  "checklists.html": "2026-12-01",
  "cards.html": "2026-12-01",
  "posts.html": "2026-12-01",
@@ -47,7 +47,8 @@
  "host-tools/guest-guide/index.html": "2026-12-01",
  "host-tools/check-in-message/index.html": "2026-12-01",
  "market/break-even/index.html": "2026-12-01",
- "today/index.html": "2026-12-06",
+ "today/index.html": "2026-12-07",
  "news/index.html": "2026-12-01",
- "about/index.html": "2026-12-01"
+ "about/index.html": "2026-12-01",
+ "brief/2026-12-07.html": "2026-12-07"
 }
