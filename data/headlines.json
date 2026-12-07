@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T05:52:06.985Z",
+ "updated": "2026-12-07T14:00:03.110Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -11,8 +11,8 @@
   "https://smokies.live/2026/12/03/gatlinburg-to-open-expanded-public-safety-building-on-dec-15/",
   "https://smokies.live/2026/12/06/lane-closures-planned-on-newfound-gap-road-for-tree-removal/",
   "https://smokies.live/2026/12/06/update-high-winds-force-multiple-road-closures-in-great-smoky-mountains-national-park/",
-  "https://www.wate.com/news/sevier-county-news/new-harry-potter-attraction-pigeon-forge/",
-  "https://www.wvlt.tv/2026/12/01/harry-potter-experience-coming-pigeon-forge-heres-when-it-will-open/"
+  "https://www.wate.com/news/fire-at-koa-campground/",
+  "https://www.wate.com/news/sevier-county-news/new-harry-potter-attraction-pigeon-forge/"
  ],
  "items": [
   {
@@ -1634,6 +1634,26 @@
    "tag": "Gatlinburg",
    "w": 2,
    "dek": "Mostly cloudy skies and a few morning showers give way to sunshine Tuesday,…"
+  },
+  {
+   "t": "Maintenance shed at Pigeon Forge KOA campground destroyed in fire",
+   "u": "https://www.wate.com/news/fire-at-koa-campground/",
+   "d": "2026-12-07",
+   "at": "2026-12-07T13:55:52.000Z",
+   "src": "WATE",
+   "tag": "Park",
+   "w": 5,
+   "dek": "A fire destroyed a maintenance shed housing golf carts and tools at a KOA campground in Pigeon Forge, Tennessee, early Monday morning, though no injuries were reported."
+  },
+  {
+   "t": "Country Tonite Offers Special Admission for Sevier County Residents",
+   "u": "https://smokies.live/2026/12/07/country-tonite-offers-special-admission-for-sevier-county-residents/",
+   "d": "2026-12-07",
+   "at": "2026-12-07T11:08:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Sevier County",
+   "w": 2,
+   "dek": "Theater celebrates 30 seasons of community support with $15 admission Dec. 15-30, with…"
   }
  ]
 }
