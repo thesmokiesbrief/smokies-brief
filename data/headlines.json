@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T17:27:25.143Z",
+ "updated": "2026-12-07T05:52:06.985Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -11,8 +11,8 @@
   "https://smokies.live/2026/12/03/gatlinburg-to-open-expanded-public-safety-building-on-dec-15/",
   "https://smokies.live/2026/12/06/lane-closures-planned-on-newfound-gap-road-for-tree-removal/",
   "https://smokies.live/2026/12/06/update-high-winds-force-multiple-road-closures-in-great-smoky-mountains-national-park/",
-  "https://smokies.live/2026/12/06/tornado-watch-issued-for-parts-of-the-great-smoky-mountains/",
-  "https://smokies.live/2026/12/06/smokies-live-storm-center-alert/"
+  "https://www.wate.com/news/sevier-county-news/new-harry-potter-attraction-pigeon-forge/",
+  "https://www.wvlt.tv/2026/12/01/harry-potter-experience-coming-pigeon-forge-heres-when-it-will-open/"
  ],
  "items": [
   {
@@ -1614,6 +1614,26 @@
    "tag": "Weather",
    "w": 6,
    "dek": "The watch includes three East Tennessee counties and one Western North Carolina county…"
+  },
+  {
+   "t": "Santa Paws returns to East TN for another holiday season",
+   "u": "https://www.wvlt.tv/2026/12/06/santa-paws-returns-east-tn-another-holiday-season/",
+   "d": "2026-12-06",
+   "at": "2026-12-06T23:48:50.000Z",
+   "src": "WVLT",
+   "tag": "Events",
+   "w": 4,
+   "dek": "The event will be held Tuesday, Dec. 8, from 10 a.m. to 5 p.m. at the Sevier County Animal Shelter, located at 1008 Old Knoxville Highway."
+  },
+  {
+   "t": "Mild temperatures return to Gatlinburg after early showers Monday",
+   "u": "https://smokies.live/2026/12/06/mild-temperatures-return-to-gatlinburg-after-early-showers-monday/",
+   "d": "2026-12-06",
+   "at": "2026-12-07T04:18:53.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Gatlinburg",
+   "w": 2,
+   "dek": "Mostly cloudy skies and a few morning showers give way to sunshine Tuesday,…"
   }
  ]
 }
