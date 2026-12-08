@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T05:37:11.742Z",
+ "updated": "2026-12-08T21:30:38.985Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -9,10 +9,10 @@
  ],
  "top": [
   "https://smokies.live/2026/12/07/snow-threat-develops-across-the-smokies-late-thursday-into-friday/",
+  "https://smokies.live/2026/12/08/increased-snow-threat-for-the-smokies-thursday-night-higher-elevations-favored/",
   "https://www.wbir.com/article/news/local/sevierville-sevier/sevier-county-water-department-responding-to-mechanical-failure-at-lost-branch-road-pump-station/51-eeefe338-ebe4-4cd0-bd77-8559c211965e",
   "https://smokies.live/2026/12/03/gatlinburg-to-open-expanded-public-safety-building-on-dec-15/",
-  "https://smokies.live/2026/12/06/lane-closures-planned-on-newfound-gap-road-for-tree-removal/",
-  "https://smokies.live/2026/12/06/update-high-winds-force-multiple-road-closures-in-great-smoky-mountains-national-park/"
+  "https://smokies.live/2026/12/06/lane-closures-planned-on-newfound-gap-road-for-tree-removal/"
  ],
  "items": [
   {
@@ -1694,6 +1694,26 @@
    "tag": "Roads",
    "w": 6,
    "dek": "An official statement said Sevier County Water Department customers in the area were experiencing water outages."
+  },
+  {
+   "t": "Increased snow threat for the Smokies Thursday night; higher elevations favored",
+   "u": "https://smokies.live/2026/12/08/increased-snow-threat-for-the-smokies-thursday-night-higher-elevations-favored/",
+   "d": "2026-12-08",
+   "at": "2026-12-08T21:00:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Weather",
+   "w": 6,
+   "dek": "Colder air will turn rain showers into snow across the mountains, with periods…"
+  },
+  {
+   "t": "The stories behind the rhinestones: Dolly Parton’s dream comes home to Broadway",
+   "u": "https://smokies.live/2026/12/08/the-stories-behind-the-rhinestones-dolly-partons-dream-comes-home-to-broadway/",
+   "d": "2026-12-08",
+   "at": "2026-12-08T19:14:44.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Local",
+   "w": 1,
+   "dek": "A little girl from the mountains of Sevier County once dreamed of becoming…"
   }
  ]
 }
