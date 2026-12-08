@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T01:59:42.798Z",
+ "updated": "2026-12-08T05:37:11.742Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -9,10 +9,10 @@
  ],
  "top": [
   "https://smokies.live/2026/12/07/snow-threat-develops-across-the-smokies-late-thursday-into-friday/",
+  "https://www.wbir.com/article/news/local/sevierville-sevier/sevier-county-water-department-responding-to-mechanical-failure-at-lost-branch-road-pump-station/51-eeefe338-ebe4-4cd0-bd77-8559c211965e",
   "https://smokies.live/2026/12/03/gatlinburg-to-open-expanded-public-safety-building-on-dec-15/",
   "https://smokies.live/2026/12/06/lane-closures-planned-on-newfound-gap-road-for-tree-removal/",
-  "https://smokies.live/2026/12/06/update-high-winds-force-multiple-road-closures-in-great-smoky-mountains-national-park/",
-  "https://www.wvlt.tv/2026/12/07/you-just-cant-erase-it-pigeon-forge-man-says-campground-fire-smoke-took-him-back-2016-gatlinburg-wildfires/"
+  "https://smokies.live/2026/12/06/update-high-winds-force-multiple-road-closures-in-great-smoky-mountains-national-park/"
  ],
  "items": [
   {
@@ -1684,6 +1684,16 @@
    "tag": "New Supply",
    "w": 8,
    "dek": "Rain is expected to change to snow Thursday night as colder air moves…"
+  },
+  {
+   "t": "Sevier County Water Department responding to mechanical failure at Lost Branch Road pump station",
+   "u": "https://www.wbir.com/article/news/local/sevierville-sevier/sevier-county-water-department-responding-to-mechanical-failure-at-lost-branch-road-pump-station/51-eeefe338-ebe4-4cd0-bd77-8559c211965e",
+   "d": "2026-12-07",
+   "at": "2026-12-08T03:50:04.000Z",
+   "src": "WBIR",
+   "tag": "Roads",
+   "w": 6,
+   "dek": "An official statement said Sevier County Water Department customers in the area were experiencing water outages."
   }
  ]
 }
