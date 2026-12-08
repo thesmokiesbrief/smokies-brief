@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T21:30:38.985Z",
+ "updated": "2026-12-08T23:37:56.581Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -8,11 +8,11 @@
   "National Park Service"
  ],
  "top": [
+  "https://www.wbir.com/article/news/crime/attorneys-for-sevier-county-da-expand-motion-to-dismiss-citizens-misconduct-case-against-him/51-3997348f-e07f-4e5d-92df-735fe924ddee",
   "https://smokies.live/2026/12/07/snow-threat-develops-across-the-smokies-late-thursday-into-friday/",
   "https://smokies.live/2026/12/08/increased-snow-threat-for-the-smokies-thursday-night-higher-elevations-favored/",
   "https://www.wbir.com/article/news/local/sevierville-sevier/sevier-county-water-department-responding-to-mechanical-failure-at-lost-branch-road-pump-station/51-eeefe338-ebe4-4cd0-bd77-8559c211965e",
-  "https://smokies.live/2026/12/03/gatlinburg-to-open-expanded-public-safety-building-on-dec-15/",
-  "https://smokies.live/2026/12/06/lane-closures-planned-on-newfound-gap-road-for-tree-removal/"
+  "https://smokies.live/2026/12/03/gatlinburg-to-open-expanded-public-safety-building-on-dec-15/"
  ],
  "items": [
   {
@@ -1714,6 +1714,16 @@
    "tag": "Local",
    "w": 1,
    "dek": "A little girl from the mountains of Sevier County once dreamed of becoming…"
+  },
+  {
+   "t": "Attorneys for Sevier County DA expand motion to dismiss citizen's misconduct case against him",
+   "u": "https://www.wbir.com/article/news/crime/attorneys-for-sevier-county-da-expand-motion-to-dismiss-citizens-misconduct-case-against-him/51-3997348f-e07f-4e5d-92df-735fe924ddee",
+   "d": "2026-12-08",
+   "at": "2026-12-08T21:52:53.000Z",
+   "src": "WBIR",
+   "tag": "New Supply",
+   "w": 8,
+   "dek": "Erik Cooper secured indictment this year against Jimmy Dunn. He's feuded with his office for years. Dunn alleges Cooper is abusing the judicial system."
   }
  ]
 }
