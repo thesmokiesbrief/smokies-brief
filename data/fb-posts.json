@@ -78,6 +78,16 @@
    "id": "6b17eb2aa2b64364041127f5",
    "status": "published",
    "file": "posts/fb/2026-12-08-roads.jpg"
+  },
+  {
+   "date": "2026-12-09",
+   "at": "2026-12-09T13:38:04.889Z",
+   "key": "rates",
+   "kind": "daily",
+   "mode": "live",
+   "id": "6b19599e6fbb8b6b049b0ac2",
+   "status": "published",
+   "file": "posts/fb/2026-12-09-rates.jpg"
   }
  ],
  "rules": [],
