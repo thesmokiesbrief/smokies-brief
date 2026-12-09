@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T14:29:28.101Z",
+ "updated": "2026-12-09T23:42:23.727Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -10,9 +10,9 @@
  "top": [
   "https://www.wbir.com/article/news/crime/attorneys-for-sevier-county-da-expand-motion-to-dismiss-citizens-misconduct-case-against-him/51-3997348f-e07f-4e5d-92df-735fe924ddee",
   "https://smokies.live/2026/12/07/snow-threat-develops-across-the-smokies-late-thursday-into-friday/",
-  "https://www.wvlt.tv/2026/12/09/water-outage-advisory-issued-east-tn-county-experiencing-mechanical-failure/",
-  "https://www.wbir.com/article/news/local/sevierville-sevier/sevier-county-water-department-responding-to-mechanical-failure-at-lost-branch-road-pump-station/51-eeefe338-ebe4-4cd0-bd77-8559c211965e",
-  "https://smokies.live/2026/12/03/gatlinburg-to-open-expanded-public-safety-building-on-dec-15/"
+  "https://www.wvlt.tv/2026/12/09/scattered-rain-showers-today-tomorrow-mountain-snow-showers-thursday-night/",
+  "https://www.wbir.com/article/news/community/sevierville-police-launch-drone-program-boost-emergency-response-speed/51-c11c4c21-73ed-42f3-b7e5-cac63e65b6cc",
+  "https://www.wvlt.tv/2026/12/09/water-outage-advisory-issued-east-tn-county-experiencing-mechanical-failure/"
  ],
  "items": [
   {
@@ -1744,6 +1744,46 @@
    "tag": "Safety",
    "w": 5,
    "dek": "The Sevier County Water Department has issued a water outage advisory after a mechanical and pump failure leading to water outages, low water pressure and service disruptions."
+  },
+  {
+   "t": "Scattered rain showers today and tomorrow & Mountain snow showers Thursday night",
+   "u": "https://www.wvlt.tv/2026/12/09/scattered-rain-showers-today-tomorrow-mountain-snow-showers-thursday-night/",
+   "d": "2026-12-09",
+   "at": "2026-12-09T22:01:42.000Z",
+   "src": "WVLT",
+   "tag": "Weather",
+   "w": 6,
+   "dek": "Meteorologist Jared Sellers breaks down when you can expect rain showers in your region and how much snowfall is expected in the smokies."
+  },
+  {
+   "t": "Sevierville Police launch drone program to boost emergency response speed",
+   "u": "https://www.wbir.com/article/news/community/sevierville-police-launch-drone-program-boost-emergency-response-speed/51-c11c4c21-73ed-42f3-b7e5-cac63e65b6cc",
+   "d": "2026-12-09",
+   "at": "2026-12-09T23:14:15.000Z",
+   "src": "WBIR",
+   "tag": "Safety",
+   "w": 5,
+   "dek": "The Sevierville Police Department is set to launch drones as first responders to improve scene assessments and aid officers."
+  },
+  {
+   "t": "Sevier County Water Department reports Wears Valley water system recovering after pump repairs",
+   "u": "https://smokies.live/2026/12/09/sevier-county-water-department-reports-wears-valley-water-system-recovering-after-pump-repairs/",
+   "d": "2026-12-09",
+   "at": "2026-12-09T23:13:15.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Sevier County",
+   "w": 2,
+   "dek": "Most customers should see water pressure improve over the next several hours, although…"
+  },
+  {
+   "t": "Still time to experience Christmas lights across the Smokies",
+   "u": "https://smokies.live/2026/12/09/still-time-to-experience-christmas-lights-across-the-smokies/",
+   "d": "2026-12-09",
+   "at": "2026-12-09T17:46:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Events",
+   "w": 4,
+   "dek": "From glowing displays to festive attractions, holiday lights are bringing Christmas magic to…"
   }
  ]
 }
