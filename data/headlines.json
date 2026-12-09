@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T06:18:48.878Z",
+ "updated": "2026-12-09T14:29:28.101Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -10,9 +10,9 @@
  "top": [
   "https://www.wbir.com/article/news/crime/attorneys-for-sevier-county-da-expand-motion-to-dismiss-citizens-misconduct-case-against-him/51-3997348f-e07f-4e5d-92df-735fe924ddee",
   "https://smokies.live/2026/12/07/snow-threat-develops-across-the-smokies-late-thursday-into-friday/",
+  "https://www.wvlt.tv/2026/12/09/water-outage-advisory-issued-east-tn-county-experiencing-mechanical-failure/",
   "https://www.wbir.com/article/news/local/sevierville-sevier/sevier-county-water-department-responding-to-mechanical-failure-at-lost-branch-road-pump-station/51-eeefe338-ebe4-4cd0-bd77-8559c211965e",
-  "https://smokies.live/2026/12/03/gatlinburg-to-open-expanded-public-safety-building-on-dec-15/",
-  "https://smokies.live/2026/12/08/increased-snow-threat-for-the-smokies-thursday-night-higher-elevations-favored/"
+  "https://smokies.live/2026/12/03/gatlinburg-to-open-expanded-public-safety-building-on-dec-15/"
  ],
  "items": [
   {
@@ -1724,6 +1724,26 @@
    "tag": "New Supply",
    "w": 8,
    "dek": "Erik Cooper secured indictment this year against Jimmy Dunn. He's feuded with his office for years. Dunn alleges Cooper is abusing the judicial system."
+  },
+  {
+   "t": "Some Wears Valley residents without water due to pump failure",
+   "u": "https://www.wate.com/news/sevier-county-news/some-wears-valley-residents-without-water-due-to-pump-failure/",
+   "d": "2026-12-09",
+   "at": "2026-12-09T12:30:09.000Z",
+   "src": "WATE",
+   "tag": "Local",
+   "w": 1,
+   "dek": "Residents in Wears Valley are experiencing water outages and other service disruptions after a Sevier County Water Department pump failed overnight, adding to a mechanical failure that took place Monday. Just after 7…"
+  },
+  {
+   "t": "Water outage advisory issued for East TN county ‘experiencing mechanical failure’",
+   "u": "https://www.wvlt.tv/2026/12/09/water-outage-advisory-issued-east-tn-county-experiencing-mechanical-failure/",
+   "d": "2026-12-09",
+   "at": "2026-12-09T13:38:58.000Z",
+   "src": "WVLT",
+   "tag": "Safety",
+   "w": 5,
+   "dek": "The Sevier County Water Department has issued a water outage advisory after a mechanical and pump failure leading to water outages, low water pressure and service disruptions."
   }
  ]
 }
