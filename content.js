@@ -1,17 +1,17 @@
 // The "now" snapshot, "today" and "updated" are refreshed by scripts/build_now.js every morning and every hour.
 window.CONTENT = {
-  updated: "Tue, Dec 8, 6:32 a.m.",
-  today: "2026-12-08",
+  updated: "Wed, Dec 9, 7:09 a.m.",
+  today: "2026-12-09",
   // today's snapshot used by the check-in builder, guest sheet and share cards (rebuilt by the morning job)
   now: {
     week: [["$699","Average nightly rate here last December"],["50%","Average occupancy here last December"],["Dec 31","New Year's Eve celebration and fireworks at The Island"],["Jan 16","Martin Luther King Jr. Day weekend"]],
-    wxChecked: "2026-12-08T11:32:05.707Z",
-    parkChecked: "2026-12-08T11:32:05.707Z",
+    wxChecked: "2026-12-09T12:09:17.788Z",
+    parkChecked: "2026-12-09T12:09:17.788Z",
     park: [{"cat":"Park Closure","title":"Seasonal road closures","text":"Kuwohi Road, Roaring Fork Motor Nature Trail, Little Greenbrier Road, Heintooga Ridge Road, Parson Branch Road, and Rich Mountain Road are closed for the season.","road":"Kuwohi Road, Roaring Fork Motor Nature Trail, Little Greenbrier Road, Heintooga Ridge Road, Parson Branch Road, and Rich Mountain Road are closed for the season.","date":"2026-12-01","url":"https://www.nps.gov/grsm/planyourvisit/seasonalroads.htm"},{"cat":"Park Closure","title":"Park Headquarters Road is closed","text":"Park Headquarters Road is closed due to rehabilitation work on the Sugarlands water and wastewater systems.","road":"Park Headquarters Road is closed due to rehabilitation work on the Sugarlands water and wastewater systems.","date":"2026-06-26","url":"https://www.nps.gov/grsm/planyourvisit/conditions.htm"},{"cat":"Park Closure","title":"Straight Fork and the one-way section of Balsam Mountain Road closed","text":"Straight Fork and the one-way section of Balsam Mountain Road (Heintooga Round-Bottom Road) are closed.","road":"Straight Fork and the one-way section of Balsam Mountain Road (Heintooga Round-Bottom Road) are closed.","date":"2025-11-12","url":"https://www.nps.gov/grsm/planyourvisit/seasonalroads.htm"},{"cat":"Information","title":"Most visitors need a parking tag","text":"All vehicles parking for longer than 15 minutes require a parking tag. Three tag durations are available for purchase for all vehicle sizes and types: Daily ($5), Weekly ($15), or Annual ($40).","road":"","date":"2024-02-08","url":"https://www.nps.gov/grsm/planyourvisit/fees.htm"}],
-    wxAlerts: [{"event":"Special Weather Statement","until":"2026-12-08T08:00","text":"Special Weather Statement issued December 8 at 4:42AM EST by NWS Morristown TN"}],
-    weatherChecked: "2026-12-08T11:32:05.707Z",
+    wxAlerts: [],
+    weatherChecked: "2026-12-09T12:09:17.788Z",
     weatherSrc: "NWS",
-    weather: [["Today",60,"Mostly Sunny",1,"2026-12-08"],["Tonight",38,"Mostly Cloudy",0,"2026-12-08"],["Wednesday",56,"Mostly Cloudy",1,"2026-12-09"],["Wednesday Night",40,"Rain Showers Likely",0,"2026-12-09"],["Thursday",53,"Rain Showers Likely",1,"2026-12-10"],["Thursday Night",33,"Rain Showers then Rain And Snow Showers",0,"2026-12-10"],["Friday",44,"Rain And Snow Showers",1,"2026-12-11"],["Friday Night",29,"Mostly Clear",0,"2026-12-11"]],
+    weather: [["Today",56,"Cloudy then Rain Showers Likely",1,"2026-12-09"],["Tonight",38,"Rain Showers Likely then Mostly Cloudy",0,"2026-12-09"],["Thursday",53,"Sunny then Chance Rain Showers",1,"2026-12-10"],["Thursday Night",32,"Rain And Snow Showers",0,"2026-12-10"],["Friday",44,"Snow Showers",1,"2026-12-11"],["Friday Night",29,"Mostly Clear",0,"2026-12-11"],["Saturday",57,"Mostly Sunny",1,"2026-12-12"],["Saturday Night",36,"Partly Cloudy",0,"2026-12-12"]],
     roads: ["Kuwohi Road, Roaring Fork Motor Nature Trail, Little Greenbrier Road, Heintooga Ridge Road, Parson Branch Road, and Rich Mountain Road are closed for the season.","Park Headquarters Road is closed due to rehabilitation work on the Sugarlands water and wastewater systems.","Straight Fork and the one-way section of Balsam Mountain Road (Heintooga Round-Bottom Road) are closed."],
     roadsSoon: "",
     roadsSoonUntil: "2026-11-29",
