@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T23:42:23.727Z",
+ "updated": "2026-12-10T06:27:23.796Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -10,8 +10,8 @@
  "top": [
   "https://www.wbir.com/article/news/crime/attorneys-for-sevier-county-da-expand-motion-to-dismiss-citizens-misconduct-case-against-him/51-3997348f-e07f-4e5d-92df-735fe924ddee",
   "https://smokies.live/2026/12/07/snow-threat-develops-across-the-smokies-late-thursday-into-friday/",
-  "https://www.wvlt.tv/2026/12/09/scattered-rain-showers-today-tomorrow-mountain-snow-showers-thursday-night/",
   "https://www.wbir.com/article/news/community/sevierville-police-launch-drone-program-boost-emergency-response-speed/51-c11c4c21-73ed-42f3-b7e5-cac63e65b6cc",
+  "https://www.wvlt.tv/2026/12/09/scattered-rain-showers-today-tomorrow-mountain-snow-showers-thursday-night/",
   "https://www.wvlt.tv/2026/12/09/water-outage-advisory-issued-east-tn-county-experiencing-mechanical-failure/"
  ],
  "items": [
@@ -1784,6 +1784,16 @@
    "tag": "Events",
    "w": 4,
    "dek": "From glowing displays to festive attractions, holiday lights are bringing Christmas magic to…"
+  },
+  {
+   "t": "Dogs can be adopted for only $25 at Sevier County Animal Shelter through Christmas",
+   "u": "https://www.wbir.com/article/life/animals/sevier-county-animal-shelter-overcrowded/51-6a8a9c0a-9cf3-471a-bf2f-4d1ae602c906",
+   "d": "2026-12-09",
+   "at": "2026-12-10T04:36:39.000Z",
+   "src": "WBIR",
+   "tag": "Events",
+   "w": 4,
+   "dek": "The shelter said they are \"extremely overcrowded\" with dogs after two animal cruelty cases."
   }
  ]
 }
