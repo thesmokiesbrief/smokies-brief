@@ -88,6 +88,16 @@
    "id": "6b19599e6fbb8b6b049b0ac2",
    "status": "published",
    "file": "posts/fb/2026-12-09-rates.jpg"
+  },
+  {
+   "date": "2026-12-10",
+   "at": "2026-12-10T12:11:44.354Z",
+   "key": "busy",
+   "kind": "daily",
+   "mode": "live",
+   "id": "6b1a96e144c73b90d6615d91",
+   "status": "published",
+   "file": "posts/fb/2026-12-10-busy.jpg"
   }
  ],
  "rules": [],
