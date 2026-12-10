@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T06:27:23.796Z",
+ "updated": "2026-12-10T23:50:29.825Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -1316,16 +1316,6 @@
    "dek": "The Gatlinburg Pittman High School Concert Band kicked off the 26th annual Veterans Day Celebration at the Gatlinburg Convention Center, featuring speakers such as Gold Star Mother Kelly Swanson and Army Staff Sgt. Lee…"
   },
   {
-   "t": "Homeowners threatened with eviction from English Mountain POA over voluntary dues",
-   "u": "https://www.wate.com/investigations/english-mountian-poa-dispute/",
-   "d": "2026-11-10",
-   "at": "2026-11-10T22:55:00.000Z",
-   "src": "WATE",
-   "tag": "Rules",
-   "w": 10,
-   "dek": "Homeowners in the English Mountain community are disputing a threat of liens from their property owners association over whether annual dues are voluntary or mandatory under the neighborhood's original covenants."
-  },
-  {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
    "u": "https://www.wvlt.tv/2026/12/01/harry-potter-experience-coming-pigeon-forge-heres-when-it-will-open/",
    "d": "2026-12-01",
@@ -1794,6 +1784,56 @@
    "tag": "Events",
    "w": 4,
    "dek": "The shelter said they are \"extremely overcrowded\" with dogs after two animal cruelty cases."
+  },
+  {
+   "t": "Convoy of Hope donates toys, food to Sevier County in honor of Dolly Parton",
+   "u": "https://smokies.live/2026/12/10/convoy-of-hope-donates-toys-food-to-sevier-county-in-honor-of-dolly-parton/",
+   "d": "2026-12-10",
+   "at": "2026-12-10T21:22:38.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Sevier County",
+   "w": 2,
+   "dek": "Two truckloads of donations are expected to bring Christmas gifts to 3,000 children.…"
+  },
+  {
+   "t": "Dollywood’s NightFlight Expedition competing for USA Today 10Best honor",
+   "u": "https://smokies.live/2026/12/10/dollywoods-nightflight-expedition-competing-for-usa-today-10best-honor/",
+   "d": "2026-12-10",
+   "at": "2026-12-10T21:00:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Attractions",
+   "w": 3,
+   "dek": "Smoky Mountain coaster nominated for national recognition, with public voting open through Dec.…"
+  },
+  {
+   "t": "Winter weather advisories issued for higher elevations of Smokies, East Tennessee mountains",
+   "u": "https://smokies.live/2026/12/10/winter-weather-advisories-issued-for-higher-elevations-of-smokies-east-tennessee-mountains/",
+   "d": "2026-12-10",
+   "at": "2026-12-10T20:55:54.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Local",
+   "w": 1,
+   "dek": "Forecasters expect 2 to 5 inches of snow above 3,000 feet, with locally…"
+  },
+  {
+   "t": "Dollywood’s HeartSong Lodge plans adult-only New Year’s Eve celebration",
+   "u": "https://smokies.live/2026/12/10/dollywoods-heartsong-lodge-plans-adult-only-new-years-eve-celebration/",
+   "d": "2026-12-10",
+   "at": "2026-12-10T15:26:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Events",
+   "w": 4,
+   "dek": "Midnight in the Smokies will feature a 17-piece orchestra, upscale dining, specialty cocktails…"
+  },
+  {
+   "t": "Smoky Mountain Christmas Celebration returns to downtown Waynesville Saturday",
+   "u": "https://smokies.live/2026/12/10/smoky-mountain-christmas-celebration-returns-to-downtown-waynesville-saturday/",
+   "d": "2026-12-10",
+   "at": "2026-12-10T13:15:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Events",
+   "w": 4,
+   "dek": "Annual holiday event features luminaries, horse-drawn wagon rides, live music, Santa and a…"
   }
  ]
 }
