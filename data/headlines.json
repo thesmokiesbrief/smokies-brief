@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T06:17:40.054Z",
+ "updated": "2026-12-11T16:08:56.419Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -9,10 +9,10 @@
  ],
  "top": [
   "https://www.wbir.com/article/news/crime/attorneys-for-sevier-county-da-expand-motion-to-dismiss-citizens-misconduct-case-against-him/51-3997348f-e07f-4e5d-92df-735fe924ddee",
+  "https://www.wate.com/news/smoky-mountains/mt-leconte-snow-dec-11-2026/",
   "https://smokies.live/2026/12/07/snow-threat-develops-across-the-smokies-late-thursday-into-friday/",
   "https://www.wbir.com/article/news/community/sevierville-police-launch-drone-program-boost-emergency-response-speed/51-c11c4c21-73ed-42f3-b7e5-cac63e65b6cc",
-  "https://www.wvlt.tv/2026/12/09/water-outage-advisory-issued-east-tn-county-experiencing-mechanical-failure/",
-  "https://www.wbir.com/article/news/local/sevierville-sevier/sevier-county-water-department-responding-to-mechanical-failure-at-lost-branch-road-pump-station/51-eeefe338-ebe4-4cd0-bd77-8559c211965e"
+  "https://www.wvlt.tv/2026/12/09/water-outage-advisory-issued-east-tn-county-experiencing-mechanical-failure/"
  ],
  "items": [
   {
@@ -1844,6 +1844,26 @@
    "tag": "Attractions",
    "w": 3,
    "dek": "Brainchild Creative, a small Sevierville design firm, makes waves nationwide with its inventive sculptures for attractions like Dollywood."
+  },
+  {
+   "t": "PHOTOS: Mt. LeConte covered in 10 inches of snow",
+   "u": "https://www.wate.com/news/smoky-mountains/mt-leconte-snow-dec-11-2026/",
+   "d": "2026-12-11",
+   "at": "2026-12-11T15:15:16.000Z",
+   "src": "WATE",
+   "tag": "Weather",
+   "w": 6,
+   "dek": "Mt. LeConte in the Great Smoky Mountains recorded nearly 10 inches of snow on Friday, leading to the closure of U.S. Highway 441/Newfound Gap Road under a winter weather advisory."
+  },
+  {
+   "t": "Pigeon Forge Hospitality Association donates $20,500 to local charities",
+   "u": "https://smokies.live/2026/12/11/pigeon-forge-hospitality-association-donates-20500-to-local-charities/",
+   "d": "2026-12-11",
+   "at": "2026-12-11T15:05:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Pigeon Forge",
+   "w": 2,
+   "dek": "Annual golf tournament raises money for five organizations serving children, families and individuals…"
   }
  ]
 }
