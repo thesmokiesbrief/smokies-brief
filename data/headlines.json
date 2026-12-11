@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T21:43:41.463Z",
+ "updated": "2026-12-11T23:40:36.696Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -9,10 +9,10 @@
  ],
  "top": [
   "https://www.wbir.com/article/news/crime/attorneys-for-sevier-county-da-expand-motion-to-dismiss-citizens-misconduct-case-against-him/51-3997348f-e07f-4e5d-92df-735fe924ddee",
+  "https://www.wvlt.tv/2026/12/11/mount-leconte-newfound-gap-see-inches-accumulating-snow-overnight/",
   "https://www.wate.com/news/smoky-mountains/mt-leconte-snow-dec-11-2026/",
   "https://smokies.live/2026/12/07/snow-threat-develops-across-the-smokies-late-thursday-into-friday/",
-  "https://www.wvlt.tv/2026/12/11/gatlinburg-ring-2027-with-new-years-eve-celebration-ball-drop/",
-  "https://www.wbir.com/article/news/community/sevierville-police-launch-drone-program-boost-emergency-response-speed/51-c11c4c21-73ed-42f3-b7e5-cac63e65b6cc"
+  "https://www.wvlt.tv/2026/12/11/gatlinburg-ring-2027-with-new-years-eve-celebration-ball-drop/"
  ],
  "items": [
   {
@@ -1306,16 +1306,6 @@
    "dek": ""
   },
   {
-   "t": "'Thank them': Gold Star mother honors fallen son at annual Gatlinburg Veterans Day event",
-   "u": "https://www.wate.com/news/veterans-voices/2026-gatlinburg-veterans-day-celebration/",
-   "d": "2026-11-11",
-   "at": "2026-11-11T23:14:07.000Z",
-   "src": "WATE",
-   "tag": "Gatlinburg",
-   "w": 2,
-   "dek": "The Gatlinburg Pittman High School Concert Band kicked off the 26th annual Veterans Day Celebration at the Gatlinburg Convention Center, featuring speakers such as Gold Star Mother Kelly Swanson and Army Staff Sgt. Lee…"
-  },
-  {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
    "u": "https://www.wvlt.tv/2026/12/01/harry-potter-experience-coming-pigeon-forge-heres-when-it-will-open/",
    "d": "2026-12-01",
@@ -1874,6 +1864,16 @@
    "tag": "Events",
    "w": 4,
    "dek": "The free, family-friendly event will begin at 10 p.m. on Dec. 31."
+  },
+  {
+   "t": "Mount LeConte, Newfound Gap see inches of accumulating snow overnight",
+   "u": "https://www.wvlt.tv/2026/12/11/mount-leconte-newfound-gap-see-inches-accumulating-snow-overnight/",
+   "d": "2026-12-11",
+   "at": "2026-12-11T22:38:53.000Z",
+   "src": "WVLT",
+   "tag": "Weather",
+   "w": 6,
+   "dek": "Areas in the higher elevations have already seen significant snowfall so far this season."
   }
  ]
 }
