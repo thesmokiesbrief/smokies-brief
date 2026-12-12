@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T06:08:45.664Z",
+ "updated": "2026-12-12T11:44:11.765Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -8,11 +8,11 @@
   "National Park Service"
  ],
  "top": [
+  "https://smokies.live/2026/12/12/mild-saturday-before-rain-moves-into-the-smokies-sunday/",
   "https://www.wbir.com/article/news/crime/attorneys-for-sevier-county-da-expand-motion-to-dismiss-citizens-misconduct-case-against-him/51-3997348f-e07f-4e5d-92df-735fe924ddee",
   "https://smokies.live/2026/12/07/snow-threat-develops-across-the-smokies-late-thursday-into-friday/",
   "https://www.wvlt.tv/2026/12/11/mount-leconte-newfound-gap-see-inches-accumulating-snow-overnight/",
-  "https://www.wate.com/news/smoky-mountains/mt-leconte-snow-dec-11-2026/",
-  "https://www.wvlt.tv/2026/12/11/gatlinburg-ring-2027-with-new-years-eve-celebration-ball-drop/"
+  "https://www.wate.com/news/smoky-mountains/mt-leconte-snow-dec-11-2026/"
  ],
  "items": [
   {
@@ -1874,6 +1874,16 @@
    "tag": "Weather",
    "w": 6,
    "dek": "Areas in the higher elevations have already seen significant snowfall so far this season."
+  },
+  {
+   "t": "Mild Saturday before rain moves into the Smokies Sunday",
+   "u": "https://smokies.live/2026/12/12/mild-saturday-before-rain-moves-into-the-smokies-sunday/",
+   "d": "2026-12-12",
+   "at": "2026-12-12T11:17:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Weather",
+   "w": 6,
+   "dek": "Temperatures will climb into the upper 50s in Gatlinburg before a wet weather…"
   }
  ]
 }
