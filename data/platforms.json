@@ -1,19 +1,28 @@
 {
  "sources": {
   "airbnb": {
-   "ok": "2026-12-11",
+   "ok": "2026-12-12",
    "n": 7
   },
   "vrbo": {
-   "ok": "2026-12-11",
+   "ok": "2026-12-12",
    "n": 4
   },
   "hospitable": {
-   "ok": "2026-12-11",
-   "n": 10
+   "ok": "2026-12-12",
+   "n": 11
   }
  },
  "items": [
+  {
+   "p": "hospitable",
+   "t": "Damage claims from tasks and a smoother mobile app!",
+   "d": "2026-12-11",
+   "u": "https://community.hospitable.com/product-updates-3/damage-claims-from-tasks-and-a-smoother-mobile-app-december-11-2026-2749",
+   "s": "You can now turn task issues into Guest Damage Insurance claims in a few clicks, and the mobile app gets a smoother navigation bar and pop-ups!",
+   "tag": "Protection",
+   "seen": "2026-12-12"
+  },
   {
    "p": "hospitable",
    "t": "Guest Damage Waiver upgrades and smarter Inbox AI!",
@@ -177,5 +186,5 @@
    "seen": "2026-12-01"
   }
  ],
- "updated": "2026-12-11T11:59:15.576Z"
+ "updated": "2026-12-12T11:41:38.183Z"
 }
