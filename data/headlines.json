@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T13:59:49.992Z",
+ "updated": "2026-12-12T17:40:27.023Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -1286,16 +1286,6 @@
    "dek": "PIGEON FORGE, Tenn. (Smokies.LIVE Adventure Center) — Dollywood and Allegiant teamed up for […] The post Dollywood and Allegiant team up for first-of-its-kind fan flights from Orlando to the Smokies appeared first on…"
   },
   {
-   "t": "Forecast shows snow for some, cold temperatures for all this weekend: What to know",
-   "u": "https://www.wate.com/weather-news/snow-great-smoky-mountains-nov-12-16-forecast/",
-   "d": "2026-11-12",
-   "at": "2026-11-12T16:48:30.000Z",
-   "src": "WATE",
-   "tag": "Weather",
-   "w": 6,
-   "dek": "East Tennessee faces a cold weekend with potential snowfall at elevations above 3,000 feet in the Great Smoky Mountains and freezing temperatures across all counties."
-  },
-  {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
    "u": "https://www.wvlt.tv/2026/12/01/harry-potter-experience-coming-pigeon-forge-heres-when-it-will-open/",
    "d": "2026-12-01",
@@ -1884,6 +1874,16 @@
    "tag": "Events",
    "w": 4,
    "dek": "Anniversary exhibit takes visitors through the museum’s history, from its beginnings in Washington,…"
+  },
+  {
+   "t": "Moving to Sevier County? School official urges families to have a housing plan",
+   "u": "https://smokies.live/2026/12/12/moving-to-sevier-county-school-official-urges-families-to-have-a-housing-plan/",
+   "d": "2026-12-12",
+   "at": "2026-12-12T17:03:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Sevier County",
+   "w": 2,
+   "dek": "More than 200 children in the school system are affected by homelessness as…"
   }
  ]
 }
