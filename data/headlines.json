@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T17:39:51.807Z",
+ "updated": "2026-12-13T19:55:49.792Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -8,11 +8,11 @@
   "National Park Service"
  ],
  "top": [
+  "https://smokies.live/2026/12/13/tanger-outlets-sevierville-sees-fresh-inventory-and-holiday-savings/",
   "https://smokies.live/2026/12/13/temperatures-set-to-tumble-after-rainy-windy-start-to-the-week-in-the-smokies/",
   "https://www.wbir.com/article/news/crime/attorneys-for-sevier-county-da-expand-motion-to-dismiss-citizens-misconduct-case-against-him/51-3997348f-e07f-4e5d-92df-735fe924ddee",
   "https://smokies.live/2026/12/07/snow-threat-develops-across-the-smokies-late-thursday-into-friday/",
-  "https://smokies.live/2026/12/12/mild-saturday-before-rain-moves-into-the-smokies-sunday/",
-  "https://smokies.live/2026/12/12/alcatraz-east-crime-museum-celebrates-10-years-in-pigeon-forge-with-new-exhibit/"
+  "https://smokies.live/2026/12/12/mild-saturday-before-rain-moves-into-the-smokies-sunday/"
  ],
  "items": [
   {
@@ -1864,6 +1864,16 @@
    "tag": "Local",
    "w": 1,
    "dek": "From lobster rolls and cold-water oysters to fresh sushi, Pinchy’s Lobster and Raw…"
+  },
+  {
+   "t": "Tanger Outlets Sevierville sees fresh inventory and holiday savings",
+   "u": "https://smokies.live/2026/12/13/tanger-outlets-sevierville-sees-fresh-inventory-and-holiday-savings/",
+   "d": "2026-12-13",
+   "at": "2026-12-13T19:08:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "The Numbers",
+   "w": 9,
+   "dek": "Shoppers can find new merchandise, seasonal deals and additional discounts through the Tanger…"
   }
  ]
 }
