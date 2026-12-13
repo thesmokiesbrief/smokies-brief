@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T11:52:26.565Z",
+ "updated": "2026-12-13T14:02:00.740Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -1246,16 +1246,6 @@
    "dek": "GATLINBURG, Tenn. (Smokies.LIVE Information Center) — For generations, a photograph hanging on a […] The post After 80 years, World War II soldier from Campbell County returns home to East Tennessee appeared first on…"
   },
   {
-   "t": "Busy days remain at Great Smoky Mountains National Park, so avoid these dates",
-   "u": "https://www.rgj.com/story/entertainment/smoky-mountains/2026/11/13/great-smoky-mountains-national-park-busy-days-visitors-november-december-fall-winter/92722959007/",
-   "d": "2026-11-13",
-   "at": "2026-11-13T12:00:00.000Z",
-   "src": "Reno Gazette Journal",
-   "tag": "Park",
-   "w": 5,
-   "dek": ""
-  },
-  {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
    "u": "https://www.wvlt.tv/2026/12/01/harry-potter-experience-coming-pigeon-forge-heres-when-it-will-open/",
    "d": "2026-12-01",
@@ -1864,6 +1854,16 @@
    "tag": "Weather",
    "w": 6,
    "dek": "Mild weekend temperatures will give way to widespread rain, strong mountain wind gusts…"
+  },
+  {
+   "t": "Ober Gatlinburg remains Southeast’s only open ski area as warmer temperatures delay competitors",
+   "u": "https://smokies.live/2026/12/13/ober-gatlinburg-remains-southeasts-only-open-ski-area-as-warmer-temperatures-delay-competitors/",
+   "d": "2026-12-13",
+   "at": "2026-12-13T13:07:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Attractions",
+   "w": 3,
+   "dek": "The resort has maintained skiing and snow tubing operations since Nov. 20 and…"
   }
  ]
 }
