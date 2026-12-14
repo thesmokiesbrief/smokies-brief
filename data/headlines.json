@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T21:41:41.149Z",
+ "updated": "2026-12-14T23:50:13.708Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -9,10 +9,10 @@
  ],
  "top": [
   "https://smokies.live/2026/12/13/tanger-outlets-sevierville-sees-fresh-inventory-and-holiday-savings/",
+  "https://smokies.live/2026/12/14/colder-weather-brings-snow-chances-to-the-smokies-this-week/",
   "https://www.wvlt.tv/2026/12/14/blasting-causes-hourslong-closure-alcoa-highway-after-rocks-fall-onto-roadway/",
   "https://smokies.live/2026/12/14/rain-gives-way-to-colder-temperatures-and-snow-chances-in-the-smokies/",
-  "https://www.wbir.com/article/news/crime/attorneys-for-sevier-county-da-expand-motion-to-dismiss-citizens-misconduct-case-against-him/51-3997348f-e07f-4e5d-92df-735fe924ddee",
-  "https://smokies.live/2026/12/13/ober-gatlinburg-gets-2-inches-of-fresh-snow-on-mount-harrison/"
+  "https://www.wbir.com/article/news/crime/attorneys-for-sevier-county-da-expand-motion-to-dismiss-citizens-misconduct-case-against-him/51-3997348f-e07f-4e5d-92df-735fe924ddee"
  ],
  "items": [
   {
@@ -1854,6 +1854,16 @@
    "tag": "Events",
    "w": 4,
    "dek": "Seasonal showdowns bring holiday fun and an all-you-can-eat Southern meal to Pigeon Forge…"
+  },
+  {
+   "t": "Colder weather brings snow chances to the Smokies this week",
+   "u": "https://smokies.live/2026/12/14/colder-weather-brings-snow-chances-to-the-smokies-this-week/",
+   "d": "2026-12-14",
+   "at": "2026-12-14T23:15:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Weather",
+   "w": 6,
+   "dek": "Rain and snow showers are possible Tuesday, with another round of precipitation possible…"
   }
  ]
 }
