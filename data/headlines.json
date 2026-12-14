@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T12:20:32.125Z",
+ "updated": "2026-12-14T14:36:20.911Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -9,10 +9,10 @@
  ],
  "top": [
   "https://smokies.live/2026/12/13/tanger-outlets-sevierville-sees-fresh-inventory-and-holiday-savings/",
+  "https://smokies.live/2026/12/14/rain-gives-way-to-colder-temperatures-and-snow-chances-in-the-smokies/",
   "https://www.wbir.com/article/news/crime/attorneys-for-sevier-county-da-expand-motion-to-dismiss-citizens-misconduct-case-against-him/51-3997348f-e07f-4e5d-92df-735fe924ddee",
   "https://smokies.live/2026/12/13/ober-gatlinburg-gets-2-inches-of-fresh-snow-on-mount-harrison/",
-  "https://smokies.live/2026/12/13/temperatures-set-to-tumble-after-rainy-windy-start-to-the-week-in-the-smokies/",
-  "https://smokies.live/2026/12/07/snow-threat-develops-across-the-smokies-late-thursday-into-friday/"
+  "https://smokies.live/2026/12/13/temperatures-set-to-tumble-after-rainy-windy-start-to-the-week-in-the-smokies/"
  ],
  "items": [
   {
@@ -1824,6 +1824,16 @@
    "tag": "Weather",
    "w": 6,
    "dek": "New snowfall adds to winter conditions as resort continues daily operations as the…"
+  },
+  {
+   "t": "Rain gives way to colder temperatures and snow chances in the Smokies",
+   "u": "https://smokies.live/2026/12/14/rain-gives-way-to-colder-temperatures-and-snow-chances-in-the-smokies/",
+   "d": "2026-12-14",
+   "at": "2026-12-14T13:00:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Weather",
+   "w": 6,
+   "dek": "Showers linger into Tuesday as temperatures drop, with snow showers possible in the…"
   }
  ]
 }
