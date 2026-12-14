@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T14:36:20.911Z",
+ "updated": "2026-12-14T21:41:41.149Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -9,10 +9,10 @@
  ],
  "top": [
   "https://smokies.live/2026/12/13/tanger-outlets-sevierville-sees-fresh-inventory-and-holiday-savings/",
+  "https://www.wvlt.tv/2026/12/14/blasting-causes-hourslong-closure-alcoa-highway-after-rocks-fall-onto-roadway/",
   "https://smokies.live/2026/12/14/rain-gives-way-to-colder-temperatures-and-snow-chances-in-the-smokies/",
   "https://www.wbir.com/article/news/crime/attorneys-for-sevier-county-da-expand-motion-to-dismiss-citizens-misconduct-case-against-him/51-3997348f-e07f-4e5d-92df-735fe924ddee",
-  "https://smokies.live/2026/12/13/ober-gatlinburg-gets-2-inches-of-fresh-snow-on-mount-harrison/",
-  "https://smokies.live/2026/12/13/temperatures-set-to-tumble-after-rainy-windy-start-to-the-week-in-the-smokies/"
+  "https://smokies.live/2026/12/13/ober-gatlinburg-gets-2-inches-of-fresh-snow-on-mount-harrison/"
  ],
  "items": [
   {
@@ -1834,6 +1834,26 @@
    "tag": "Weather",
    "w": 6,
    "dek": "Showers linger into Tuesday as temperatures drop, with snow showers possible in the…"
+  },
+  {
+   "t": "Blasting causes hourslong closure on Alcoa Highway after rocks fall onto roadway",
+   "u": "https://www.wvlt.tv/2026/12/14/blasting-causes-hourslong-closure-alcoa-highway-after-rocks-fall-onto-roadway/",
+   "d": "2026-12-14",
+   "at": "2026-12-14T20:31:29.000Z",
+   "src": "WVLT",
+   "tag": "Roads",
+   "w": 6,
+   "dek": "Traffic was detoured to John Sevier Highway with an alternate route using Maryville Pike, Eddington Road and Cherokee Trail."
+  },
+  {
+   "t": "Hatfield & McCoy Dinner Feud serves up a Christmas feast",
+   "u": "https://smokies.live/2026/12/14/hatfield-mccoy-dinner-feud-serves-up-a-christmas-feast/",
+   "d": "2026-12-14",
+   "at": "2026-12-14T15:14:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Events",
+   "w": 4,
+   "dek": "Seasonal showdowns bring holiday fun and an all-you-can-eat Southern meal to Pigeon Forge…"
   }
  ]
 }
