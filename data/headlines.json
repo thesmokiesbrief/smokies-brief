@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T19:55:49.792Z",
+ "updated": "2026-12-14T02:33:48.430Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -9,10 +9,10 @@
  ],
  "top": [
   "https://smokies.live/2026/12/13/tanger-outlets-sevierville-sees-fresh-inventory-and-holiday-savings/",
+  "https://smokies.live/2026/12/13/ober-gatlinburg-gets-2-inches-of-fresh-snow-on-mount-harrison/",
   "https://smokies.live/2026/12/13/temperatures-set-to-tumble-after-rainy-windy-start-to-the-week-in-the-smokies/",
   "https://www.wbir.com/article/news/crime/attorneys-for-sevier-county-da-expand-motion-to-dismiss-citizens-misconduct-case-against-him/51-3997348f-e07f-4e5d-92df-735fe924ddee",
-  "https://smokies.live/2026/12/07/snow-threat-develops-across-the-smokies-late-thursday-into-friday/",
-  "https://smokies.live/2026/12/12/mild-saturday-before-rain-moves-into-the-smokies-sunday/"
+  "https://smokies.live/2026/12/07/snow-threat-develops-across-the-smokies-late-thursday-into-friday/"
  ],
  "items": [
   {
@@ -1196,46 +1196,6 @@
    "dek": "Book celebrates the power of pet adoption while raising money for the Sevier…"
   },
   {
-   "t": "WBIR former and current employees reflect on Gatlinburg wildfires, 10 years later",
-   "u": "https://www.wbir.com/article/news/community/wbir-former-and-current-employees-reflect-on-gatlinburg-wildfires-10-years-later/51-fb8acbd3-946a-455d-b78f-d679fe3aae8d",
-   "d": "2026-11-13",
-   "at": "2026-11-14T02:07:53.000Z",
-   "src": "WBIR",
-   "tag": "Safety",
-   "w": 5,
-   "dek": "The wildfires devastated parts of Gatlinburg and Sevier County on the night of Nov. 28, 2016, taking 14 lives and destroying hundreds of homes and businesses."
-  },
-  {
-   "t": "A Sunny Weekend Ahead, But Cold Mornings Bring Frost Concerns",
-   "u": "https://smokies.live/2026/11/13/a-sunny-weekend-ahead-but-cold-mornings-bring-frost-concerns/",
-   "d": "2026-11-13",
-   "at": "2026-11-14T00:41:14.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Weather",
-   "w": 6,
-   "dek": "GATLINBURG, Tenn. (Smokies.LIVE Storm Center) — Sunshine is expected to return to the…"
-  },
-  {
-   "t": "FAA Issues Nationwide Ground Stop After Equipment Outage; Knoxville Flights Delayed",
-   "u": "https://smokies.live/2026/11/13/faa-issues-nationwide-ground-stop-after-equipment-outage-knoxville-flights-delayed/",
-   "d": "2026-11-13",
-   "at": "2026-11-13T23:58:09.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Tourism",
-   "w": 7,
-   "dek": "GATLINBURG, Tenn. (Smokies.LIVE Travel Center) — Air travel disruptions are being reported nationwide […] The post FAA Issues Nationwide Ground Stop After Equipment Outage; Knoxville Flights Delayed appeared first on…"
-  },
-  {
-   "t": "Former fire chief reflects on 2016 Gatlinburg wildfires nearly 10 years later",
-   "u": "https://www.wbir.com/article/news/community/former-fire-chief-reflects-on-2016-gatlinburg-wildfires-nearly-10-years-later/51-1d0fc3fb-335a-40a7-876d-9273b4114214",
-   "d": "2026-11-13",
-   "at": "2026-11-13T23:54:11.000Z",
-   "src": "WBIR",
-   "tag": "Safety",
-   "w": 5,
-   "dek": "Nearly 10 years after the Gatlinburg wildfires, a former fire chief reflects on the challenges her crews faced and the memories that have stayed with her."
-  },
-  {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
    "u": "https://www.wvlt.tv/2026/12/01/harry-potter-experience-coming-pigeon-forge-heres-when-it-will-open/",
    "d": "2026-12-01",
@@ -1874,6 +1834,16 @@
    "tag": "The Numbers",
    "w": 9,
    "dek": "Shoppers can find new merchandise, seasonal deals and additional discounts through the Tanger…"
+  },
+  {
+   "t": "Ober Gatlinburg gets 2 inches of fresh snow on Mount Harrison",
+   "u": "https://smokies.live/2026/12/13/ober-gatlinburg-gets-2-inches-of-fresh-snow-on-mount-harrison/",
+   "d": "2026-12-13",
+   "at": "2026-12-14T00:28:35.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Weather",
+   "w": 6,
+   "dek": "New snowfall adds to winter conditions as resort continues daily operations as the…"
   }
  ]
 }
