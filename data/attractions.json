@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T11:48:32.518Z",
+ "updated": "2026-12-14T12:17:44.601Z",
  "dollywood": {
   "url": "https://www.dollywood.com/",
   "seasons": [
@@ -23,12 +23,6 @@
    }
   ],
   "deals": [
-   {
-    "title": "$45 Christmas friend ticket",
-    "text": "Buy any 2027 season pass by Dec 13 and bring a friend for $45.",
-    "until": "2026-12-13",
-    "url": "https://www.dollywood.com/Deals/Special-Offers"
-   },
    {
     "title": "Military discount",
     "text": "Year-round savings on tickets and passes, verified by ID.me.",
