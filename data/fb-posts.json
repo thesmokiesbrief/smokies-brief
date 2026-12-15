@@ -118,6 +118,16 @@
    "id": "6b1fe97c2725ddf396be85be",
    "status": "published",
    "file": "posts/fb/2026-12-14-week.jpg"
+  },
+  {
+   "date": "2026-12-15",
+   "at": "2026-12-15T12:12:58.633Z",
+   "key": "roads",
+   "kind": "daily",
+   "mode": "live",
+   "id": "6b212eac0a6048dfbd7d93f7",
+   "status": "published",
+   "file": "posts/fb/2026-12-15-roads.jpg"
   }
  ],
  "rules": [],
