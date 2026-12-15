@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T12:06:50.949Z",
+ "updated": "2026-12-15T17:59:42.997Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -8,11 +8,11 @@
   "National Park Service"
  ],
  "top": [
+  "https://www.wate.com/news/local-news/gatlinburg-police-fire-expansion/",
   "https://smokies.live/2026/12/13/tanger-outlets-sevierville-sees-fresh-inventory-and-holiday-savings/",
   "https://smokies.live/2026/12/15/snow-chances-could-lead-to-road-closures-in-the-smokies-this-week/",
   "https://www.wvlt.tv/2026/12/14/blasting-causes-hourslong-closure-alcoa-highway-after-rocks-fall-onto-roadway/",
-  "https://smokies.live/2026/12/14/colder-weather-brings-snow-chances-to-the-smokies-this-week/",
-  "https://smokies.live/2026/12/14/rain-gives-way-to-colder-temperatures-and-snow-chances-in-the-smokies/"
+  "https://smokies.live/2026/12/14/colder-weather-brings-snow-chances-to-the-smokies-this-week/"
  ],
  "items": [
   {
@@ -1864,6 +1864,26 @@
    "tag": "Roads",
    "w": 6,
    "dek": "Rain and snow showers are forecast Tuesday and again Thursday, with much colder…"
+  },
+  {
+   "t": "Gatlinburg expands police, fire departments for the first time in nearly 40 years",
+   "u": "https://www.wate.com/news/local-news/gatlinburg-police-fire-expansion/",
+   "d": "2026-12-15",
+   "at": "2026-12-15T17:00:02.000Z",
+   "src": "WATE",
+   "tag": "New Supply",
+   "w": 8,
+   "dek": "The City of Gatlinburg celebrated the first expansion of its police and fire departments since the late 1980s, adding operational space and a new Emergency Operations Center to enhance public safety services."
+  },
+  {
+   "t": "Wilderness Wildlife Week returns Jan. 4-7 to celebrate the Smokies",
+   "u": "https://smokies.live/2026/12/15/wilderness-wildlife-week-returns-jan-4-7-to-celebrate-the-smokies/",
+   "d": "2026-12-15",
+   "at": "2026-12-15T17:17:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Events",
+   "w": 4,
+   "dek": "Free event features guided hikes, educational programs, demonstrations and exhibits, with online registration…"
   }
  ]
 }
