@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T17:59:42.997Z",
+ "updated": "2026-12-15T19:59:53.470Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -10,9 +10,9 @@
  "top": [
   "https://www.wate.com/news/local-news/gatlinburg-police-fire-expansion/",
   "https://smokies.live/2026/12/13/tanger-outlets-sevierville-sees-fresh-inventory-and-holiday-savings/",
+  "https://smokies.live/2026/12/15/snow-showers-could-bring-slick-roads-to-the-smokies-overnight/",
   "https://smokies.live/2026/12/15/snow-chances-could-lead-to-road-closures-in-the-smokies-this-week/",
-  "https://www.wvlt.tv/2026/12/14/blasting-causes-hourslong-closure-alcoa-highway-after-rocks-fall-onto-roadway/",
-  "https://smokies.live/2026/12/14/colder-weather-brings-snow-chances-to-the-smokies-this-week/"
+  "https://www.wvlt.tv/2026/12/14/blasting-causes-hourslong-closure-alcoa-highway-after-rocks-fall-onto-roadway/"
  ],
  "items": [
   {
@@ -1156,16 +1156,6 @@
    "dek": "A snowy night outside his cabin gave Joe McMakin the idea for a Christmas adventure rooted in the beauty of the Smokies."
   },
   {
-   "t": "Pigeon Forge Winterfest walking trail offers free holiday light experience",
-   "u": "https://smokies.live/2026/11/15/pigeon-forge-winterfest-walking-trail-offers-free-holiday-light-experience/",
-   "d": "2026-11-15",
-   "at": "2026-11-15T18:10:41.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Events",
-   "w": 4,
-   "dek": "The 1.5-mile Wonders of Light Walking Trail features holiday displays, free parking and…"
-  },
-  {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
    "u": "https://www.wvlt.tv/2026/12/01/harry-potter-experience-coming-pigeon-forge-heres-when-it-will-open/",
    "d": "2026-12-01",
@@ -1884,6 +1874,26 @@
    "tag": "Events",
    "w": 4,
    "dek": "Free event features guided hikes, educational programs, demonstrations and exhibits, with online registration…"
+  },
+  {
+   "t": "Smoky Mountain King Weekend brings three days of music to Pigeon Forge",
+   "u": "https://smokies.live/2026/12/15/smoky-mountain-king-weekend-brings-three-days-of-music-to-pigeon-forge/",
+   "d": "2026-12-15",
+   "at": "2026-12-15T19:33:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Pigeon Forge",
+   "w": 2,
+   "dek": "January event features Elvis tribute artists, gospel music and tributes to Johnny Cash,…"
+  },
+  {
+   "t": "Snow Showers Could Bring Slick Roads to the Smokies Overnight",
+   "u": "https://smokies.live/2026/12/15/snow-showers-could-bring-slick-roads-to-the-smokies-overnight/",
+   "d": "2026-12-15",
+   "at": "2026-12-15T18:24:13.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Roads",
+   "w": 6,
+   "dek": "Light snowfall is possible across the region, with travel impacts possible during the…"
   }
  ]
 }
