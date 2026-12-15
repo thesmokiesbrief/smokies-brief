@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T06:22:00.981Z",
+ "updated": "2026-12-15T12:06:50.949Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -9,10 +9,10 @@
  ],
  "top": [
   "https://smokies.live/2026/12/13/tanger-outlets-sevierville-sees-fresh-inventory-and-holiday-savings/",
+  "https://smokies.live/2026/12/15/snow-chances-could-lead-to-road-closures-in-the-smokies-this-week/",
   "https://www.wvlt.tv/2026/12/14/blasting-causes-hourslong-closure-alcoa-highway-after-rocks-fall-onto-roadway/",
   "https://smokies.live/2026/12/14/colder-weather-brings-snow-chances-to-the-smokies-this-week/",
-  "https://smokies.live/2026/12/14/rain-gives-way-to-colder-temperatures-and-snow-chances-in-the-smokies/",
-  "https://www.wbir.com/article/news/crime/attorneys-for-sevier-county-da-expand-motion-to-dismiss-citizens-misconduct-case-against-him/51-3997348f-e07f-4e5d-92df-735fe924ddee"
+  "https://smokies.live/2026/12/14/rain-gives-way-to-colder-temperatures-and-snow-chances-in-the-smokies/"
  ],
  "items": [
   {
@@ -1166,16 +1166,6 @@
    "dek": "The 1.5-mile Wonders of Light Walking Trail features holiday displays, free parking and…"
   },
   {
-   "t": "Smokies forecast: Warmer weather returns next week as high pressure takes over",
-   "u": "https://smokies.live/2026/11/15/smokies-forecast-warmer-weather-returns-next-week-as-high-pressure-takes-over/",
-   "d": "2026-11-15",
-   "at": "2026-11-15T11:13:00.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Weather",
-   "w": 6,
-   "dek": "Cooler-than-normal temperatures will gradually give way to a warming trend, with sunshine and…"
-  },
-  {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
    "u": "https://www.wvlt.tv/2026/12/01/harry-potter-experience-coming-pigeon-forge-heres-when-it-will-open/",
    "d": "2026-12-01",
@@ -1864,6 +1854,16 @@
    "tag": "Weather",
    "w": 6,
    "dek": "Rain and snow showers are possible Tuesday, with another round of precipitation possible…"
+  },
+  {
+   "t": "Snow chances could lead to road closures in the Smokies this week",
+   "u": "https://smokies.live/2026/12/15/snow-chances-could-lead-to-road-closures-in-the-smokies-this-week/",
+   "d": "2026-12-15",
+   "at": "2026-12-15T11:00:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Roads",
+   "w": 6,
+   "dek": "Rain and snow showers are forecast Tuesday and again Thursday, with much colder…"
   }
  ]
 }
