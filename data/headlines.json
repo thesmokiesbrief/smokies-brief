@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T19:59:53.470Z",
+ "updated": "2026-12-15T23:53:15.745Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -1146,16 +1146,6 @@
    "dek": ""
   },
   {
-   "t": "Smoky Mountains inspire East Tennessee author's Christmas story",
-   "u": "https://www.wbir.com/article/life/heartwarming/smoky-mountains-inspire-east-tennessee-authors-christmas-story/51-7d1200ee-79fc-4914-89a1-fd0f34d01336",
-   "d": "2026-11-15",
-   "at": "2026-11-15T23:03:49.000Z",
-   "src": "WBIR",
-   "tag": "Events",
-   "w": 4,
-   "dek": "A snowy night outside his cabin gave Joe McMakin the idea for a Christmas adventure rooted in the beauty of the Smokies."
-  },
-  {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
    "u": "https://www.wvlt.tv/2026/12/01/harry-potter-experience-coming-pigeon-forge-heres-when-it-will-open/",
    "d": "2026-12-01",
@@ -1894,6 +1884,16 @@
    "tag": "Roads",
    "w": 6,
    "dek": "Light snowfall is possible across the region, with travel impacts possible during the…"
+  },
+  {
+   "t": "Gatlinburg to ring in 2027 with New Year’s Eve ball drop",
+   "u": "https://smokies.live/2026/12/15/gatlinburg-to-ring-in-2027-with-new-years-eve-ball-drop/",
+   "d": "2026-12-15",
+   "at": "2026-12-15T21:16:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Gatlinburg",
+   "w": 2,
+   "dek": "Free downtown celebration features live music, illuminated drone show, fireworks and a 15-foot…"
   }
  ]
 }
