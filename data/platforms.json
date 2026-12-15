@@ -2,14 +2,15 @@
  "sources": {
   "airbnb": {
    "ok": "2026-12-14",
-   "n": 7
+   "n": 7,
+   "failed": "2026-12-15"
   },
   "vrbo": {
-   "ok": "2026-12-14",
-   "n": 4
+   "ok": "2026-12-15",
+   "n": 6
   },
   "hospitable": {
-   "ok": "2026-12-14",
+   "ok": "2026-12-15",
    "n": 11
   }
  },
@@ -22,6 +23,15 @@
    "s": "You can now turn task issues into Guest Damage Insurance claims in a few clicks, and the mobile app gets a smoother navigation bar and pop-ups!",
    "tag": "Protection",
    "seen": "2026-12-12"
+  },
+  {
+   "p": "vrbo",
+   "t": "Vrbo Host Guide: Upcoming Vrbo Policy Changes",
+   "d": "2026-12-10",
+   "u": "https://partner.expediagroup.com/en-us/resources/blog/vrbo-host-guide",
+   "s": "Vrbo is standardizing check-in/check-out times, Wi-Fi fees, and check-out tasks starting in February 2027. See what's changing and how to update your listing.",
+   "tag": "Policy",
+   "seen": "2026-12-15"
   },
   {
    "p": "hospitable",
@@ -186,5 +196,5 @@
    "seen": "2026-12-01"
   }
  ],
- "updated": "2026-12-14T12:17:48.908Z"
+ "updated": "2026-12-15T12:04:45.024Z"
 }

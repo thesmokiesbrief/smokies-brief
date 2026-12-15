@@ -1,17 +1,17 @@
 // The "now" snapshot, "today" and "updated" are refreshed by scripts/build_now.js every morning and every hour.
 window.CONTENT = {
-  updated: "Mon, Dec 14, 7:17 a.m.",
-  today: "2026-12-14",
+  updated: "Tue, Dec 15, 7:04 a.m.",
+  today: "2026-12-15",
   // today's snapshot used by the check-in builder, guest sheet and share cards (rebuilt by the morning job)
   now: {
     week: [["$699","Average nightly rate here last December"],["50%","Average occupancy here last December"],["Dec 31","New Year's Eve celebration and fireworks at The Island"],["Jan 16","Martin Luther King Jr. Day weekend"]],
-    wxChecked: "2026-12-14T12:17:15.763Z",
-    parkChecked: "2026-12-14T12:17:15.763Z",
+    wxChecked: "2026-12-15T12:04:21.411Z",
+    parkChecked: "2026-12-15T12:04:21.411Z",
     park: [{"cat":"Park Closure","title":"Seasonal road closures","text":"Kuwohi Road, Roaring Fork Motor Nature Trail, Little Greenbrier Road, Heintooga Ridge Road, Parson Branch Road, and Rich Mountain Road are closed for the season.","road":"Kuwohi Road, Roaring Fork Motor Nature Trail, Little Greenbrier Road, Heintooga Ridge Road, Parson Branch Road, and Rich Mountain Road are closed for the season.","date":"2026-12-01","url":"https://www.nps.gov/grsm/planyourvisit/seasonalroads.htm"},{"cat":"Park Closure","title":"Park Headquarters Road is closed","text":"Park Headquarters Road is closed due to rehabilitation work on the Sugarlands water and wastewater systems.","road":"Park Headquarters Road is closed due to rehabilitation work on the Sugarlands water and wastewater systems.","date":"2026-06-26","url":"https://www.nps.gov/grsm/planyourvisit/conditions.htm"},{"cat":"Park Closure","title":"Straight Fork and the one-way section of Balsam Mountain Road closed","text":"Straight Fork and the one-way section of Balsam Mountain Road (Heintooga Round-Bottom Road) are closed.","road":"Straight Fork and the one-way section of Balsam Mountain Road (Heintooga Round-Bottom Road) are closed.","date":"2025-11-12","url":"https://www.nps.gov/grsm/planyourvisit/seasonalroads.htm"},{"cat":"Information","title":"Most visitors need a parking tag","text":"All vehicles parking for longer than 15 minutes require a parking tag. Three tag durations are available for purchase for all vehicle sizes and types: Daily ($5), Weekly ($15), or Annual ($40).","road":"","date":"2024-02-08","url":"https://www.nps.gov/grsm/planyourvisit/fees.htm"}],
-    wxAlerts: [{"event":"Wind Advisory","until":"2026-12-14T10:00","text":"Wind Advisory issued December 14 at 6:21AM EST until December 14 at 10:00AM EST by NWS Morristown TN"}],
-    weatherChecked: "2026-12-14T12:17:15.763Z",
+    wxAlerts: [],
+    weatherChecked: "2026-12-15T12:04:21.411Z",
     weatherSrc: "NWS",
-    weather: [["Today",68,"Rain Showers",1,"2026-12-14"],["Tonight",39,"Rain Showers Likely then Light Rain",0,"2026-12-14"],["Tuesday",46,"Chance Light Rain",1,"2026-12-15"],["Tuesday Night",27,"Chance Rain And Snow",0,"2026-12-15"],["Wednesday",42,"Chance Light Snow then Sunny",1,"2026-12-16"],["Wednesday Night",28,"Clear",0,"2026-12-16"],["Thursday",47,"Mostly Sunny then Chance Rain Showers",1,"2026-12-17"],["Thursday Night",30,"Chance Rain And Snow Showers",0,"2026-12-17"]],
+    weather: [["Today",46,"Chance Rain Showers then Chance Rain And Snow Showers",1,"2026-12-15"],["Tonight",25,"Chance Snow Showers",0,"2026-12-15"],["Wednesday",41,"Mostly Sunny",1,"2026-12-16"],["Wednesday Night",26,"Clear",0,"2026-12-16"],["Thursday",46,"Slight Chance Snow Showers",1,"2026-12-17"],["Thursday Night",31,"Rain And Snow Showers Likely",0,"2026-12-17"],["Friday",44,"Chance Rain And Snow Showers then Mostly Sunny",1,"2026-12-18"],["Friday Night",27,"Partly Cloudy",0,"2026-12-18"]],
     roads: ["Kuwohi Road, Roaring Fork Motor Nature Trail, Little Greenbrier Road, Heintooga Ridge Road, Parson Branch Road, and Rich Mountain Road are closed for the season.","Park Headquarters Road is closed due to rehabilitation work on the Sugarlands water and wastewater systems.","Straight Fork and the one-way section of Balsam Mountain Road (Heintooga Round-Bottom Road) are closed."],
     roadsSoon: "",
     roadsSoonUntil: "2026-11-29",
