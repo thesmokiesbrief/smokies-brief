@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T23:53:15.745Z",
+ "updated": "2026-12-16T13:37:16.484Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -8,11 +8,11 @@
   "National Park Service"
  ],
  "top": [
+  "https://smokies.live/2026/12/16/gatlinburg-opens-expanded-public-safety-building/",
   "https://www.wate.com/news/local-news/gatlinburg-police-fire-expansion/",
   "https://smokies.live/2026/12/13/tanger-outlets-sevierville-sees-fresh-inventory-and-holiday-savings/",
   "https://smokies.live/2026/12/15/snow-showers-could-bring-slick-roads-to-the-smokies-overnight/",
-  "https://smokies.live/2026/12/15/snow-chances-could-lead-to-road-closures-in-the-smokies-this-week/",
-  "https://www.wvlt.tv/2026/12/14/blasting-causes-hourslong-closure-alcoa-highway-after-rocks-fall-onto-roadway/"
+  "https://smokies.live/2026/12/15/snow-chances-could-lead-to-road-closures-in-the-smokies-this-week/"
  ],
  "items": [
   {
@@ -1096,56 +1096,6 @@
    "dek": ""
   },
   {
-   "t": "Gatlinburg builds new emergency operations center 10 years after wildfires",
-   "u": "https://www.wvlt.tv/2026/11/17/gatlinburg-builds-new-emergency-operations-center-10-years-after-wildfires/",
-   "d": "2026-11-16",
-   "at": "2026-11-16T12:00:00.000Z",
-   "src": "WVLT",
-   "tag": "Gatlinburg",
-   "w": 2,
-   "dek": ""
-  },
-  {
-   "t": "Ground stop sparks Thanksgiving travel concerns",
-   "u": "https://www.wvlt.tv/2026/11/17/ground-stop-sparks-thanksgiving-travel-concerns/",
-   "d": "2026-11-16",
-   "at": "2026-11-16T12:00:00.000Z",
-   "src": "WVLT",
-   "tag": "Guests",
-   "w": 7,
-   "dek": ""
-  },
-  {
-   "t": "Pigeon Forge kicks off Winterfest season with holiday market, lights and family fun",
-   "u": "https://smokies.live/2026/11/16/pigeon-forge-kicks-off-winterfest-season-with-holiday-market-lights-and-family-fun/",
-   "d": "2026-11-16",
-   "at": "2026-11-16T12:00:00.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Events",
-   "w": 4,
-   "dek": ""
-  },
-  {
-   "t": "Wilderness at the Smokies brings back outdoor ice skating for the holidays",
-   "u": "https://smokies.live/2026/11/16/wilderness-at-the-smokies-brings-back-outdoor-ice-skating-for-the-holidays/",
-   "d": "2026-11-16",
-   "at": "2026-11-16T12:00:00.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Attractions",
-   "w": 3,
-   "dek": ""
-  },
-  {
-   "t": "Ripley's Aquarium of the Smokies brings back Sea of Trees holiday display",
-   "u": "https://smokies.live/2026/11/16/ripleys-aquarium-of-the-smokies-brings-back-sea-of-trees-holiday-display/",
-   "d": "2026-11-16",
-   "at": "2026-11-16T12:00:00.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Attractions",
-   "w": 3,
-   "dek": ""
-  },
-  {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
    "u": "https://www.wvlt.tv/2026/12/01/harry-potter-experience-coming-pigeon-forge-heres-when-it-will-open/",
    "d": "2026-12-01",
@@ -1894,6 +1844,26 @@
    "tag": "Gatlinburg",
    "w": 2,
    "dek": "Free downtown celebration features live music, illuminated drone show, fireworks and a 15-foot…"
+  },
+  {
+   "t": "Gatlinburg Opens Expanded Public Safety Building",
+   "u": "https://smokies.live/2026/12/16/gatlinburg-opens-expanded-public-safety-building/",
+   "d": "2026-12-16",
+   "at": "2026-12-16T13:11:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "New Supply",
+   "w": 8,
+   "dek": "New facilities include an emergency operations center, expanded police and fire department space…"
+  },
+  {
+   "t": "Slick City Guests Donate More Than 9,000 Pounds of Food to Sevier County Pantry",
+   "u": "https://smokies.live/2026/12/16/slick-city-guests-donate-more-than-9000-pounds-of-food-to-sevier-county-pantry/",
+   "d": "2026-12-16",
+   "at": "2026-12-16T11:15:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Sevier County",
+   "w": 2,
+   "dek": "First-ever Local Appreciation Days at the Pigeon Forge attraction helped provide holiday assistance…"
   }
  ]
 }
