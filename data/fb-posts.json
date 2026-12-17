@@ -138,6 +138,16 @@
    "id": "6b227ddbeb987b474c118660",
    "status": "published",
    "file": "posts/fb/2026-12-16-rates.jpg"
+  },
+  {
+   "date": "2026-12-17",
+   "at": "2026-12-17T11:57:57.916Z",
+   "key": "busy",
+   "kind": "daily",
+   "mode": "live",
+   "id": "6b23ce278c29f5264f8a3f4f",
+   "status": "published",
+   "file": "posts/fb/2026-12-17-busy.jpg"
   }
  ],
  "rules": [],
