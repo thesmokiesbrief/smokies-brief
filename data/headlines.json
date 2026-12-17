@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T01:37:44.559Z",
+ "updated": "2026-12-17T05:22:26.570Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -11,8 +11,8 @@
   "https://smokies.live/2026/12/16/gatlinburg-opens-expanded-public-safety-building/",
   "https://www.wate.com/news/local-news/gatlinburg-police-fire-expansion/",
   "https://smokies.live/2026/12/13/tanger-outlets-sevierville-sees-fresh-inventory-and-holiday-savings/",
-  "https://smokies.live/2026/12/16/rain-and-snow-showers-could-slow-thursday-morning-commute-across-the-smokies/",
-  "https://smokies.live/2026/12/15/snow-showers-could-bring-slick-roads-to-the-smokies-overnight/"
+  "https://smokies.live/2026/12/15/snow-showers-could-bring-slick-roads-to-the-smokies-overnight/",
+  "https://smokies.live/2026/12/15/snow-chances-could-lead-to-road-closures-in-the-smokies-this-week/"
  ],
  "items": [
   {
@@ -1874,6 +1874,16 @@
    "tag": "Weather",
    "w": 6,
    "dek": "Bursts of precipitation are expected between 7 and 10 a.m., with higher elevations…"
+  },
+  {
+   "t": "'We are running out of options' | Sevier County Animal Shelter says it's at severe risk of turning to euthanasia due to space crisis",
+   "u": "https://www.wbir.com/article/life/animals/sevier-county-animal-shelter-at-severe-risk-of-turning-to-euthanasia-space-crisis/51-d5f82427-7b8b-45e3-a48e-92cc36491d0e",
+   "d": "2026-12-16",
+   "at": "2026-12-17T03:31:20.000Z",
+   "src": "WBIR",
+   "tag": "Sevier County",
+   "w": 2,
+   "dek": "The shelter said they are in desperate need of new fosters and that all animals can now be adopted for just $25."
   }
  ]
 }
