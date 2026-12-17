@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T13:39:12.735Z",
+ "updated": "2026-12-17T20:46:42.786Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -9,10 +9,10 @@
  ],
  "top": [
   "https://smokies.live/2026/12/16/gatlinburg-opens-expanded-public-safety-building/",
+  "https://smokies.live/2026/12/17/travel-alert/",
   "https://www.wate.com/news/local-news/gatlinburg-police-fire-expansion/",
   "https://smokies.live/2026/12/13/tanger-outlets-sevierville-sees-fresh-inventory-and-holiday-savings/",
-  "https://smokies.live/2026/12/15/snow-showers-could-bring-slick-roads-to-the-smokies-overnight/",
-  "https://smokies.live/2026/12/15/snow-chances-could-lead-to-road-closures-in-the-smokies-this-week/"
+  "https://smokies.live/2026/12/17/smokies-live-snow-tracker/"
  ],
  "items": [
   {
@@ -1076,16 +1076,6 @@
    "dek": "The display gives families an opportunity to enjoy holiday decorations while exploring the…"
   },
   {
-   "t": "Tiny home community in Sevierville adds guided cave tours to guest experience",
-   "u": "https://www.wbir.com/article/news/local/sevierville-sevier/tiny-home-community-adds-guided-cave-tours-guest-experience/51-af4568b1-b6dd-40c7-aa73-cf1061b85c2e",
-   "d": "2026-11-17",
-   "at": "2026-11-17T17:10:50.000Z",
-   "src": "WBIR",
-   "tag": "Sevierville",
-   "w": 2,
-   "dek": "Guests at Sojourn Lodging can now explore a cave system discovered beneath the property, complete with wildlife and unique limestone formations."
-  },
-  {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
    "u": "https://www.wvlt.tv/2026/12/01/harry-potter-experience-coming-pigeon-forge-heres-when-it-will-open/",
    "d": "2026-12-01",
@@ -1874,6 +1864,36 @@
    "tag": "Sevier County",
    "w": 2,
    "dek": "The shelter said they are in desperate need of new fosters and that all animals can now be adopted for just $25."
+  },
+  {
+   "t": "‘Extremely overcrowded’ | Sevier County Animal Shelter considering euthanasia due to lack of space",
+   "u": "https://www.wvlt.tv/2026/12/17/extremely-overcrowded-sevier-county-animal-shelter-considering-euthanasia-due-lack-space/",
+   "d": "2026-12-17",
+   "at": "2026-12-17T20:33:15.000Z",
+   "src": "WVLT",
+   "tag": "Sevier County",
+   "w": 2,
+   "dek": "To help with overcrowding, all adoption fees have been reduced to $25."
+  },
+  {
+   "t": "TRAVEL ALERT – TDOT Jackknifed Tractor Trailer on I-40, lanes blocked",
+   "u": "https://smokies.live/2026/12/17/travel-alert/",
+   "d": "2026-12-17",
+   "at": "2026-12-17T17:42:12.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Tourism",
+   "w": 7,
+   "dek": "SMOKIES.LIVE TRAVEL CENTER – JACKKNIFED TRACTOR-TRAILER BLOCKING LANES ON I-40 WEST A jackknifed…"
+  },
+  {
+   "t": "SMOKIES.LIVE SNOW TRACKER",
+   "u": "https://smokies.live/2026/12/17/smokies-live-snow-tracker/",
+   "d": "2026-12-17",
+   "at": "2026-12-17T17:19:37.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Weather",
+   "w": 6,
+   "dek": "Light Snow Possible Across Higher Elevations Through Early Afternoon A band of precipitation…"
   }
  ]
 }
