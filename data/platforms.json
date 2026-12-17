@@ -1,19 +1,28 @@
 {
  "sources": {
   "airbnb": {
-   "ok": "2026-12-16",
-   "n": 7
+   "ok": "2026-12-17",
+   "n": 9
   },
   "vrbo": {
-   "ok": "2026-12-16",
+   "ok": "2026-12-17",
    "n": 6
   },
   "hospitable": {
-   "ok": "2026-12-16",
+   "ok": "2026-12-17",
    "n": 10
   }
  },
  "items": [
+  {
+   "p": "airbnb",
+   "t": "Celebrating our host community in 2026",
+   "d": "2026-12-16",
+   "u": "https://communitycenter.airbnb.com/forum/ae26c59b-17b5-4904-af06-3212bff8d693/post/90f62dd8-3214-495b-94eb-737a3e81a912",
+   "s": "As the year wraps up, we want to share our gratitude. Thank you for being a host and for being part of our community!",
+   "tag": "New tools",
+   "seen": "2026-12-17"
+  },
   {
    "p": "hospitable",
    "t": "Damage claims from tasks and a smoother mobile app!",
@@ -195,5 +204,5 @@
    "seen": "2026-12-01"
   }
  ],
- "updated": "2026-12-16T11:22:56.731Z"
+ "updated": "2026-12-17T11:14:52.143Z"
 }
