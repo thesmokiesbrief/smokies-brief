@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T13:37:16.484Z",
+ "updated": "2026-12-17T01:37:44.559Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -11,8 +11,8 @@
   "https://smokies.live/2026/12/16/gatlinburg-opens-expanded-public-safety-building/",
   "https://www.wate.com/news/local-news/gatlinburg-police-fire-expansion/",
   "https://smokies.live/2026/12/13/tanger-outlets-sevierville-sees-fresh-inventory-and-holiday-savings/",
-  "https://smokies.live/2026/12/15/snow-showers-could-bring-slick-roads-to-the-smokies-overnight/",
-  "https://smokies.live/2026/12/15/snow-chances-could-lead-to-road-closures-in-the-smokies-this-week/"
+  "https://smokies.live/2026/12/16/rain-and-snow-showers-could-slow-thursday-morning-commute-across-the-smokies/",
+  "https://smokies.live/2026/12/15/snow-showers-could-bring-slick-roads-to-the-smokies-overnight/"
  ],
  "items": [
   {
@@ -1864,6 +1864,16 @@
    "tag": "Sevier County",
    "w": 2,
    "dek": "First-ever Local Appreciation Days at the Pigeon Forge attraction helped provide holiday assistance…"
+  },
+  {
+   "t": "Rain and snow showers could slow Thursday morning commute across the Smokies",
+   "u": "https://smokies.live/2026/12/16/rain-and-snow-showers-could-slow-thursday-morning-commute-across-the-smokies/",
+   "d": "2026-12-16",
+   "at": "2026-12-16T23:28:07.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Weather",
+   "w": 6,
+   "dek": "Bursts of precipitation are expected between 7 and 10 a.m., with higher elevations…"
   }
  ]
 }
