@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T08:33:18.379Z",
+ "updated": "2026-12-19T14:37:29.422Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -906,26 +906,6 @@
    "dek": "The kickoff event featured ice skating, s’mores, reindeer, holiday characters and local businesses…"
   },
   {
-   "t": "Comedy Barn brings Christmas laughter and entertainment to Pigeon Forge",
-   "u": "https://smokies.live/2026/11/19/comedy-barn-brings-christmas-laughter-and-entertainment-to-pigeon-forge/",
-   "d": "2026-11-19",
-   "at": "2026-11-19T13:17:00.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Events",
-   "w": 4,
-   "dek": "Holiday show features comedy, live music, audience favorites and live animal performances through…"
-  },
-  {
-   "t": "Ole Smoky Distillery brings back seasonal flavors and holiday gift ideas",
-   "u": "https://smokies.live/2026/11/19/ole-smoky-distillery-brings-back-seasonal-flavors-and-holiday-gift-ideas/",
-   "d": "2026-11-19",
-   "at": "2026-11-19T11:23:00.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Events",
-   "w": 4,
-   "dek": "New cinnamon bread moonshine joins returning holiday favorites, including eggnog-inspired Shine Nog and…"
-  },
-  {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
    "u": "https://www.wvlt.tv/2026/12/01/harry-potter-experience-coming-pigeon-forge-heres-when-it-will-open/",
    "d": "2026-12-01",
@@ -1814,6 +1794,16 @@
    "tag": "Roads",
    "w": 6,
    "dek": "GATLINBURG, Tenn. (Smokies.LIVE Travel Center) — Visitors heading to Cades Cove on Saturday,…"
+  },
+  {
+   "t": "Tennessee vs. Iowa: CFP First Round Comes to Neyland Stadium",
+   "u": "https://smokies.live/2026/12/19/tennessee-vs-iowa-cfp-first-round-comes-to-neyland-stadium/",
+   "d": "2026-12-19",
+   "at": "2026-12-19T11:35:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Local",
+   "w": 1,
+   "dek": "KNOXVILLE, Tenn. (Smokies.LIVE Game Day Center) — College football’s biggest stage is coming…"
   }
  ]
 }
