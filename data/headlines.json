@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T01:40:32.027Z",
+ "updated": "2026-12-19T08:33:18.379Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -12,7 +12,7 @@
   "https://smokies.live/2026/12/17/travel-alert/",
   "https://www.wate.com/news/local-news/gatlinburg-police-fire-expansion/",
   "https://smokies.live/2026/12/13/tanger-outlets-sevierville-sees-fresh-inventory-and-holiday-savings/",
-  "https://smokies.live/2026/12/18/quiet-weather-cold-tailgates-what-to-expect-across-the-smokies-this-weekend/"
+  "https://smokies.live/2026/12/18/laurel-creek-road-rockslide-cleanup-saturday/"
  ],
  "items": [
   {
@@ -926,16 +926,6 @@
    "dek": "New cinnamon bread moonshine joins returning holiday favorites, including eggnog-inspired Shine Nog and…"
   },
   {
-   "t": "Sevierville police officers reflect on responding to the deadly Gatlinburg wildfires, 10 years later",
-   "u": "https://www.wbir.com/article/news/history/sevierville-police-officers-reflect-on-responding-to-the-deadly-gatlinburg-wildfires-10-years-later/51-98f6b590-3814-478c-82ca-17f9a44b05a3",
-   "d": "2026-11-18",
-   "at": "2026-11-19T03:00:00.000Z",
-   "src": "WBIR",
-   "tag": "Safety",
-   "w": 5,
-   "dek": "Sevierville Police Lt. Caleb Brien and Deputy Chief Sam Hinson recalled door-knocking the night of Nov. 28, 2016, evacuating people from parts of Sevier County."
-  },
-  {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
    "u": "https://www.wvlt.tv/2026/12/01/harry-potter-experience-coming-pigeon-forge-heres-when-it-will-open/",
    "d": "2026-12-01",
@@ -1814,6 +1804,16 @@
    "tag": "Weather",
    "w": 6,
    "dek": "Smokies.LIVE Storm Center | Saturday-Monday Forecast KNOXVILLE, Tenn. (Smokies.LIVE Storm Center) — Fans…"
+  },
+  {
+   "t": "Laurel Creek Road: Rockslide Cleanup Saturday",
+   "u": "https://smokies.live/2026/12/18/laurel-creek-road-rockslide-cleanup-saturday/",
+   "d": "2026-12-18",
+   "at": "2026-12-19T03:13:16.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Roads",
+   "w": 6,
+   "dek": "GATLINBURG, Tenn. (Smokies.LIVE Travel Center) — Visitors heading to Cades Cove on Saturday,…"
   }
  ]
 }
