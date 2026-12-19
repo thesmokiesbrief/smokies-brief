@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T20:47:36.984Z",
+ "updated": "2026-12-19T01:40:32.027Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -12,7 +12,7 @@
   "https://smokies.live/2026/12/17/travel-alert/",
   "https://www.wate.com/news/local-news/gatlinburg-police-fire-expansion/",
   "https://smokies.live/2026/12/13/tanger-outlets-sevierville-sees-fresh-inventory-and-holiday-savings/",
-  "https://smokies.live/2026/12/17/smokies-live-snow-tracker/"
+  "https://smokies.live/2026/12/18/quiet-weather-cold-tailgates-what-to-expect-across-the-smokies-this-weekend/"
  ],
  "items": [
   {
@@ -936,66 +936,6 @@
    "dek": "Sevierville Police Lt. Caleb Brien and Deputy Chief Sam Hinson recalled door-knocking the night of Nov. 28, 2016, evacuating people from parts of Sevier County."
   },
   {
-   "t": "Nearly 10 years after Gatlinburg wildfires, Alamo Steakhouse continues family legacy",
-   "u": "https://www.wbir.com/article/money/business/small-business/nearly-10-years-after-gatlinburg-wildfires-alamo-steakhouse-continues-family-legacy/51-7f2bd5f8-a3c6-451d-9299-52a1fd922a07",
-   "d": "2026-11-18",
-   "at": "2026-11-19T00:32:36.000Z",
-   "src": "WBIR",
-   "tag": "Safety",
-   "w": 5,
-   "dek": "A decade after the 2016 wildfires destroyed Alamo Steakhouse in Gatlinburg, the Johnson family reflected on rebuilding and keeping its legacy alive."
-  },
-  {
-   "t": "Signs for Potential for Heavy Rain Across the Southeast During Thanksgiving",
-   "u": "https://smokies.live/2026/11/18/signs-for-potential-for-heavy-rain-across-the-southeast-during-thanksgiving/",
-   "d": "2026-11-18",
-   "at": "2026-11-18T23:30:12.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Tourism",
-   "w": 7,
-   "dek": "Extended-range outlook highlights Nov. 26-27 as a period to watch for the Tennessee…"
-  },
-  {
-   "t": "Great Smoky Mountains National Park to add 638-acre tract of land",
-   "u": "https://www.wbir.com/article/sports/outdoors/great-smoky-mountains-national-park-to-add-638-acre-tract-of-land/51-d478c9bf-0f04-4442-b1ba-1c2ddbeacc8b",
-   "d": "2026-11-18",
-   "at": "2026-11-18T23:11:33.000Z",
-   "src": "WBIR",
-   "tag": "Park",
-   "w": 5,
-   "dek": "The Foothills Land Conservancy purchased the property and is working to transfer it to the National Park Service."
-  },
-  {
-   "t": "Mark Ezell to continue as Tennessee tourism commissioner under Gov.-elect Marsha Blackburn",
-   "u": "https://smokies.live/2026/11/18/mark-ezell-to-continue-as-tennessee-tourism-commissioner-under-gov-elect-marsha-blackburn/",
-   "d": "2026-11-18",
-   "at": "2026-11-18T23:09:00.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Tourism",
-   "w": 7,
-   "dek": "Ezell says he is honored to continue leading statewide tourism efforts and build…"
-  },
-  {
-   "t": "Wilderness at the Smokies welcomes winter with Winter Wilderland",
-   "u": "https://smokies.live/2026/11/18/wilderness-at-the-smokies-welcomes-winter-with-winter-wilderland/",
-   "d": "2026-11-18",
-   "at": "2026-11-18T21:42:00.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Local",
-   "w": 1,
-   "dek": "Ice skating, visits with Santa, s’mores and new interactive activities bring holiday fun…"
-  },
-  {
-   "t": "Fire at Pigeon Forge motel under investigation, fire department says",
-   "u": "https://www.wvlt.tv/2026/11/18/fire-pigeon-forge-motel-under-investigation-fire-department-says/",
-   "d": "2026-11-18",
-   "at": "2026-11-18T20:53:55.000Z",
-   "src": "WVLT",
-   "tag": "Safety",
-   "w": 5,
-   "dek": "The fire was contained to a single room on the motel’s first floor."
-  },
-  {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
    "u": "https://www.wvlt.tv/2026/12/01/harry-potter-experience-coming-pigeon-forge-heres-when-it-will-open/",
    "d": "2026-12-01",
@@ -1854,6 +1794,26 @@
    "tag": "Events",
    "w": 4,
    "dek": "Free daytime event features live music, a midday countdown and an opportunity for…"
+  },
+  {
+   "t": "Laurel Creek Road in Smokies closed due to rockslide, National Park Service says",
+   "u": "https://www.wbir.com/article/news/great-smoky-mountains-national-park-tn/laurel-creek-road-in-smokies-closed-due-to-rockslide-national-park-service-says/51-1a875a60-1155-47f6-a5b5-e546974d1990",
+   "d": "2026-12-18",
+   "at": "2026-12-18T21:36:12.000Z",
+   "src": "WBIR",
+   "tag": "Roads",
+   "w": 6,
+   "dek": "Laurel Creek Road is a popular road used by drivers to get from Townsend to the Cades Cove Scenic Loop."
+  },
+  {
+   "t": "Quiet Weather, Cold Tailgates: What to Expect Across the Smokies This Weekend",
+   "u": "https://smokies.live/2026/12/18/quiet-weather-cold-tailgates-what-to-expect-across-the-smokies-this-weekend/",
+   "d": "2026-12-18",
+   "at": "2026-12-18T22:44:22.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Weather",
+   "w": 6,
+   "dek": "Smokies.LIVE Storm Center | Saturday-Monday Forecast KNOXVILLE, Tenn. (Smokies.LIVE Storm Center) — Fans…"
   }
  ]
 }
