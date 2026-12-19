@@ -1,26 +1,7 @@
 {
- "updated": "2026-12-18T11:14:51.830Z",
+ "updated": "2026-12-19T15:35:15.442Z",
  "lead_days": 30,
  "alerts": [
-  {
-   "id": "2026-12-28-strength-to-stand-december-conference",
-   "title": "Strength to Stand December Conference",
-   "short": "Strength to Stand December Conference",
-   "start": "2026-12-28",
-   "end": "2026-12-30",
-   "dates": "Dec 28–30",
-   "place": "Pigeon Forge",
-   "kind": "conv",
-   "url": "https://www.mypigeonforge.com/calendar/list/page/7/?tribe-bar-date=2026-06-20",
-   "alert_on": "2026-11-28",
-   "month": "Dec",
-   "market": {
-    "adr": 699,
-    "occ": 50,
-    "season": "High",
-    "period": "Oct 2025 – Sep 2026"
-   }
-  },
   {
    "id": "2026-12-31-new-year-s-eve-celebration-and-fireworks-at-the-island",
    "title": "New Year's Eve celebration and fireworks at The Island",
