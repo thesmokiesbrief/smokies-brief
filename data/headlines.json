@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T18:49:05.723Z",
+ "updated": "2026-12-20T23:50:06.850Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -664,36 +664,6 @@
    "tag": "Safety",
    "w": 5,
    "dek": "During the historic 2016 wildfires, Steve Ogle spent an entire night protecting his homestead from flames using nothing but garden hoses."
-  },
-  {
-   "t": "Gatlinburg rebuilds public works complex after 2016 wildfires",
-   "u": "https://www.wbir.com/article/news/community/gatlinburg-rebuilds-public-works-complex/51-8103a791-4244-4584-ac9e-f1106b9efc02",
-   "d": "2026-11-20",
-   "at": "2026-11-20T23:39:04.000Z",
-   "src": "WBIR",
-   "tag": "Safety",
-   "w": 5,
-   "dek": "Ten years after the 2016 wildfires, Gatlinburg has transformed its public works complex with a $15 million investment in renovations and new facilities."
-  },
-  {
-   "t": "Ober Gatlinburg opens ski season after weeks of snowmaking as temperatures continue to run warm",
-   "u": "https://www.wvlt.tv/2026/11/20/ober-mountain-opens-ski-season-after-weeks-snowmaking-temperatures-continue-run-warm/",
-   "d": "2026-11-20",
-   "at": "2026-11-20T21:25:29.000Z",
-   "src": "WVLT",
-   "tag": "New Supply",
-   "w": 8,
-   "dek": "Resort has slopes open for skiing and snowboarding and tubing in East Tennessee"
-  },
-  {
-   "t": "10 years after Gatlinburg wildfires, survivor says community's strength defined recovery",
-   "u": "https://www.wate.com/news/local-news/gatlinburg-wildfires/gatlinburg-fires-10-years-later/",
-   "d": "2026-11-20",
-   "at": "2026-11-20T21:13:17.000Z",
-   "src": "WATE",
-   "tag": "Safety",
-   "w": 5,
-   "dek": "This month marks 10 years since the Gatlinburg wildfires.14 people died and over 2,000 buildings burned in November 2016. One decade later, the Gatlinburg community is reflecting."
   },
   {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
@@ -1624,6 +1594,16 @@
    "tag": "Events",
    "w": 4,
    "dek": "A $10 tasting pass, Tennessee-made wines and ciders give shoppers a chance to…"
+  },
+  {
+   "t": "Tinsel Bar Brings a Little Extra Christmas Cheer to Sevierville",
+   "u": "https://smokies.live/2026/12/20/tinsel-bar-brings-a-little-extra-christmas-cheer-to-sevierville/",
+   "d": "2026-12-20",
+   "at": "2026-12-20T19:07:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Events",
+   "w": 4,
+   "dek": "Holiday-themed cocktails, festive decorations and seasonal events turn Quaker Steak & Lube into…"
   }
  ]
 }
