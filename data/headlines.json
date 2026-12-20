@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T05:38:37.751Z",
+ "updated": "2026-12-20T12:51:25.571Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -764,16 +764,6 @@
    "tag": "Local",
    "w": 1,
    "dek": "Families can welcome Santa, meet Anna and Elsa, and enjoy free face painting…"
-  },
-  {
-   "t": "Parkwest Medical Center earns highest national rating for heart valve care",
-   "u": "https://smokies.live/2026/11/20/parkwest-medical-center-earns-highest-national-rating-for-heart-valve-care/",
-   "d": "2026-11-20",
-   "at": "2026-11-20T11:06:00.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Local",
-   "w": 1,
-   "dek": "Knoxville hospital receives three-star rating for TAVR outcomes, placing its program among the…"
   },
   {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
@@ -1684,6 +1674,16 @@
    "tag": "Local",
    "w": 1,
    "dek": "Smokies.LIVE Storm Center | Sunday-Monday Forecast GATLINBURG, Tenn. (Smokies.LIVE Storm Center) — A…"
+  },
+  {
+   "t": "Dollywood’s Smoky Mountain Christmas Offers Holiday Magic Through Jan. 3",
+   "u": "https://smokies.live/2026/12/20/dollywoods-smoky-mountain-christmas-offers-holiday-magic-through-jan-3/",
+   "d": "2026-12-20",
+   "at": "2026-12-20T11:50:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Events",
+   "w": 4,
+   "dek": "Millions of lights, seasonal entertainment and festive experiences invite families to celebrate the…"
   }
  ]
 }
