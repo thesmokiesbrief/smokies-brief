@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T23:50:06.850Z",
+ "updated": "2026-12-21T06:17:52.548Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -11,7 +11,7 @@
   "https://smokies.live/2026/12/16/gatlinburg-opens-expanded-public-safety-building/",
   "https://smokies.live/2026/12/17/travel-alert/",
   "https://www.wate.com/news/local-news/gatlinburg-police-fire-expansion/",
-  "https://smokies.live/2026/12/13/tanger-outlets-sevierville-sees-fresh-inventory-and-holiday-savings/",
+  "https://smokies.live/2026/12/20/christmas-weather-system-could-bring-strong-winds-rain-and-mountain-snow-to-the-smokies/",
   "https://smokies.live/2026/12/18/laurel-creek-road-rockslide-cleanup-saturday/"
  ],
  "items": [
@@ -644,26 +644,6 @@
    "tag": "Pigeon Forge",
    "w": 2,
    "dek": "Country Tonite Theatre in Pigeon Forge will close Dec. 31, 2026, after 30 seasons and more than 10,000 performances."
-  },
-  {
-   "t": "Caney Creek Lane wildfire reaches 1,000 acres in Greene County",
-   "u": "https://smokies.live/2026/11/20/caney-creek-lane-wildfire-reaches-1000-acres-in-greene-county/",
-   "d": "2026-11-20",
-   "at": "2026-11-21T03:21:08.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Roads",
-   "w": 6,
-   "dek": "The fire has grown by an average of 333 acres per day over…"
-  },
-  {
-   "t": "How a Gatlinburg homeowner turned into a 'garden hose firefighter'",
-   "u": "https://www.wbir.com/article/news/local/sevierville-sevier/how-a-gatlinburg-homeowner-turned-into-a-garden-hose-firefighter/51-79a02331-706a-4ae1-901d-c93172b6f1f9",
-   "d": "2026-11-20",
-   "at": "2026-11-20T23:51:27.000Z",
-   "src": "WBIR",
-   "tag": "Safety",
-   "w": 5,
-   "dek": "During the historic 2016 wildfires, Steve Ogle spent an entire night protecting his homestead from flames using nothing but garden hoses."
   },
   {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
@@ -1604,6 +1584,16 @@
    "tag": "Events",
    "w": 4,
    "dek": "Holiday-themed cocktails, festive decorations and seasonal events turn Quaker Steak & Lube into…"
+  },
+  {
+   "t": "Christmas Weather System Could Bring Strong Winds, Rain and Mountain Snow to the Smokies",
+   "u": "https://smokies.live/2026/12/20/christmas-weather-system-could-bring-strong-winds-rain-and-mountain-snow-to-the-smokies/",
+   "d": "2026-12-20",
+   "at": "2026-12-21T02:18:57.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Weather",
+   "w": 6,
+   "dek": "Much colder air expected to arrive Christmas Day, with a chance of snow…"
   }
  ]
 }
