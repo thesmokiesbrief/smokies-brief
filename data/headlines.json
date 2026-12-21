@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T06:17:52.548Z",
+ "updated": "2026-12-21T23:14:57.366Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -624,26 +624,6 @@
    "tag": "Safety",
    "w": 5,
    "dek": "Ten years after devastating wildfires burned parts of the Great Smoky Mountains, the memories remain vivid for survivors."
-  },
-  {
-   "t": "The Island in Pigeon Forge to kick off Winterfest with Christmas tree lighting",
-   "u": "https://smokies.live/2026/11/21/the-island-in-pigeon-forge-to-kick-off-winterfest-with-christmas-tree-lighting/",
-   "d": "2026-11-21",
-   "at": "2026-11-21T20:09:00.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Events",
-   "w": 4,
-   "dek": "Paula Deen and Santa Claus will lead the Nov. 21 celebration, featuring a…"
-  },
-  {
-   "t": "Country Tonite Theatre in Pigeon Forge to close after 30 seasons",
-   "u": "https://www.wvlt.tv/2026/11/21/country-tonite-theatre-pigeon-forge-close-after-30-seasons/",
-   "d": "2026-11-21",
-   "at": "2026-11-21T19:09:07.000Z",
-   "src": "WVLT",
-   "tag": "Pigeon Forge",
-   "w": 2,
-   "dek": "Country Tonite Theatre in Pigeon Forge will close Dec. 31, 2026, after 30 seasons and more than 10,000 performances."
   },
   {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
@@ -1594,6 +1574,26 @@
    "tag": "Weather",
    "w": 6,
    "dek": "Much colder air expected to arrive Christmas Day, with a chance of snow…"
+  },
+  {
+   "t": "Dollywood named among America’s Greatest Workplaces for Culture and Belonging",
+   "u": "https://smokies.live/2026/12/21/dollywood-named-among-americas-greatest-workplaces-for-culture-and-belonging/",
+   "d": "2026-12-21",
+   "at": "2026-12-21T15:18:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Attractions",
+   "w": 3,
+   "dek": "Newsweek recognition highlights employee satisfaction, inclusion and workplace culture at the Pigeon Forge…"
+  },
+  {
+   "t": "Gatlinburg Golf Course Director Named 2026 Golf Professional of the Year",
+   "u": "https://smokies.live/2026/12/21/gatlinburg-golf-course-director-named-2026-golf-professional-of-the-year/",
+   "d": "2026-12-21",
+   "at": "2026-12-21T11:41:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Gatlinburg",
+   "w": 2,
+   "dek": "Matt Poff receives Knoxville Chapter PGA honor recognizing his leadership, service and dedication…"
   }
  ]
 }
