@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T07:01:26.159Z",
+ "updated": "2026-12-22T21:40:28.508Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -8,11 +8,11 @@
   "National Park Service"
  ],
  "top": [
+  "https://smokies.live/2026/12/22/holiday-travel-checklist-what-you-should-do-today-before-hitting-the-road-tomorrow/",
   "https://smokies.live/2026/12/16/gatlinburg-opens-expanded-public-safety-building/",
   "https://smokies.live/2026/12/17/travel-alert/",
   "https://www.wate.com/news/local-news/gatlinburg-police-fire-expansion/",
-  "https://smokies.live/2026/12/18/laurel-creek-road-rockslide-cleanup-saturday/",
-  "https://www.wbir.com/article/news/great-smoky-mountains-national-park-tn/laurel-creek-road-in-smokies-closed-due-to-rockslide-national-park-service-says/51-1a875a60-1155-47f6-a5b5-e546974d1990"
+  "https://smokies.live/2026/12/18/laurel-creek-road-rockslide-cleanup-saturday/"
  ],
  "items": [
   {
@@ -1594,6 +1594,46 @@
    "tag": "Gatlinburg",
    "w": 2,
    "dek": "Matt Poff receives Knoxville Chapter PGA honor recognizing his leadership, service and dedication…"
+  },
+  {
+   "t": "Find free New Year's Eve events across East Tennessee",
+   "u": "https://www.wate.com/community/free-east-tn-new-year-celebrations/",
+   "d": "2026-12-22",
+   "at": "2026-12-22T20:38:54.000Z",
+   "src": "WATE",
+   "tag": "Local",
+   "w": 1,
+   "dek": "Several towns across East Tennessee are scheduled to host free New Year's Eve celebrations, including fireworks, drone shows, and live music, to ring in 2027."
+  },
+  {
+   "t": "Sevierville leader retires after 47 years, leaving the city in a 'better place'",
+   "u": "https://www.wate.com/news/sevier-county-news/bob-parker-sevierville-retires/",
+   "d": "2026-12-22",
+   "at": "2026-12-22T15:49:21.000Z",
+   "src": "WATE",
+   "tag": "Sevierville",
+   "w": 2,
+   "dek": "Long-time Sevierville official Bob Parker has retired after 47 years of dedicated service to the city's parks, recreation, and golf departments."
+  },
+  {
+   "t": "Holiday Travel Checklist: What You Should Do Today Before Hitting the Road Tomorrow",
+   "u": "https://smokies.live/2026/12/22/holiday-travel-checklist-what-you-should-do-today-before-hitting-the-road-tomorrow/",
+   "d": "2026-12-22",
+   "at": "2026-12-22T17:03:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Tourism",
+   "w": 7,
+   "dek": "With Christmas travel ramping up and storms possible across the Smokies, a little…"
+  },
+  {
+   "t": "Real-Life Dragons Take Over Ripley’s Aquarium of the Smokies in Gatlinburg",
+   "u": "https://smokies.live/2026/12/22/real-life-dragons-take-over-ripleys-aquarium-of-the-smokies-in-gatlinburg/",
+   "d": "2026-12-22",
+   "at": "2026-12-22T15:14:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Attractions",
+   "w": 3,
+   "dek": "New exhibit features more than a dozen unusual reptiles and amphibians from around…"
   }
  ]
 }
