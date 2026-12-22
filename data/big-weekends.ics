@@ -8,29 +8,8 @@ X-WR-CALDESC:A reminder 30 days before every big weekend in Gatlinburg\, Pigeon 
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:2026-12-31-new-year-s-eve-celebration-and-fireworks-at-the-island@thes
- mokiesbrief.com
-DTSTAMP:20261221T195548Z
-DTSTART;VALUE=DATE:20261201
-DTEND;VALUE=DATE:20261202
-SUMMARY:Price check: New Year's Eve celebration and fireworks at The Islan
- d in 30 days
-DESCRIPTION:New Year's Eve celebration and fireworks at The Island\, Dec 3
- 1 (Pigeon Forge). Check your nightly rate and minimum stay for those date
- s before they book up. Average nightly rate in Dec last year: $699.\nMore
- : https://thesmokiesbrief.com/#events
-URL:https://www.mypigeonforge.com/calendar/list/page/7/?tribe-bar-date=202
- 6-06-20
-BEGIN:VALARM
-TRIGGER:PT9H
-ACTION:DISPLAY
-DESCRIPTION:Price check: New Year's Eve celebration and fireworks at The I
- sland
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:2027-01-04-wilderness-wildlife-week@thesmokiesbrief.com
-DTSTAMP:20261221T195548Z
+DTSTAMP:20261222T174014Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261206
 SUMMARY:Price check: Wilderness Wildlife Week in 30 days
@@ -47,7 +26,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-16-strength-to-stand-january-conference@thesmokiesbrief.com
-DTSTAMP:20261221T195548Z
+DTSTAMP:20261222T174014Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Price check: Strength to Stand January Conference in 30 days
@@ -65,7 +44,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-16-martin-luther-king-jr-day-weekend@thesmokiesbrief.com
-DTSTAMP:20261221T195548Z
+DTSTAMP:20261222T174014Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Price check: Martin Luther King Jr. Day weekend in 30 days
@@ -82,7 +61,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-22-resurrection-youth-conference@thesmokiesbrief.com
-DTSTAMP:20261221T195548Z
+DTSTAMP:20261222T174014Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Price check: Resurrection Youth Conference in 30 days
@@ -100,7 +79,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-04-smoky-mountain-jubilee@thesmokiesbrief.com
-DTSTAMP:20261221T195548Z
+DTSTAMP:20261222T174014Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Price check: Smoky Mountain Jubilee in 30 days
@@ -119,7 +98,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-11-make-it-count-spectacular-gymnastics-meet@thesmokiesbrief.c
  om
-DTSTAMP:20261221T195548Z
+DTSTAMP:20261222T174014Z
 DTSTART;VALUE=DATE:20270112
 DTEND;VALUE=DATE:20270113
 SUMMARY:Price check: Make It Count Spectacular gymnastics meet in 30 days
@@ -137,7 +116,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-13-presidents-day-weekend@thesmokiesbrief.com
-DTSTAMP:20261221T195548Z
+DTSTAMP:20261222T174014Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
 SUMMARY:Price check: Presidents' Day weekend in 30 days
@@ -155,7 +134,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2027-03-11-dollywood-opens-its-i-will-always-love-you-festival@thesmok
  iesbrief.com
-DTSTAMP:20261221T195548Z
+DTSTAMP:20261222T174014Z
 DTSTART;VALUE=DATE:20270209
 DTEND;VALUE=DATE:20270210
 SUMMARY:Price check: Dollywood opens its I Will Always Love You Festival i
@@ -174,7 +153,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-03-26-easter-weekend@thesmokiesbrief.com
-DTSTAMP:20261221T195548Z
+DTSTAMP:20261222T174014Z
 DTSTART;VALUE=DATE:20270224
 DTEND;VALUE=DATE:20270225
 SUMMARY:Price check: Easter weekend in 30 days
@@ -191,7 +170,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-04-08-corvette-expo@thesmokiesbrief.com
-DTSTAMP:20261221T195548Z
+DTSTAMP:20261222T174014Z
 DTSTART;VALUE=DATE:20270309
 DTEND;VALUE=DATE:20270310
 SUMMARY:Price check: Corvette Expo in 30 days
@@ -207,7 +186,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-05-07-dollywood-s-flower-food-festival-opens@thesmokiesbrief.com
-DTSTAMP:20261221T195548Z
+DTSTAMP:20261222T174014Z
 DTSTART;VALUE=DATE:20270407
 DTEND;VALUE=DATE:20270408
 SUMMARY:Price check: Dollywood's Flower & Food Festival opens in 30 days
@@ -224,7 +203,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-05-20-spring-rod-run-new-may-dates-for-2027@thesmokiesbrief.com
-DTSTAMP:20261221T195548Z
+DTSTAMP:20261222T174014Z
 DTSTART;VALUE=DATE:20270420
 DTEND;VALUE=DATE:20270421
 SUMMARY:Price check: Spring Rod Run in 30 days
@@ -241,7 +220,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-05-29-memorial-day-weekend@thesmokiesbrief.com
-DTSTAMP:20261221T195548Z
+DTSTAMP:20261222T174014Z
 DTSTART;VALUE=DATE:20270429
 DTEND;VALUE=DATE:20270430
 SUMMARY:Price check: Memorial Day weekend in 30 days
