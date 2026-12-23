@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T11:49:03.118Z",
+ "updated": "2026-12-23T19:18:01.403Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -8,11 +8,11 @@
   "National Park Service"
  ],
  "top": [
+  "https://smokies.live/2026/12/23/mountain-hope-clinic-opens-appointments-for-january-2027-health-fair/",
   "https://smokies.live/2026/12/22/holiday-travel-checklist-what-you-should-do-today-before-hitting-the-road-tomorrow/",
   "https://smokies.live/2026/12/23/strong-winds-heavy-rain-threaten-smokies-wednesday-as-flood-watch-continues-in-western-north-carolina/",
   "https://smokies.live/2026/12/22/storm-system-brings-damaging-winds-heavy-rain-and-possible-snow-to-the-smokies-ahead-of-christmas/",
-  "https://smokies.live/2026/12/16/gatlinburg-opens-expanded-public-safety-building/",
-  "https://smokies.live/2026/12/17/travel-alert/"
+  "https://smokies.live/2026/12/16/gatlinburg-opens-expanded-public-safety-building/"
  ],
  "items": [
   {
@@ -604,16 +604,6 @@
    "tag": "Tourism",
    "w": 7,
    "dek": "Showers are expected Wednesday night into Thanksgiving Day, while early Black Friday shoppers…"
-  },
-  {
-   "t": "Lane closure planned on Main Street in downtown Canton",
-   "u": "https://smokies.live/2026/11/23/lane-closure-planned-on-main-street-in-downtown-canton/",
-   "d": "2026-11-23",
-   "at": "2026-11-23T14:55:00.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Roads",
-   "w": 6,
-   "dek": "Crews will install a large water tap for the new Canton Police Department,…"
   },
   {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
@@ -1644,6 +1634,26 @@
    "tag": "Weather",
    "w": 6,
    "dek": "Wind gusts could reach 60 mph in East Tennessee, while Haywood and Swain…"
+  },
+  {
+   "t": "Mountain Hope Clinic opens appointments for January 2027 health fair",
+   "u": "https://smokies.live/2026/12/23/mountain-hope-clinic-opens-appointments-for-january-2027-health-fair/",
+   "d": "2026-12-23",
+   "at": "2026-12-23T15:32:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "New Supply",
+   "w": 8,
+   "dek": "Two-day event in Sevierville will offer free health screenings and limited lab work…"
+  },
+  {
+   "t": "Tanger Outlets Sevierville extends hours for final holiday shopping week",
+   "u": "https://smokies.live/2026/12/23/tanger-outlets-sevierville-extends-hours-for-final-holiday-shopping-week/",
+   "d": "2026-12-23",
+   "at": "2026-12-23T13:27:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Events",
+   "w": 4,
+   "dek": "Shoppers can take advantage of daily deals, Super Saturday hours and an early…"
   }
  ]
 }
