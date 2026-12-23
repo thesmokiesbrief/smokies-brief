@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T21:40:28.508Z",
+ "updated": "2026-12-23T02:54:41.817Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -9,10 +9,10 @@
  ],
  "top": [
   "https://smokies.live/2026/12/22/holiday-travel-checklist-what-you-should-do-today-before-hitting-the-road-tomorrow/",
+  "https://smokies.live/2026/12/22/storm-system-brings-damaging-winds-heavy-rain-and-possible-snow-to-the-smokies-ahead-of-christmas/",
   "https://smokies.live/2026/12/16/gatlinburg-opens-expanded-public-safety-building/",
   "https://smokies.live/2026/12/17/travel-alert/",
-  "https://www.wate.com/news/local-news/gatlinburg-police-fire-expansion/",
-  "https://smokies.live/2026/12/18/laurel-creek-road-rockslide-cleanup-saturday/"
+  "https://www.wate.com/news/local-news/gatlinburg-police-fire-expansion/"
  ],
  "items": [
   {
@@ -1634,6 +1634,16 @@
    "tag": "Attractions",
    "w": 3,
    "dek": "New exhibit features more than a dozen unusual reptiles and amphibians from around…"
+  },
+  {
+   "t": "Storm system brings damaging winds, heavy rain and possible snow to the Smokies ahead of Christmas",
+   "u": "https://smokies.live/2026/12/22/storm-system-brings-damaging-winds-heavy-rain-and-possible-snow-to-the-smokies-ahead-of-christmas/",
+   "d": "2026-12-22",
+   "at": "2026-12-22T23:56:08.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Weather",
+   "w": 6,
+   "dek": "High Wind Warning, Flood Watch cover portions of the region as forecasters warn…"
   }
  ]
 }
