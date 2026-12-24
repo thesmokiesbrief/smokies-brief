@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T17:26:37.679Z",
+ "updated": "2026-12-24T23:14:32.723Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -10,9 +10,9 @@
  "top": [
   "https://smokies.live/2026/12/24/registration-opens-for-2027-wilderness-wildlife-week-in-pigeon-forge/",
   "https://smokies.live/2026/12/23/mountain-hope-clinic-opens-appointments-for-january-2027-health-fair/",
+  "https://smokies.live/2026/12/24/newfound-gap-road-to-close-at-8-p-m-christmas-eve/",
   "https://smokies.live/2026/12/22/holiday-travel-checklist-what-you-should-do-today-before-hitting-the-road-tomorrow/",
-  "https://smokies.live/2026/12/23/sunshine-returns-to-the-smokies-for-christmas-but-cold-temperatures-linger/",
-  "https://smokies.live/2026/12/23/tornado-watch-west-of-the-smokies-as-strong-storms-bring-wind-and-flooding-concerns/"
+  "https://smokies.live/2026/12/23/sunshine-returns-to-the-smokies-for-christmas-but-cold-temperatures-linger/"
  ],
  "items": [
   {
@@ -464,56 +464,6 @@
    "tag": "Safety",
    "w": 5,
    "dek": "An analysis of government records from the last decade explains the fate of more than 2,800 parcels damaged or destroyed in the historic firestorm."
-  },
-  {
-   "t": "Pigeon Forge's 'Country Tonite Theatre' to close after 30 seasons; owner cites leadership changes",
-   "u": "https://www.wbir.com/article/news/entertainment-news/pigeon-forges-country-tonite-theatre-close-30-seasons-owner-cites-leadership-changes/51-83a85f95-fa78-49cb-a9b4-6406c7aee644",
-   "d": "2026-11-24",
-   "at": "2026-11-24T23:03:01.000Z",
-   "src": "WBIR",
-   "tag": "Pigeon Forge",
-   "w": 2,
-   "dek": "In an announcement on Saturday, leaders said they decided to conclude operations at the end of the year rather than transition to new management."
-  },
-  {
-   "t": "2016 Gatlinburg wildfire survivor looks back while visiting memorial",
-   "u": "https://www.wbir.com/article/news/local/sevierville-sevier/2016-gatlinburg-wildfire-survivor-looks-back-while-visiting-memorial/51-8999ab97-1568-4fe3-b3e5-225a2f53bf6f",
-   "d": "2026-11-24",
-   "at": "2026-11-24T23:02:49.000Z",
-   "src": "WBIR",
-   "tag": "Safety",
-   "w": 5,
-   "dek": "A Gathering of Remembrance for wildfire victims is planned for Saturday at 10 a.m. at Mynatt Park."
-  },
-  {
-   "t": "Wind advisory issued for Smokies, parts of East Tennessee",
-   "u": "https://smokies.live/2026/11/24/wind-advisory-issued-for-smokies-parts-of-east-tennessee/",
-   "d": "2026-11-24",
-   "at": "2026-11-24T22:19:55.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Weather",
-   "w": 6,
-   "dek": "Wind gusts could reach 55 mph, with localized gusts up to 65 mph…"
-  },
-  {
-   "t": "Former Sevier County utility president pleads guilty to misappropriating funds, falsifying gambling debts",
-   "u": "https://www.wvlt.tv/2026/11/24/former-sevier-county-utility-president-pleads-guilty-misappropriating-funds-falsifying-gambling-debts/",
-   "d": "2026-11-24",
-   "at": "2026-11-24T21:36:24.000Z",
-   "src": "WVLT",
-   "tag": "Sevier County",
-   "w": 2,
-   "dek": "Investigators said Ballard used a kickback scheme with an electrical company and had district employees work on personal projects."
-  },
-  {
-   "t": "Knoxville to kick off holiday season with Celebration of Lights Nov. 27",
-   "u": "https://smokies.live/2026/11/24/knoxville-to-kick-off-holiday-season-with-celebration-of-lights-nov-27/",
-   "d": "2026-11-24",
-   "at": "2026-11-24T21:18:00.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Events",
-   "w": 4,
-   "dek": "The free downtown event features a 42-foot Christmas tree, live music, family activities…"
   },
   {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
@@ -1614,6 +1564,46 @@
    "tag": "Events",
    "w": 4,
    "dek": "Gatlinburg will see clearing skies for the holiday, with chilly temperatures, gusty winds…"
+  },
+  {
+   "t": "Gatlinburg announces Christmas holiday closures and service changes",
+   "u": "https://smokies.live/2026/12/24/gatlinburg-announces-christmas-holiday-closures-and-service-changes/",
+   "d": "2026-12-24",
+   "at": "2026-12-24T23:06:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Events",
+   "w": 4,
+   "dek": "City offices, community center and golf course will observe holiday schedules, while trolley…"
+  },
+  {
+   "t": "Pigeon Forge prepares for New Year’s Eve celebrations to welcome 2027",
+   "u": "https://smokies.live/2026/12/24/pigeon-forge-prepares-for-new-years-eve-celebrations-to-welcome-2027/",
+   "d": "2026-12-24",
+   "at": "2026-12-24T21:17:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Events",
+   "w": 4,
+   "dek": "Two major celebrations will feature live entertainment, family activities and fireworks as visitors…"
+  },
+  {
+   "t": "Newfound Gap Road to close at 8 p.m. Christmas Eve",
+   "u": "https://smokies.live/2026/12/24/newfound-gap-road-to-close-at-8-p-m-christmas-eve/",
+   "d": "2026-12-24",
+   "at": "2026-12-24T20:06:16.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Roads",
+   "w": 6,
+   "dek": "Great Smoky Mountains National Park officials are closing U.S. 441 because of expected…"
+  },
+  {
+   "t": "Several Sevierville restaurants open on Christmas Day",
+   "u": "https://smokies.live/2026/12/24/several-sevierville-restaurants-open-on-christmas-day/",
+   "d": "2026-12-24",
+   "at": "2026-12-24T17:31:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Events",
+   "w": 4,
+   "dek": "Six restaurants will welcome customers Dec. 25, with hours ranging from breakfast and…"
   }
  ]
 }
