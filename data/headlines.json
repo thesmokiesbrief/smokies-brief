@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T19:18:01.403Z",
+ "updated": "2026-12-24T00:47:26.528Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -10,9 +10,9 @@
  "top": [
   "https://smokies.live/2026/12/23/mountain-hope-clinic-opens-appointments-for-january-2027-health-fair/",
   "https://smokies.live/2026/12/22/holiday-travel-checklist-what-you-should-do-today-before-hitting-the-road-tomorrow/",
-  "https://smokies.live/2026/12/23/strong-winds-heavy-rain-threaten-smokies-wednesday-as-flood-watch-continues-in-western-north-carolina/",
-  "https://smokies.live/2026/12/22/storm-system-brings-damaging-winds-heavy-rain-and-possible-snow-to-the-smokies-ahead-of-christmas/",
-  "https://smokies.live/2026/12/16/gatlinburg-opens-expanded-public-safety-building/"
+  "https://smokies.live/2026/12/23/sunshine-returns-to-the-smokies-for-christmas-but-cold-temperatures-linger/",
+  "https://smokies.live/2026/12/23/tornado-watch-west-of-the-smokies-as-strong-storms-bring-wind-and-flooding-concerns/",
+  "https://smokies.live/2026/12/23/strong-winds-heavy-rain-threaten-smokies-wednesday-as-flood-watch-continues-in-western-north-carolina/"
  ],
  "items": [
   {
@@ -554,56 +554,6 @@
    "tag": "Safety",
    "w": 5,
    "dek": "After the 2016 wildfires devastated Sevier County, the Tinker family still mourns both their patriarch, Eddie Tinker, and the loss of their cherished family home."
-  },
-  {
-   "t": "Pigeon Forge revenue up through September as Thanksgiving week begins",
-   "u": "https://www.wvlt.tv/2026/11/23/pigeon-forge-revenue-up-through-september-thanksgiving-week-begins/",
-   "d": "2026-11-23",
-   "at": "2026-11-23T22:49:35.000Z",
-   "src": "WVLT",
-   "tag": "The Numbers",
-   "w": 9,
-   "dek": "Pigeon Forge business revenue is up 3% through September, according to preliminary city data, as the city heads into Thanksgiving week."
-  },
-  {
-   "t": "Gatlinburg’s Fantasy of Lights Christmas Parade set to celebrate another season downtown",
-   "u": "https://www.wvlt.tv/2026/11/23/gatlinburgs-fantasy-lights-christmas-parade-set-celebrate-another-season-downtown/",
-   "d": "2026-11-23",
-   "at": "2026-11-23T22:33:56.000Z",
-   "src": "WVLT",
-   "tag": "Events",
-   "w": 4,
-   "dek": "The event will take place Friday, Dec. 4, 2026, at 7:30 p.m. in downtown Gatlinburg."
-  },
-  {
-   "t": "Memorial ceremony in Sevier County to mark 10 years since wildfire tragedy",
-   "u": "https://www.wate.com/news/sevier-county-news/sevier-county-wildfire-memorial/",
-   "d": "2026-11-23",
-   "at": "2026-11-23T21:55:57.000Z",
-   "src": "WATE",
-   "tag": "Safety",
-   "w": 5,
-   "dek": "Local officials in Sevier County and members of the public will commemorate the 10 years since the deadly Chimney Tops 2 Fire. The Chimney Tops 2 Fire was the largest of the wildfires that broke out in the Great Smoky…"
-  },
-  {
-   "t": "‘Gatlinburg: A Decade of Healing’ to showcase mountain resilience 10 years after wildfires",
-   "u": "https://www.wvlt.tv/2026/11/23/gatlinburg-decade-healing-showcase-mountain-resilience-10-years-after-wildfires/",
-   "d": "2026-11-23",
-   "at": "2026-11-23T21:52:16.000Z",
-   "src": "WVLT",
-   "tag": "Safety",
-   "w": 5,
-   "dek": "“Gatlinburg: A Decade of Healing” will air at 7 p.m. on WVLT and stream on WVLT+."
-  },
-  {
-   "t": "Thanksgiving travel brings rain and cooler temperatures to the Smokies",
-   "u": "https://smokies.live/2026/11/23/thanksgiving-travel-brings-rain-and-cooler-temperatures-to-the-smokies/",
-   "d": "2026-11-23",
-   "at": "2026-11-23T21:19:00.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Tourism",
-   "w": 7,
-   "dek": "Showers are expected Wednesday night into Thanksgiving Day, while early Black Friday shoppers…"
   },
   {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
@@ -1654,6 +1604,36 @@
    "tag": "Events",
    "w": 4,
    "dek": "Shoppers can take advantage of daily deals, Super Saturday hours and an early…"
+  },
+  {
+   "t": "Knox County ranks fourth in Tennessee for drivers cited going over 100 mph",
+   "u": "https://www.wate.com/news/knox-county-thp-speeding-citations-2026/",
+   "d": "2026-12-23",
+   "at": "2026-12-23T19:26:00.000Z",
+   "src": "WATE",
+   "tag": "Local",
+   "w": 1,
+   "dek": "The Tennessee Highway Patrol cited more than 150 drivers for exceeding 100 mph in Knox County during 2026, ranking it fourth highest in the state."
+  },
+  {
+   "t": "Sunshine returns to the Smokies for Christmas, but cold temperatures linger",
+   "u": "https://smokies.live/2026/12/23/sunshine-returns-to-the-smokies-for-christmas-but-cold-temperatures-linger/",
+   "d": "2026-12-23",
+   "at": "2026-12-24T00:43:42.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Weather",
+   "w": 6,
+   "dek": "Gatlinburg could see a few snow showers Thursday afternoon before sunny skies arrive…"
+  },
+  {
+   "t": "Tornado Watch west of the Smokies as strong storms bring wind and flooding concerns",
+   "u": "https://smokies.live/2026/12/23/tornado-watch-west-of-the-smokies-as-strong-storms-bring-wind-and-flooding-concerns/",
+   "d": "2026-12-23",
+   "at": "2026-12-23T19:57:20.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Weather",
+   "w": 6,
+   "dek": "Smokies.LIVE Storm Center monitoring potential for severe weather to move east, while Wind…"
   }
  ]
 }
