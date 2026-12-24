@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T09:20:32.568Z",
+ "updated": "2026-12-24T17:26:37.679Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -8,11 +8,11 @@
   "National Park Service"
  ],
  "top": [
+  "https://smokies.live/2026/12/24/registration-opens-for-2027-wilderness-wildlife-week-in-pigeon-forge/",
   "https://smokies.live/2026/12/23/mountain-hope-clinic-opens-appointments-for-january-2027-health-fair/",
   "https://smokies.live/2026/12/22/holiday-travel-checklist-what-you-should-do-today-before-hitting-the-road-tomorrow/",
   "https://smokies.live/2026/12/23/sunshine-returns-to-the-smokies-for-christmas-but-cold-temperatures-linger/",
-  "https://smokies.live/2026/12/23/tornado-watch-west-of-the-smokies-as-strong-storms-bring-wind-and-flooding-concerns/",
-  "https://smokies.live/2026/12/23/strong-winds-heavy-rain-threaten-smokies-wednesday-as-flood-watch-continues-in-western-north-carolina/"
+  "https://smokies.live/2026/12/23/tornado-watch-west-of-the-smokies-as-strong-storms-bring-wind-and-flooding-concerns/"
  ],
  "items": [
   {
@@ -514,36 +514,6 @@
    "tag": "Events",
    "w": 4,
    "dek": "The free downtown event features a 42-foot Christmas tree, live music, family activities…"
-  },
-  {
-   "t": "Gatlinburg Festival of Trees returns Nov. 25-29 for 52nd year",
-   "u": "https://smokies.live/2026/11/24/gatlinburg-festival-of-trees-returns-nov-25-29-for-52nd-year/",
-   "d": "2026-11-24",
-   "at": "2026-11-24T17:11:00.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Events",
-   "w": 4,
-   "dek": "The holiday tradition features decorated Christmas trees, family activities and a chance to…"
-  },
-  {
-   "t": "Cooking with Kyle: Perfect Roast Turkey",
-   "u": "https://smokies.live/2026/11/24/cooking-with-kyle-perfect-roast-turkey/",
-   "d": "2026-11-24",
-   "at": "2026-11-24T13:06:00.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Local",
-   "w": 1,
-   "dek": "There’s nothing quite like a golden, juicy roast turkey at Thanksgiving! My recommendation…"
-  },
-  {
-   "t": "Run Dollywood returns in 2027 with three race weekends",
-   "u": "https://smokies.live/2026/11/24/run-dollywood-returns-in-2027-with-three-race-weekends/",
-   "d": "2026-11-24",
-   "at": "2026-11-24T11:36:00.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Attractions",
-   "w": 3,
-   "dek": "Registration is open for spring, fall and holiday races, including the Light the…"
   },
   {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
@@ -1624,6 +1594,26 @@
    "tag": "Weather",
    "w": 6,
    "dek": "Smokies.LIVE Storm Center monitoring potential for severe weather to move east, while Wind…"
+  },
+  {
+   "t": "Registration opens for 2027 Wilderness Wildlife Week in Pigeon Forge",
+   "u": "https://smokies.live/2026/12/24/registration-opens-for-2027-wilderness-wildlife-week-in-pigeon-forge/",
+   "d": "2026-12-24",
+   "at": "2026-12-24T13:27:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "New Supply",
+   "w": 8,
+   "dek": "Free four-day event will feature guided hikes, educational programs, wildlife exhibits and opportunities…"
+  },
+  {
+   "t": "Sunshine expected for Christmas Eve and Christmas Day, but winter chill remains in the Smokies",
+   "u": "https://smokies.live/2026/12/24/sunshine-expected-for-christmas-eve-and-christmas-day-but-winter-chill-remains-in-the-smokies/",
+   "d": "2026-12-24",
+   "at": "2026-12-24T11:14:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Events",
+   "w": 4,
+   "dek": "Gatlinburg will see clearing skies for the holiday, with chilly temperatures, gusty winds…"
   }
  ]
 }
