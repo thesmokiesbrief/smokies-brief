@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T06:57:06.912Z",
+ "updated": "2026-12-25T15:58:01.375Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -12,7 +12,7 @@
   "https://smokies.live/2026/12/23/mountain-hope-clinic-opens-appointments-for-january-2027-health-fair/",
   "https://smokies.live/2026/12/24/newfound-gap-road-to-close-at-8-p-m-christmas-eve/",
   "https://smokies.live/2026/12/22/holiday-travel-checklist-what-you-should-do-today-before-hitting-the-road-tomorrow/",
-  "https://smokies.live/2026/12/24/gatlinburg-announces-christmas-holiday-closures-and-service-changes/"
+  "https://smokies.live/2026/12/25/gatlinburg-christmas-parade-brings-holiday-magic-to-the-smokies/"
  ],
  "items": [
   {
@@ -424,36 +424,6 @@
    "tag": "Safety",
    "w": 5,
    "dek": "This week marks the 10th anniversary of The Great Smoky Mountains wildfires, the deadliest in Tennessee history. The fires had unforgettable impact on Sevier County residents and business owners, including for one…"
-  },
-  {
-   "t": "Country Cascades brings holiday fun indoors with Jingle Jangle Christmas",
-   "u": "https://smokies.live/2026/11/25/country-cascades-brings-holiday-fun-indoors-with-jingle-jangle-christmas/",
-   "d": "2026-11-25",
-   "at": "2026-11-25T15:29:00.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Events",
-   "w": 4,
-   "dek": "The Pigeon Forge resort offers a year-round indoor water park and hourly family…"
-  },
-  {
-   "t": "Holidays on Ice returns to downtown Knoxville Nov. 27",
-   "u": "https://smokies.live/2026/11/25/holidays-on-ice-returns-to-downtown-knoxville-nov-27/",
-   "d": "2026-11-25",
-   "at": "2026-11-25T13:20:00.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Weather",
-   "w": 6,
-   "dek": "The outdoor ice rink in Market Square will remain open through Jan. 3,…"
-  },
-  {
-   "t": "Winter weather creates hazardous conditions along Blue Ridge Parkway",
-   "u": "https://smokies.live/2026/11/25/winter-weather-creates-hazardous-conditions-along-blue-ridge-parkway/",
-   "d": "2026-11-25",
-   "at": "2026-11-25T11:05:00.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Roads",
-   "w": 6,
-   "dek": "Park officials urge visitors to check road conditions before traveling as snow, ice…"
   },
   {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
@@ -1594,6 +1564,36 @@
    "tag": "Events",
    "w": 4,
    "dek": "Six restaurants will welcome customers Dec. 25, with hours ranging from breakfast and…"
+  },
+  {
+   "t": "Gatlinburg Christmas Parade brings holiday magic to the Smokies",
+   "u": "https://smokies.live/2026/12/25/gatlinburg-christmas-parade-brings-holiday-magic-to-the-smokies/",
+   "d": "2026-12-25",
+   "at": "2026-12-25T15:09:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Events",
+   "w": 4,
+   "dek": "Missed the annual celebration in person? You can watch the sights, sounds and…"
+  },
+  {
+   "t": "Sevierville Christmas Parade brings holiday spirit to the streets",
+   "u": "https://smokies.live/2026/12/25/sevierville-christmas-parade-brings-holiday-spirit-to-the-streets/",
+   "d": "2026-12-25",
+   "at": "2026-12-25T13:06:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Events",
+   "w": 4,
+   "dek": "Celebrate the sights and sounds of the season with a replay of the…"
+  },
+  {
+   "t": "Merry Christmas from all of us at Smokies.LIVE!",
+   "u": "https://smokies.live/2026/12/25/merry-christmas-from-all-of-us-at-smokies-live/",
+   "d": "2026-12-25",
+   "at": "2026-12-25T11:00:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Events",
+   "w": 4,
+   "dek": "As the sun rises over the Smoky Mountains this Christmas morning, we hope…"
   }
  ]
 }
