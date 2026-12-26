@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T16:38:57.286Z",
+ "updated": "2026-12-26T20:26:36.040Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -10,9 +10,9 @@
  "top": [
   "https://smokies.live/2026/12/24/registration-opens-for-2027-wilderness-wildlife-week-in-pigeon-forge/",
   "https://smokies.live/2026/12/23/mountain-hope-clinic-opens-appointments-for-january-2027-health-fair/",
+  "https://smokies.live/2026/12/26/winter-weather-alert-smokies-live-storm-center-winter-weather-advisories-issued-for-the-smokies-sunday/",
   "https://smokies.live/2026/12/26/plan-ahead-ober-mountain-snow-tubing-sold-out-through-jan-1/",
-  "https://smokies.live/2026/12/24/newfound-gap-road-to-close-at-8-p-m-christmas-eve/",
-  "https://smokies.live/2026/12/22/holiday-travel-checklist-what-you-should-do-today-before-hitting-the-road-tomorrow/"
+  "https://smokies.live/2026/12/24/newfound-gap-road-to-close-at-8-p-m-christmas-eve/"
  ],
  "items": [
   {
@@ -304,26 +304,6 @@
    "tag": "Local",
    "w": 1,
    "dek": "The event will take place on Friday, Nov. 27 at Douglas Lake."
-  },
-  {
-   "t": "Gatlinburg Wine Trail offers Black Friday savings on holiday wines and ciders",
-   "u": "https://smokies.live/2026/11/26/gatlinburg-wine-trail-offers-black-friday-savings-on-holiday-wines-and-ciders/",
-   "d": "2026-11-26",
-   "at": "2026-11-26T19:30:00.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Events",
-   "w": 4,
-   "dek": "Shoppers can save 30% on wines and ciders, including seasonal flavors inspired by…"
-  },
-  {
-   "t": "Great Smoky Mountains National Park to close Newfound Gap Road, Kuwohi Road Thursday night",
-   "u": "https://smokies.live/2026/11/26/great-smoky-mountains-national-park-to-close-newfound-gap-road-kuwohi-road-thursday-night/",
-   "d": "2026-11-26",
-   "at": "2026-11-26T18:25:49.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Roads",
-   "w": 6,
-   "dek": "Closures are being implemented ahead of forecast hazardous weather conditions, affecting two major […] The post Great Smoky Mountains National Park to close Newfound Gap Road, Kuwohi Road Thursday night appeared first on…"
   },
   {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
@@ -1524,6 +1504,16 @@
    "tag": "Weather",
    "w": 6,
    "dek": "Snow tubing reservations fill quickly at Ober Mountain, but visitors still have other…"
+  },
+  {
+   "t": "WINTER WEATHER ALERT SMOKIES.LIVE STORM CENTER – Winter Weather Advisories Issued for the Smokies Sunday",
+   "u": "https://smokies.live/2026/12/26/winter-weather-alert-smokies-live-storm-center-winter-weather-advisories-issued-for-the-smokies-sunday/",
+   "d": "2026-12-26",
+   "at": "2026-12-26T18:22:01.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Weather",
+   "w": 6,
+   "dek": "Snow accumulations of 1 to 3 inches are possible across the East Tennessee…"
   }
  ]
 }
