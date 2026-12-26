@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T21:35:30.043Z",
+ "updated": "2026-12-26T02:37:59.986Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -10,9 +10,9 @@
  "top": [
   "https://smokies.live/2026/12/24/registration-opens-for-2027-wilderness-wildlife-week-in-pigeon-forge/",
   "https://smokies.live/2026/12/23/mountain-hope-clinic-opens-appointments-for-january-2027-health-fair/",
+  "https://smokies.live/2026/12/25/storm-center-alert-snow-possible-sunday-across-the-smokies-with-higher-totals-in-north-carolina/",
   "https://smokies.live/2026/12/24/newfound-gap-road-to-close-at-8-p-m-christmas-eve/",
-  "https://smokies.live/2026/12/22/holiday-travel-checklist-what-you-should-do-today-before-hitting-the-road-tomorrow/",
-  "https://smokies.live/2026/12/25/gatlinburg-christmas-parade-brings-holiday-magic-to-the-smokies/"
+  "https://smokies.live/2026/12/22/holiday-travel-checklist-what-you-should-do-today-before-hitting-the-road-tomorrow/"
  ],
  "items": [
   {
@@ -364,36 +364,6 @@
    "tag": "Tourism",
    "w": 7,
    "dek": "Rain will transition to snow across higher elevations Thursday evening into Friday, with…"
-  },
-  {
-   "t": "Gatlinburg’s mayor lost his home in the 2016 wildfires. A decade later, he reflects on recovery",
-   "u": "https://www.wvlt.tv/2026/11/25/gatlinburgs-mayor-lost-his-home-2016-wildfires-decade-later-he-reflects-recovery/",
-   "d": "2026-11-25",
-   "at": "2026-11-26T01:34:16.000Z",
-   "src": "WVLT",
-   "tag": "Safety",
-   "w": 5,
-   "dek": "For Werner, the disaster was personal. His home and business were among the thousands of structures destroyed when the fires swept through the area in November 2016."
-  },
-  {
-   "t": "Dolly Parton’s wildfire relief helped a Gatlinburg business take root",
-   "u": "https://www.wvlt.tv/2026/11/25/dolly-partons-wildfire-relief-helped-gatlinburg-business-take-root/",
-   "d": "2026-11-25",
-   "at": "2026-11-26T01:34:09.000Z",
-   "src": "WVLT",
-   "tag": "Safety",
-   "w": 5,
-   "dek": "Nearly a decade after the 2016 wildfires, Split Rail Eats is a reminder of the help that followed the disaster."
-  },
-  {
-   "t": "Former Gatlinburg first responders reflect on 2016 wildfire response 10 years later",
-   "u": "https://www.wvlt.tv/2026/11/11/former-gatlinburg-first-responders-reflect-2016-wildfire-response-10-years-later/",
-   "d": "2026-11-25",
-   "at": "2026-11-26T01:33:53.000Z",
-   "src": "WVLT",
-   "tag": "Safety",
-   "w": 5,
-   "dek": "Ten years after wildfires killed 14 people and forced thousands to evacuate Gatlinburg, two former emergency leaders are describing the response and what has changed since."
   },
   {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
@@ -1564,6 +1534,26 @@
    "tag": "Events",
    "w": 4,
    "dek": "As the sun rises over the Smoky Mountains this Christmas morning, we hope…"
+  },
+  {
+   "t": "Pigeon Forge Runner Spreads Christmas Cheer With a Sleigh on Wheels",
+   "u": "https://smokies.live/2026/12/25/pigeon-forge-runner-spreads-christmas-cheer-with-a-sleigh-on-wheels/",
+   "d": "2026-12-25",
+   "at": "2026-12-25T23:58:14.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Events",
+   "w": 4,
+   "dek": "Dustin Day is trading the traditional holiday ride for running shoes, taking his…"
+  },
+  {
+   "t": "STORM CENTER ALERT: Snow Possible Sunday Across the Smokies, With Higher Totals in North Carolina",
+   "u": "https://smokies.live/2026/12/25/storm-center-alert-snow-possible-sunday-across-the-smokies-with-higher-totals-in-north-carolina/",
+   "d": "2026-12-25",
+   "at": "2026-12-25T23:09:55.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Weather",
+   "w": 6,
+   "dek": "A wintry mix could bring accumulating snow to parts of the mountains Sunday,…"
   }
  ]
 }
