@@ -1,26 +1,7 @@
 {
- "updated": "2026-12-25T17:21:52.977Z",
+ "updated": "2026-12-26T16:37:21.376Z",
  "lead_days": 30,
  "alerts": [
-  {
-   "id": "2027-01-04-wilderness-wildlife-week",
-   "title": "Wilderness Wildlife Week",
-   "short": "Wilderness Wildlife Week",
-   "start": "2027-01-04",
-   "end": "2027-01-07",
-   "dates": "Jan 4–7",
-   "place": "LeConte Center",
-   "kind": "conv",
-   "url": "https://www.pigeonforge.com/area/leconte-center/events/",
-   "alert_on": "2026-12-05",
-   "month": "Jan",
-   "market": {
-    "adr": 548,
-    "occ": 27,
-    "season": "Low",
-    "period": "Oct 2025 – Sep 2026"
-   }
-  },
   {
    "id": "2027-01-16-strength-to-stand-january-conference",
    "title": "Strength to Stand January Conference",
