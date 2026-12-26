@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T09:03:06.327Z",
+ "updated": "2026-12-26T16:38:57.286Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -10,9 +10,9 @@
  "top": [
   "https://smokies.live/2026/12/24/registration-opens-for-2027-wilderness-wildlife-week-in-pigeon-forge/",
   "https://smokies.live/2026/12/23/mountain-hope-clinic-opens-appointments-for-january-2027-health-fair/",
+  "https://smokies.live/2026/12/26/plan-ahead-ober-mountain-snow-tubing-sold-out-through-jan-1/",
   "https://smokies.live/2026/12/24/newfound-gap-road-to-close-at-8-p-m-christmas-eve/",
-  "https://smokies.live/2026/12/22/holiday-travel-checklist-what-you-should-do-today-before-hitting-the-road-tomorrow/",
-  "https://smokies.live/2026/12/25/storm-center-alert-snow-possible-sunday-across-the-smokies-with-higher-totals-in-north-carolina/"
+  "https://smokies.live/2026/12/22/holiday-travel-checklist-what-you-should-do-today-before-hitting-the-road-tomorrow/"
  ],
  "items": [
   {
@@ -324,46 +324,6 @@
    "tag": "Roads",
    "w": 6,
    "dek": "Closures are being implemented ahead of forecast hazardous weather conditions, affecting two major […] The post Great Smoky Mountains National Park to close Newfound Gap Road, Kuwohi Road Thursday night appeared first on…"
-  },
-  {
-   "t": "Covenant Health earns national digital health recognition",
-   "u": "https://smokies.live/2026/11/26/covenant-health-earns-national-digital-health-recognition/",
-   "d": "2026-11-26",
-   "at": "2026-11-26T15:10:00.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Local",
-   "w": 1,
-   "dek": "East Tennessee health system receives Level 8 Acute and Level 9 Ambulatory designations…"
-  },
-  {
-   "t": "Black Friday bass tournament planned for Douglas Lake on Thanksgiving weekend",
-   "u": "https://smokies.live/2026/11/26/black-friday-bass-tournament-planned-for-douglas-lake-on-thanksgiving-weekend/",
-   "d": "2026-11-26",
-   "at": "2026-11-26T13:30:00.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Tourism",
-   "w": 7,
-   "dek": "Anglers will compete Nov. 27 at Dandridge Bridge, with an $80 entry fee…"
-  },
-  {
-   "t": "Demolition begins on Townsend River Front Park project",
-   "u": "https://smokies.live/2026/11/26/demolition-begins-on-townsend-river-front-park-project/",
-   "d": "2026-11-26",
-   "at": "2026-11-26T11:23:00.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Local",
-   "w": 1,
-   "dek": "The first phase of renovations is underway as the town plans a new…"
-  },
-  {
-   "t": "Snow expected to return to the Smoky Mountains as colder air moves in for Thanksgiving",
-   "u": "https://smokies.live/2026/11/26/snow-expected-to-return-to-the-smoky-mountains-as-colder-air-moves-in-for-thanksgiving/",
-   "d": "2026-11-26",
-   "at": "2026-11-26T10:58:00.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Tourism",
-   "w": 7,
-   "dek": "Rain will transition to snow across higher elevations Thursday evening into Friday, with…"
   },
   {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
@@ -1554,6 +1514,16 @@
    "tag": "Weather",
    "w": 6,
    "dek": "A wintry mix could bring accumulating snow to parts of the mountains Sunday,…"
+  },
+  {
+   "t": "PLAN AHEAD: Ober Mountain Snow Tubing Sold Out Through Jan. 1",
+   "u": "https://smokies.live/2026/12/26/plan-ahead-ober-mountain-snow-tubing-sold-out-through-jan-1/",
+   "d": "2026-12-26",
+   "at": "2026-12-26T13:34:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Weather",
+   "w": 6,
+   "dek": "Snow tubing reservations fill quickly at Ober Mountain, but visitors still have other…"
   }
  ]
 }
