@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T00:00:30.111Z",
+ "updated": "2026-12-27T06:32:09.726Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -11,8 +11,8 @@
   "https://smokies.live/2026/12/26/hell-week-in-the-smokies-10-tips-for-surviving-the-busiest-week-of-the-year/",
   "https://smokies.live/2026/12/24/registration-opens-for-2027-wilderness-wildlife-week-in-pigeon-forge/",
   "https://smokies.live/2026/12/23/mountain-hope-clinic-opens-appointments-for-january-2027-health-fair/",
-  "https://smokies.live/2026/12/26/winter-weather-alert-smokies-live-storm-center-winter-weather-advisories-issued-for-the-smokies-sunday/",
-  "https://smokies.live/2026/12/26/plan-ahead-ober-mountain-snow-tubing-sold-out-through-jan-1/"
+  "https://smokies.live/2026/12/26/wintry-mix-expected-sunday-across-the-smokies-with-accumulating-snow-in-higher-elevations/",
+  "https://smokies.live/2026/12/26/winter-weather-alert-smokies-live-storm-center-winter-weather-advisories-issued-for-the-smokies-sunday/"
  ],
  "items": [
   {
@@ -1514,6 +1514,16 @@
    "tag": "Tourism",
    "w": 7,
    "dek": "Dec. 25 through Jan. 1 is one of the busiest visitation periods in…"
+  },
+  {
+   "t": "Wintry Mix Expected Sunday Across the Smokies, With Accumulating Snow in Higher Elevations",
+   "u": "https://smokies.live/2026/12/26/wintry-mix-expected-sunday-across-the-smokies-with-accumulating-snow-in-higher-elevations/",
+   "d": "2026-12-26",
+   "at": "2026-12-27T00:36:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Weather",
+   "w": 6,
+   "dek": "Snow, rain and possibly sleet will move across the region Sunday. The best…"
   }
  ]
 }
