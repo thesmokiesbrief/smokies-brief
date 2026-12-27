@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T06:32:09.726Z",
+ "updated": "2026-12-27T13:57:34.576Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -284,16 +284,6 @@
    "tag": "Events",
    "w": 4,
    "dek": "The popular dinner show combines comedy, live music, diving stunts and an all-you-can-eat…"
-  },
-  {
-   "t": "Tanger Outlets Sevierville opens early for Black Friday shopping; shoppers urged to bundle up",
-   "u": "https://smokies.live/2026/11/27/tanger-outlets-sevierville-opens-early-for-black-friday-shopping-shoppers-urged-to-bundle-up/",
-   "d": "2026-11-27",
-   "at": "2026-11-27T11:00:00.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "New Supply",
-   "w": 8,
-   "dek": "The shopping center opened at 6 a.m. Friday and stays open until 9…"
   },
   {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
@@ -1524,6 +1514,16 @@
    "tag": "Weather",
    "w": 6,
    "dek": "Snow, rain and possibly sleet will move across the region Sunday. The best…"
+  },
+  {
+   "t": "Sunday Morning Weather Alert: Wintry Mix Could Create Slick Spots Across the Smokies",
+   "u": "https://smokies.live/2026/12/27/sunday-morning-weather-alert-wintry-mix-could-create-slick-spots-across-the-smokies/",
+   "d": "2026-12-27",
+   "at": "2026-12-27T11:07:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Local",
+   "w": 1,
+   "dek": "Churchgoers and early morning travelers should use caution Sunday as snow, rain and…"
   }
  ]
 }
