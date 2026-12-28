@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T07:23:01.177Z",
+ "updated": "2026-12-28T19:25:28.529Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -8,11 +8,11 @@
   "National Park Service"
  ],
  "top": [
+  "https://smokies.live/2026/12/28/book-now-ice-skating-adds-holiday-fun-at-wilderness-at-the-smokies/",
   "https://smokies.live/2026/12/26/hell-week-in-the-smokies-10-tips-for-surviving-the-busiest-week-of-the-year/",
   "https://smokies.live/2026/12/24/registration-opens-for-2027-wilderness-wildlife-week-in-pigeon-forge/",
   "https://smokies.live/2026/12/23/mountain-hope-clinic-opens-appointments-for-january-2027-health-fair/",
-  "https://smokies.live/2026/12/24/newfound-gap-road-to-close-at-8-p-m-christmas-eve/",
-  "https://smokies.live/2026/12/22/holiday-travel-checklist-what-you-should-do-today-before-hitting-the-road-tomorrow/"
+  "https://smokies.live/2026/12/28/gatlinburg-firefighters-return-to-renovated-fire-station-no-1/"
  ],
  "items": [
   {
@@ -224,16 +224,6 @@
    "tag": "Safety",
    "w": 5,
    "dek": "Ten years after the Chimney Tops 2 wildfire devastated Gatlinburg and surrounding communities, people gathered Saturday to remember the lives lost and honor those who helped the community through the disaster. The City…"
-  },
-  {
-   "t": "Seasonal Road Closures Approaching in Great Smoky Mountains National Park",
-   "u": "https://smokies.live/2026/11/28/seasonal-road-closures-approaching-in-great-smoky-mountains-national-park/",
-   "d": "2026-11-28",
-   "at": "2026-11-28T13:02:00.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Roads",
-   "w": 6,
-   "dek": "Several park roads are scheduled to close by the end of November, with…"
   },
   {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
@@ -1474,6 +1464,36 @@
    "tag": "Local",
    "w": 1,
    "dek": "Churchgoers and early morning travelers should use caution Sunday as snow, rain and…"
+  },
+  {
+   "t": "BOOK NOW – Ice Skating Adds Holiday Fun at Wilderness at the Smokies",
+   "u": "https://smokies.live/2026/12/28/book-now-ice-skating-adds-holiday-fun-at-wilderness-at-the-smokies/",
+   "d": "2026-12-28",
+   "at": "2026-12-28T17:14:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Weather",
+   "w": 6,
+   "dek": "Seasonal attraction included with stays at Stone Hill Lodge, villas and cabins SEVIERVILLE,…"
+  },
+  {
+   "t": "Gatlinburg Firefighters Return to Renovated Fire Station No. 1",
+   "u": "https://smokies.live/2026/12/28/gatlinburg-firefighters-return-to-renovated-fire-station-no-1/",
+   "d": "2026-12-28",
+   "at": "2026-12-28T13:08:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Safety",
+   "w": 5,
+   "dek": "Apparatus push-in ceremony marks milestone in city’s public safety building project GATLINBURG, Tenn.…"
+  },
+  {
+   "t": "Fog Early, Sunshine Later as Final Week of 2026 Begins in the Smokies",
+   "u": "https://smokies.live/2026/12/28/fog-early-sunshine-later-as-final-week-of-2026-begins-in-the-smokies/",
+   "d": "2026-12-28",
+   "at": "2026-12-28T11:11:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Local",
+   "w": 1,
+   "dek": "Mild Monday afternoon expected before another chance of snow showers arrives Tuesday GATLINBURG,…"
   }
  ]
 }
