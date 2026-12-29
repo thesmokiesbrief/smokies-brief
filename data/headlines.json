@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T13:03:08.014Z",
+ "updated": "2026-12-29T21:32:29.127Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -8,11 +8,11 @@
   "National Park Service"
  ],
  "top": [
+  "https://smokies.live/2026/12/29/ober-mountain-invests-nearly-1-million-in-snowmaking-improvements-ahead-of-2026-27-season/",
   "https://smokies.live/2026/12/26/hell-week-in-the-smokies-10-tips-for-surviving-the-busiest-week-of-the-year/",
   "https://smokies.live/2026/12/24/registration-opens-for-2027-wilderness-wildlife-week-in-pigeon-forge/",
   "https://smokies.live/2026/12/23/mountain-hope-clinic-opens-appointments-for-january-2027-health-fair/",
-  "https://smokies.live/2026/12/28/rain-and-snow-could-move-into-the-smokies-tuesday-before-skies-clear/",
-  "https://smokies.live/2026/12/28/book-now-ice-skating-adds-holiday-fun-at-wilderness-at-the-smokies/"
+  "https://smokies.live/2026/12/28/rain-and-snow-could-move-into-the-smokies-tuesday-before-skies-clear/"
  ],
  "items": [
   {
@@ -124,46 +124,6 @@
    "tag": "Local",
    "w": 1,
    "dek": "Lingering showers and clouds give way to brighter skies Monday, with sunshine taking…"
-  },
-  {
-   "t": "Smokies LIVE Storm Center Expected timeline of storms Sunday",
-   "u": "https://smokies.live/2026/11/29/smokies-live-storm-center-expected-timeline-of-storms-sunday/",
-   "d": "2026-11-29",
-   "at": "2026-11-29T17:00:00.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Weather",
-   "w": 6,
-   "dek": "Based on the latest forecast, here’s how the system is expected to progress.…"
-  },
-  {
-   "t": "Historic Townsend theater, rumored to be one of Dolly Parton's first venues before her fame, declared complete loss after overnight fire",
-   "u": "https://www.wbir.com/article/news/local/maryville-blount/historic-townsend-theater-declared-complete-loss-after-overnight-fire/51-f37a2716-1f0c-4bc2-9f0f-55381cd9d28a",
-   "d": "2026-11-29",
-   "at": "2026-11-29T15:54:10.000Z",
-   "src": "WBIR",
-   "tag": "Local",
-   "w": 1,
-   "dek": "Officials with the Townsend Area Volunteer Fire Department said the building was mostly used for storage, and no one was hurt in the fire."
-  },
-  {
-   "t": "Multiple departments respond to Blount County structure fire",
-   "u": "https://www.wvlt.tv/2026/11/29/multiple-departments-respond-blount-county-structure-fire/",
-   "d": "2026-11-29",
-   "at": "2026-11-29T15:16:30.000Z",
-   "src": "WVLT",
-   "tag": "Local",
-   "w": 1,
-   "dek": "Firefighters from multiple departments responded to a structure fire after the Townsend Area Volunteer Fire Department requested mutual aid, according to the Blount County Fire Protection District."
-  },
-  {
-   "t": "Great Smoky Christmas Arts & Crafts Show ends Gatlinburg run Sunday",
-   "u": "https://smokies.live/2026/11/29/great-smoky-christmas-arts-crafts-show-returns-to-gatlinburg-nov-30/",
-   "d": "2026-11-29",
-   "at": "2026-11-29T15:00:00.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Events",
-   "w": 4,
-   "dek": "Annual holiday event features handcrafted gifts, traditional Appalachian craftsmanship and work from local…"
   },
   {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
@@ -1464,6 +1424,46 @@
    "tag": "Events",
    "w": 4,
    "dek": "The Island in Pigeon Forge offers an early celebration for families, while cooler…"
+  },
+  {
+   "t": "Smoky Mountain King Weekend brings three days of entertainment to Pigeon Forge",
+   "u": "https://smokies.live/2026/12/29/smoky-mountain-king-weekend-brings-three-days-of-entertainment-to-pigeon-forge/",
+   "d": "2026-12-29",
+   "at": "2026-12-29T21:08:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Pigeon Forge",
+   "w": 2,
+   "dek": "Seven shows are planned Jan. 15-17 at Steven Best’s Smoky Mountain Theater, with…"
+  },
+  {
+   "t": "Winter weather advisory now in effect for higher elevations in the Smokies",
+   "u": "https://smokies.live/2026/12/29/winter-weather-advisory-now-in-effect-for-higher-elevations-in-the-smokies/",
+   "d": "2026-12-29",
+   "at": "2026-12-29T16:00:11.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Local",
+   "w": 1,
+   "dek": "Snow showers could bring up to 2 inches of accumulation and create hazardous…"
+  },
+  {
+   "t": "Ober Mountain Invests Nearly $1 Million in Snowmaking Improvements Ahead of 2026-27 Season",
+   "u": "https://smokies.live/2026/12/29/ober-mountain-invests-nearly-1-million-in-snowmaking-improvements-ahead-of-2026-27-season/",
+   "d": "2026-12-29",
+   "at": "2026-12-29T15:01:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Weather",
+   "w": 6,
+   "dek": "Major upgrades are designed to increase snow production, improve slope conditions and add…"
+  },
+  {
+   "t": "Sip Your Way Through the Smokies With Wines and Ciders From Gatlinburg",
+   "u": "https://smokies.live/2026/12/29/sip-your-way-through-the-smokies-with-wines-and-ciders-from-gatlinburg/",
+   "d": "2026-12-29",
+   "at": "2026-12-29T13:16:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Gatlinburg",
+   "w": 2,
+   "dek": "Visitors who discover a favorite flavor along the Gatlinburg Wine Trail can bring…"
   }
  ]
 }
