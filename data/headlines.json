@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T19:25:28.529Z",
+ "updated": "2026-12-29T03:12:33.469Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -8,11 +8,11 @@
   "National Park Service"
  ],
  "top": [
+  "https://smokies.live/2026/12/28/rain-and-snow-could-move-into-the-smokies-tuesday-before-skies-clear/",
   "https://smokies.live/2026/12/28/book-now-ice-skating-adds-holiday-fun-at-wilderness-at-the-smokies/",
   "https://smokies.live/2026/12/26/hell-week-in-the-smokies-10-tips-for-surviving-the-busiest-week-of-the-year/",
   "https://smokies.live/2026/12/24/registration-opens-for-2027-wilderness-wildlife-week-in-pigeon-forge/",
-  "https://smokies.live/2026/12/23/mountain-hope-clinic-opens-appointments-for-january-2027-health-fair/",
-  "https://smokies.live/2026/12/28/gatlinburg-firefighters-return-to-renovated-fire-station-no-1/"
+  "https://smokies.live/2026/12/23/mountain-hope-clinic-opens-appointments-for-january-2027-health-fair/"
  ],
  "items": [
   {
@@ -174,56 +174,6 @@
    "tag": "Local",
    "w": 1,
    "dek": "About 700 beds are expected to be available for people experiencing homelessness, including…"
-  },
-  {
-   "t": "Newfound Gap Road to close Sunday due to high winds",
-   "u": "https://smokies.live/2026/11/28/newfound-gap-road-to-close-sunday-due-to-high-winds/",
-   "d": "2026-11-28",
-   "at": "2026-11-29T00:43:47.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Roads",
-   "w": 6,
-   "dek": "Great Smoky Mountains National Park officials are closing U.S. 441 as high winds…"
-  },
-  {
-   "t": "Strong storms and damaging winds possible Sunday",
-   "u": "https://smokies.live/2026/11/28/strong-storms-and-damaging-winds-possible-sunday/",
-   "d": "2026-11-28",
-   "at": "2026-11-29T00:12:13.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Weather",
-   "w": 6,
-   "dek": "Showers and storms arrive Sunday afternoon, while powerful mountain winds could bring down…"
-  },
-  {
-   "t": "Gatlinburg remembers lives lost in Chimney Tops 2 wildfires 10 years later",
-   "u": "https://www.wvlt.tv/2026/11/28/gatlinburg-remembers-lives-lost-chimney-tops-2-wildfires-10-years-later/",
-   "d": "2026-11-28",
-   "at": "2026-11-28T23:02:48.000Z",
-   "src": "WVLT",
-   "tag": "Safety",
-   "w": 5,
-   "dek": "Fourteen names were read, followed by silence, to remember the lives lost in the Gatlinburg Chimney Tops 2 wildfires and the families still carrying that loss a decade later."
-  },
-  {
-   "t": "Gatlinburg, Sevier County remember lives lost 10 years after 2016 wildfires",
-   "u": "https://www.wbir.com/article/news/community/gatlinburg-sevier-county-lives-lost-10-years-2016-wildfires/51-ed56b830-52d2-4124-a0fd-2ba087b46893",
-   "d": "2026-11-28",
-   "at": "2026-11-28T22:43:12.000Z",
-   "src": "WBIR",
-   "tag": "Safety",
-   "w": 5,
-   "dek": "Ten years after the Chimney Tops two wildfires, the community gathered to remember the 14 lives lost and honor the first responders who helped them rebuild."
-  },
-  {
-   "t": "Gatlinburg remembers 14 lives lost 10 years after deadly wildfire",
-   "u": "https://www.wate.com/news/sevier-county-news/gatlinburg-remembers-14-lives-lost-10-years-after-deadly-wildfire/",
-   "d": "2026-11-28",
-   "at": "2026-11-28T20:38:33.000Z",
-   "src": "WATE",
-   "tag": "Safety",
-   "w": 5,
-   "dek": "Ten years after the Chimney Tops 2 wildfire devastated Gatlinburg and surrounding communities, people gathered Saturday to remember the lives lost and honor those who helped the community through the disaster. The City…"
   },
   {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
@@ -1494,6 +1444,26 @@
    "tag": "Local",
    "w": 1,
    "dek": "Mild Monday afternoon expected before another chance of snow showers arrives Tuesday GATLINBURG,…"
+  },
+  {
+   "t": "'A chance for possibly some freedom' | Cuban bakery owner hopes US strikes make a positive change on the island",
+   "u": "https://www.wbir.com/article/news/local/knoxville/cuban-bakery-owner-hopes-airstrikes-make-a-positive-change-on-the-island/51-f6be871b-7ed4-46e1-a325-a5eabf2f98d6",
+   "d": "2026-12-28",
+   "at": "2026-12-28T23:28:54.000Z",
+   "src": "WBIR",
+   "tag": "Attractions",
+   "w": 3,
+   "dek": "A Knoxville Cuban bakery owner said he is hopeful that United States airstrikes will lead to a better outcome for people on the island."
+  },
+  {
+   "t": "Rain and Snow Could Move Into the Smokies Tuesday Before Skies Clear",
+   "u": "https://smokies.live/2026/12/28/rain-and-snow-could-move-into-the-smokies-tuesday-before-skies-clear/",
+   "d": "2026-12-28",
+   "at": "2026-12-28T21:05:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Weather",
+   "w": 6,
+   "dek": "Scattered showers may mix with snow Tuesday afternoon and evening, but sunshine returns…"
   }
  ]
 }
