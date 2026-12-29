@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T03:12:33.469Z",
+ "updated": "2026-12-29T13:03:08.014Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -8,11 +8,11 @@
   "National Park Service"
  ],
  "top": [
-  "https://smokies.live/2026/12/28/rain-and-snow-could-move-into-the-smokies-tuesday-before-skies-clear/",
-  "https://smokies.live/2026/12/28/book-now-ice-skating-adds-holiday-fun-at-wilderness-at-the-smokies/",
   "https://smokies.live/2026/12/26/hell-week-in-the-smokies-10-tips-for-surviving-the-busiest-week-of-the-year/",
   "https://smokies.live/2026/12/24/registration-opens-for-2027-wilderness-wildlife-week-in-pigeon-forge/",
-  "https://smokies.live/2026/12/23/mountain-hope-clinic-opens-appointments-for-january-2027-health-fair/"
+  "https://smokies.live/2026/12/23/mountain-hope-clinic-opens-appointments-for-january-2027-health-fair/",
+  "https://smokies.live/2026/12/28/rain-and-snow-could-move-into-the-smokies-tuesday-before-skies-clear/",
+  "https://smokies.live/2026/12/28/book-now-ice-skating-adds-holiday-fun-at-wilderness-at-the-smokies/"
  ],
  "items": [
   {
@@ -164,16 +164,6 @@
    "tag": "Events",
    "w": 4,
    "dek": "Annual holiday event features handcrafted gifts, traditional Appalachian craftsmanship and work from local…"
-  },
-  {
-   "t": "Knoxville, Knox County say shelter capacity available for winter season",
-   "u": "https://smokies.live/2026/11/29/knoxville-knox-county-say-shelter-capacity-available-for-winter-season/",
-   "d": "2026-11-29",
-   "at": "2026-11-29T11:13:00.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Local",
-   "w": 1,
-   "dek": "About 700 beds are expected to be available for people experiencing homelessness, including…"
   },
   {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
@@ -1464,6 +1454,16 @@
    "tag": "Weather",
    "w": 6,
    "dek": "Scattered showers may mix with snow Tuesday afternoon and evening, but sunshine returns…"
+  },
+  {
+   "t": "New Year’s Eve in the Smokies: Noon Year’s Celebration, Midnight Fireworks and a Cool Night Ahead",
+   "u": "https://smokies.live/2026/12/29/new-years-eve-in-the-smokies-noon-years-celebration-midnight-fireworks-and-a-cool-night-ahead/",
+   "d": "2026-12-29",
+   "at": "2026-12-29T11:18:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Events",
+   "w": 4,
+   "dek": "The Island in Pigeon Forge offers an early celebration for families, while cooler…"
   }
  ]
 }
