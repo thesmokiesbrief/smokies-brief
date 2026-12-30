@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T02:59:21.209Z",
+ "updated": "2026-12-30T12:15:45.939Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -8,11 +8,11 @@
   "National Park Service"
  ],
  "top": [
-  "https://smokies.live/2026/12/29/ober-mountain-invests-nearly-1-million-in-snowmaking-improvements-ahead-of-2026-27-season/",
+  "https://smokies.live/2026/12/30/sunshine-to-start-the-new-year-but-rain-returns-friday-night-across-the-smokies/",
   "https://smokies.live/2026/12/26/hell-week-in-the-smokies-10-tips-for-surviving-the-busiest-week-of-the-year/",
   "https://smokies.live/2026/12/24/registration-opens-for-2027-wilderness-wildlife-week-in-pigeon-forge/",
-  "https://smokies.live/2026/12/23/mountain-hope-clinic-opens-appointments-for-january-2027-health-fair/",
-  "https://smokies.live/2026/12/28/rain-and-snow-could-move-into-the-smokies-tuesday-before-skies-clear/"
+  "https://smokies.live/2026/12/29/ober-mountain-invests-nearly-1-million-in-snowmaking-improvements-ahead-of-2026-27-season/",
+  "https://smokies.live/2026/12/23/mountain-hope-clinic-opens-appointments-for-january-2027-health-fair/"
  ],
  "items": [
   {
@@ -104,16 +104,6 @@
    "tag": "Safety",
    "w": 5,
    "dek": "Former Gov. Bill Haslam led the state through the devastating 2016 wildfires in Sevier County."
-  },
-  {
-   "t": "Titanic Museum Attraction announces Cyber Monday sale",
-   "u": "https://smokies.live/2026/11/30/titanic-museum-attraction-announces-cyber-monday-sale/",
-   "d": "2026-11-30",
-   "at": "2026-11-30T11:32:00.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Attractions",
-   "w": 3,
-   "dek": "One-day online promotion offers 50% off select merchandise Nov. 30. PIGEON FORGE, Tenn.…"
   },
   {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
@@ -1454,6 +1444,16 @@
    "tag": "Gatlinburg",
    "w": 2,
    "dek": "Visitors who discover a favorite flavor along the Gatlinburg Wine Trail can bring…"
+  },
+  {
+   "t": "Sunshine to start the New Year, but rain returns Friday night across the Smokies",
+   "u": "https://smokies.live/2026/12/30/sunshine-to-start-the-new-year-but-rain-returns-friday-night-across-the-smokies/",
+   "d": "2026-12-30",
+   "at": "2026-12-30T11:22:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Weather",
+   "w": 6,
+   "dek": "Smokies.LIVE Meteorologist Kyle Grainger forecasts mild temperatures for New Year’s Eve and New…"
   }
  ]
 }
