@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T09:51:18.077Z",
+ "updated": "2026-12-31T18:09:32.269Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -8,63 +8,13 @@
   "National Park Service"
  ],
  "top": [
+  "https://smokies.live/2026/12/31/gatlinburg-prepares-for-new-years-eve-celebration-officials-urge-visitors-to-arrive-early/",
   "https://www.wvlt.tv/2026/12/30/roads-close-ahead-gatlinburgs-annual-new-years-eve-celebration-ball-drop/",
   "https://smokies.live/2026/12/30/i-40-lane-closure-could-affect-drivers-heading-to-the-smoky-mountains/",
   "https://smokies.live/2026/12/30/dry-new-years-day-expected-before-rain-returns-to-the-smokies/",
-  "https://www.wate.com/news/smoky-mountains/cades-cove-closing-for-part-of-january-2027-heres-why/",
-  "https://www.wbir.com/article/news/great-smoky-mountains-national-park-tn/cades-cove-closed-on-weekdays-tree-removal-jan-4-15/51-2c31a01f-e4a0-4ba5-9eb0-08c851306af2"
+  "https://www.wate.com/news/smoky-mountains/cades-cove-closing-for-part-of-january-2027-heres-why/"
  ],
  "items": [
-  {
-   "t": "Dollywood’s NightFlight Expedition nominated for USA Today 10Best award",
-   "u": "https://smokies.live/2026/12/01/dollywoods-nightflight-expedition-nominated-for-usa-today-10best-award/",
-   "d": "2026-12-01",
-   "at": "2026-12-01T13:27:00.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Attractions",
-   "w": 3,
-   "dek": "New attraction recognized among the nation’s top theme park experiences of 2026; public…"
-  },
-  {
-   "t": "December brings a holiday rush to the Smokies",
-   "u": "https://smokies.live/2026/12/01/december-brings-a-holiday-rush-to-the-smokies/",
-   "d": "2026-12-01",
-   "at": "2026-12-01T11:35:00.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Events",
-   "w": 4,
-   "dek": "Christmas parades, holiday markets and seasonal attractions are set to bring crowds to…"
-  },
-  {
-   "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
-   "u": "https://www.wvlt.tv/2026/12/01/harry-potter-experience-coming-pigeon-forge-heres-when-it-will-open/",
-   "d": "2026-12-01",
-   "at": "2026-12-01T16:37:46.000Z",
-   "src": "WVLT",
-   "tag": "New Supply",
-   "w": 8,
-   "dek": "Timed-entry tickets start at $43.90 for adults and $35.90 for children."
-  },
-  {
-   "t": "Smokies artisans bring Appalachian traditions to the holiday shopping season",
-   "u": "https://smokies.live/2026/12/01/smokies-artisans-bring-appalachian-traditions-to-the-holiday-shopping-season/",
-   "d": "2026-12-01",
-   "at": "2026-12-01T17:41:00.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Events",
-   "w": 4,
-   "dek": "From Gatlinburg’s historic Arts and Crafts Community to Cherokee and Asheville, local makers…"
-  },
-  {
-   "t": "Christmas lights bring the Smokies to life after dark",
-   "u": "https://smokies.live/2026/12/01/christmas-lights-bring-the-smokies-to-life-after-dark/",
-   "d": "2026-12-01",
-   "at": "2026-12-01T15:38:22.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Events",
-   "w": 4,
-   "dek": "From Dollywood and Pigeon Forge to Gatlinburg and Townsend, visitors have several ways…"
-  },
   {
    "t": "Harry Potter's famed Forbidden Forest coming to Pigeon Forge in 2027",
    "u": "https://www.wate.com/news/sevier-county-news/new-harry-potter-attraction-pigeon-forge/",
@@ -1464,6 +1414,36 @@
    "tag": "Roads",
    "w": 6,
    "dek": "Overnight guardrail repairs in Cumberland County may cause delays for eastbound travelers. CUMBERLAND…"
+  },
+  {
+   "t": "Gatlinburg prepares for New Year’s Eve celebration; officials urge visitors to arrive early",
+   "u": "https://smokies.live/2026/12/31/gatlinburg-prepares-for-new-years-eve-celebration-officials-urge-visitors-to-arrive-early/",
+   "d": "2026-12-31",
+   "at": "2026-12-31T17:01:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Tourism",
+   "w": 7,
+   "dek": "Free downtown celebration features live music, a spectacular drone show, the Mega LED…"
+  },
+  {
+   "t": "The Island in Pigeon Forge is the place to be for New Year’s Eve with Hannah Harper concert and midnight fireworks",
+   "u": "https://smokies.live/2026/12/31/the-island-in-pigeon-forge-is-the-place-to-be-for-new-years-eve-with-hannah-harper-concert-and-midnight-fireworks/",
+   "d": "2026-12-31",
+   "at": "2026-12-31T13:15:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Events",
+   "w": 4,
+   "dek": "The celebration will feature two countdowns, a family-friendly Noon Year’s Eve party, live…"
+  },
+  {
+   "t": "Mild weather welcomes New Year’s Eve across the Smokies",
+   "u": "https://smokies.live/2026/12/31/mild-weather-welcomes-new-years-eve-across-the-smokies/",
+   "d": "2026-12-31",
+   "at": "2026-12-31T11:09:00.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Local",
+   "w": 1,
+   "dek": "Sunshine and comfortable temperatures are expected Thursday, with rain returning Friday night into…"
   }
  ]
 }
