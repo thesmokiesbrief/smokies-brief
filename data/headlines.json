@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T19:53:45.685Z",
+ "updated": "2026-12-31T01:18:49.180Z",
  "sources": [
   "WATE",
   "WVLT",
@@ -8,11 +8,11 @@
   "National Park Service"
  ],
  "top": [
+  "https://smokies.live/2026/12/30/dry-new-years-day-expected-before-rain-returns-to-the-smokies/",
+  "https://www.wvlt.tv/2026/12/30/roads-close-ahead-gatlinburgs-annual-new-years-eve-celebration-ball-drop/",
+  "https://smokies.live/2026/12/30/i-40-lane-closure-could-affect-drivers-heading-to-the-smoky-mountains/",
   "https://smokies.live/2026/12/30/sunshine-to-start-the-new-year-but-rain-returns-friday-night-across-the-smokies/",
-  "https://www.wbir.com/article/news/great-smoky-mountains-national-park-tn/cades-cove-closed-on-weekdays-tree-removal-jan-4-15/51-2c31a01f-e4a0-4ba5-9eb0-08c851306af2",
-  "https://www.wvlt.tv/2026/12/30/cades-cove-great-smoky-mountains-national-park-temporarily-close-january-heres-why/",
-  "https://smokies.live/2026/12/26/hell-week-in-the-smokies-10-tips-for-surviving-the-busiest-week-of-the-year/",
-  "https://smokies.live/2026/12/24/registration-opens-for-2027-wilderness-wildlife-week-in-pigeon-forge/"
+  "https://www.wate.com/news/smoky-mountains/cades-cove-closing-for-part-of-january-2027-heres-why/"
  ],
  "items": [
   {
@@ -44,46 +44,6 @@
    "tag": "Local",
    "w": 1,
    "dek": "A fire Saturday night destroyed the Tuckaleechee Barn, a historic Townsend landmark where Dolly Parton once performed. No one was hurt."
-  },
-  {
-   "t": "Road closure planned on Acquoni Road in Cherokee through Friday",
-   "u": "https://smokies.live/2026/11/30/road-closure-planned-on-acquoni-road-in-cherokee-through-friday/",
-   "d": "2026-11-30",
-   "at": "2026-12-01T00:26:40.000Z",
-   "src": "Smokies.LIVE",
-   "tag": "Roads",
-   "w": 6,
-   "dek": "Daily closures will affect through traffic between the roundabout and Cherokee Boys Club…"
-  },
-  {
-   "t": "10 years after the Gatlinburg wildfires, families continue fighting lawsuits",
-   "u": "https://www.wbir.com/article/news/local/wildfire/10-years-after-gatlinburg-wildfires-lawsuits/51-2954ee9e-47f5-40fb-a1cf-b79a1aeaf961",
-   "d": "2026-11-30",
-   "at": "2026-11-30T23:53:52.000Z",
-   "src": "WBIR",
-   "tag": "Safety",
-   "w": 5,
-   "dek": "A decade after deadly wildfires tore through the Great Smoky Mountains, litigation continues as people allege the National Park Service failed to properly warn them."
-  },
-  {
-   "t": "Fire destroys historic theatre, local landmark in Townsend",
-   "u": "https://www.wbir.com/article/news/community/fire-destroys-historic-theatre-local-landmark-in-townsend/51-7a6f4e47-db5f-4859-b2d7-d894a6d88bcb",
-   "d": "2026-11-30",
-   "at": "2026-11-30T23:28:43.000Z",
-   "src": "WBIR",
-   "tag": "Local",
-   "w": 1,
-   "dek": "A fire broke out at a historic theatre in Townsend on Saturday night. The building was believed to date back to the late 1940s or early 1950s."
-  },
-  {
-   "t": "How Dolly Parton helped 2016 Gatlinburg fire victims recover and rebuild",
-   "u": "https://www.wbir.com/article/news/community/how-dolly-parton-helped-2016-gatlinburg-fire-victims-recover-rebuild/51-9da4b80a-a78f-4b73-bf45-ab9b433f91a5",
-   "d": "2026-11-30",
-   "at": "2026-11-30T21:44:57.000Z",
-   "src": "WBIR",
-   "tag": "Gatlinburg",
-   "w": 2,
-   "dek": "East Tennessee's Smoky Mountain Songbird sprang into action as soon as she saw the flames overtaking the landscape in 2016. Her support helped hundreds."
   },
   {
    "t": "Harry Potter experience coming to Pigeon Forge. Here’s when it will open",
@@ -1474,6 +1434,46 @@
    "tag": "Sevier County",
    "w": 2,
    "dek": "Annual food event will bring local restaurants together in Pigeon Forge to raise…"
+  },
+  {
+   "t": "Cades Cove closing for part of January 2027: Here's why",
+   "u": "https://www.wate.com/news/smoky-mountains/cades-cove-closing-for-part-of-january-2027-heres-why/",
+   "d": "2026-12-30",
+   "at": "2026-12-30T20:36:51.000Z",
+   "src": "WATE",
+   "tag": "Park",
+   "w": 5,
+   "dek": "Visitors planning a trip to Cades Cove in the new year may need to adjust their plans, as the park is closing the area for several days in January while crews conduct work. Between January 4 and 15, national park crews…"
+  },
+  {
+   "t": "Roads to close ahead of Gatlinburg’s annual New Year’s Eve celebration, ball drop",
+   "u": "https://www.wvlt.tv/2026/12/30/roads-close-ahead-gatlinburgs-annual-new-years-eve-celebration-ball-drop/",
+   "d": "2026-12-30",
+   "at": "2026-12-30T22:22:14.000Z",
+   "src": "WVLT",
+   "tag": "Roads",
+   "w": 6,
+   "dek": "Thousands of visitors are expected for the free, family-friendly event in downtown Gatlinburg."
+  },
+  {
+   "t": "Dry New Year’s Day expected before rain returns to the Smokies",
+   "u": "https://smokies.live/2026/12/30/dry-new-years-day-expected-before-rain-returns-to-the-smokies/",
+   "d": "2026-12-30",
+   "at": "2026-12-30T22:29:05.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Weather",
+   "w": 6,
+   "dek": "Sunny skies and mild temperatures lead into a wet Friday night and Saturday…"
+  },
+  {
+   "t": "I-40 lane closure could affect drivers heading to the Smoky Mountains",
+   "u": "https://smokies.live/2026/12/30/i-40-lane-closure-could-affect-drivers-heading-to-the-smoky-mountains/",
+   "d": "2026-12-30",
+   "at": "2026-12-30T21:11:26.000Z",
+   "src": "Smokies.LIVE",
+   "tag": "Roads",
+   "w": 6,
+   "dek": "Overnight guardrail repairs in Cumberland County may cause delays for eastbound travelers. CUMBERLAND…"
   }
  ]
 }
