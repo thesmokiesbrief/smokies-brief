@@ -1,19 +1,28 @@
 {
  "sources": {
   "airbnb": {
-   "ok": "2026-12-31",
+   "ok": "2027-01-01",
    "n": 9
   },
   "vrbo": {
-   "ok": "2026-12-31",
+   "ok": "2027-01-01",
    "n": 6
   },
   "hospitable": {
-   "ok": "2026-12-31",
-   "n": 11
+   "ok": "2027-01-01",
+   "n": 12
   }
  },
  "items": [
+  {
+   "p": "hospitable",
+   "t": "Kick off the new year with a fresh Tasks App and smoother Direct bookings!",
+   "d": "2027-01-01",
+   "u": "https://community.hospitable.com/product-updates-3/kick-off-the-new-year-with-a-fresh-tasks-app-and-smoother-direct-bookings-january-1-2027-2823",
+   "s": "Start the year with a redesigned Tasks App, including a new dashboard, cleaner task cards, separate Tasks and Requests pages, and photo-required checklist items now available to everyone!",
+   "tag": "New tools",
+   "seen": "2027-01-01"
+  },
   {
    "p": "hospitable",
    "t": "Smarter damage claims and Direct listings on Google!",
@@ -222,5 +231,5 @@
    "seen": "2026-12-01"
   }
  ],
- "updated": "2026-12-31T18:04:07.032Z"
+ "updated": "2027-01-01T18:27:52.456Z"
 }

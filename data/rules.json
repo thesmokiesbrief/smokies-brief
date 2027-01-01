@@ -1,12 +1,12 @@
 {
- "checked": "2026-12-31T18:03:54.017Z",
+ "checked": "2027-01-01T18:27:44.497Z",
  "towns": {
   "gatlinburg": {
    "cls": "ok",
    "status": "No rental items on agendas since Nov 17",
    "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3848/Gatlinburg/4e380d86-03a6-494d-a51b-8d3f39e84b76/12-15-26-City-Commission-Agenda.pdf?disposition=inline",
    "src": "Latest agenda →",
-   "checked": "2026-12-31T18:03:54.017Z",
+   "checked": "2027-01-01T18:27:44.497Z",
    "agendas": [
     {
      "date": "2026-12-15",
@@ -29,7 +29,7 @@
    "status": "No rental items on agendas since Nov 23",
    "url": "https://pigeonforgetn.portal.civicclerk.com/event/2147/files/agenda/1204",
    "src": "Latest agenda →",
-   "checked": "2026-12-31T18:03:54.017Z",
+   "checked": "2027-01-01T18:27:44.497Z",
    "agendas": [
     {
      "date": "2026-12-14",
@@ -63,45 +63,24 @@
   },
   "sevierville": {
    "cls": "ok",
-   "status": "No rental items on agendas since Nov 16 · zoning item on the Dec 21 agenda",
-   "url": "https://www.seviervilletn.org/AgendaCenter/ViewFile/Agenda/_12212026-126",
+   "status": "No rental items on agendas since Jan 4 · zoning item on the Jan 7 agenda",
+   "url": "https://www.seviervilletn.org/AgendaCenter/ViewFile/Agenda/_01072027-128",
    "src": "Latest agenda →",
-   "checked": "2026-12-31T18:03:54.017Z",
+   "checked": "2027-01-01T18:27:44.497Z",
    "agendas": [
     {
-     "date": "2026-12-21",
+     "date": "2027-01-07",
+     "title": "Planning Commission Meeting Agenda Download&nbsp;&#9660; Agenda",
+     "url": "https://www.seviervilletn.org/AgendaCenter/ViewFile/Agenda/_01072027-128",
+     "str": "",
+     "zoning": 2
+    },
+    {
+     "date": "2027-01-04",
      "title": "Board of Mayor and Aldermen Meeting Agenda",
-     "url": "https://www.seviervilletn.org/AgendaCenter/ViewFile/Agenda/_12212026-126",
+     "url": "https://www.seviervilletn.org/AgendaCenter/ViewFile/Agenda/_01042027-127",
      "str": "",
-     "zoning": 4
-    },
-    {
-     "date": "2026-12-07",
-     "title": "Addendum to BMA Agenda for 12/07/2026 Meeting",
-     "url": "https://www.seviervilletn.org/AgendaCenter/ViewFile/Agenda/_12072026-125",
-     "str": "",
-     "zoning": 0
-    },
-    {
-     "date": "2026-12-07",
-     "title": "Board of Mayor and Aldermen Meeting Agenda",
-     "url": "https://www.seviervilletn.org/AgendaCenter/ViewFile/Agenda/_12072026-123",
-     "str": "",
-     "zoning": 0
-    },
-    {
-     "date": "2026-12-03",
-     "title": "Planning Commission Meeting Agenda Download&nbsp;&#9660; Agenda Previous Versions",
-     "url": "https://www.seviervilletn.org/AgendaCenter/ViewFile/Agenda/_12032026-121",
-     "str": "",
-     "zoning": 6
-    },
-    {
-     "date": "2026-11-16",
-     "title": "Board of Mayor and Aldermen Meeting Agenda",
-     "url": "https://www.seviervilletn.org/AgendaCenter/ViewFile/Agenda/_11162026-120",
-     "str": "",
-     "zoning": 0
+     "zoning": 8
     }
    ]
   },
@@ -119,14 +98,15 @@
      "str": "",
      "zoning": 12
     }
-   ]
+   ],
+   "stale": true
   },
   "tennessee": {
    "cls": "ok",
    "status": "Legislature out of session until Jan 12",
    "url": "https://wapp.capitol.tn.gov/apps/billsearch/BillSearchAdvanced.aspx",
    "src": "Bill search →",
-   "checked": "2026-12-31T18:03:54.017Z"
+   "checked": "2027-01-01T18:27:44.497Z"
   }
  }
 }
