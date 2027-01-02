@@ -4,6 +4,8 @@
 //   POST /unsub-email   the privacy page's unsubscribe form (by email address)
 //   GET /go             email link redirect: tags the reader's click in HighLevel, then sends them on (/go?c=<id>&l=<key>)
 //   POST /admin/hl      HighLevel API pass-through for the site's GitHub jobs (needs ADMIN_KEY)
+//   POST /u1            one-click unsubscribe, used by the Unsubscribe button in Gmail and other inboxes
+//   POST /resend-hook   bounces and spam complaints from Resend turn that person's email off
 //   cron (every 15 min) Cabin Watch welcome emails on day 3 and day 7 (welcome 1 goes out right at signup)
 // When a Cabin Watch reader clicks an Againstay or Host Builder link, the team gets an email and the reader is copied
 // into the Weak Things sub-account, once per business. A D1 table (binding DB) makes "once" hold even for repeat or
@@ -11,7 +13,9 @@
 // Secrets: HL_TOKEN (the Smokies Brief sub-account's private integration key), WT_TOKEN (Weak Things key, contacts only), ADMIN_KEY.
 // Vars: LOCATION_ID, WT_LOCATION_ID, TEAM_CONTACT_ID (internal contact that gets lead alerts), FIELDS (JSON: field key -> custom field id),
 //       ALLOWED_ORIGINS (comma list), WELCOME_MODE ("live" sends to everyone; anything else only to Mike's +test Gmail
-//       addresses), TEST_TEAM_CONTACT_ID (test stand-in for the team contact, used when the reader is a test address).
+//       addresses), STORE ("own" keeps contacts in D1 and sends through Resend and Buffer, see own.js; anything else uses HighLevel),
+//       TEST_TEAM_CONTACT_ID (test stand-in for the team contact, used when the reader is a test address).
+import { ownCall, resendHook, importFrom, compareWith } from './own.js';
 const HL = 'https://services.leadconnectorhq.com';
 const SITE = 'https://thesmokiesbrief.com';
 const LISTS = { brief: 'list: monday brief', weekends: 'list: big weekends', watch: 'list: cabin watch' };
@@ -40,7 +44,14 @@ const json = (o, s = 200, h = {}) => new Response(JSON.stringify(o), { status: s
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const okId = (c) => typeof c === 'string' && /^[A-Za-z0-9]{12,40}$/.test(c);
 
+// With STORE=own the same calls are answered by own.js. hlReal always means HighLevel itself (used only to copy contacts over).
+const own = (env) => env.STORE === 'own';
+const storeEnv = (env) => (own(env) ? { ...env, HL_REAL: env.HL_TOKEN, HL_TOKEN: 'own', WT_TOKEN: 'own-wt' } : env);
 async function hl(env, method, path, body, token) {
+  if (own(env)) return ownCall(env, method, path, body, token && token === env.WT_TOKEN ? env.WT_LOCATION_ID : env.LOCATION_ID);
+  return hlReal(env, method, path, body, token);
+}
+async function hlReal(env, method, path, body, token) {
   const r = await fetch(HL + path, { method, headers: { authorization: `Bearer ${token || env.HL_TOKEN}`, version: '2021-07-28', accept: 'application/json', ...(body ? { 'content-type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined });
   const t = await r.text(); let d; try { d = JSON.parse(t); } catch { d = t; }
   return { status: r.status, ok: r.ok, data: d };
@@ -177,6 +188,18 @@ async function unsub(req, env, url) {
   }
   if (on.length > 1) return page('Your emails', `<h1>Choose your Smokies Brief emails.</h1><p>Uncheck anything you don\u2019t want, then save.</p>${choose}`);
   return page('Unsubscribe', `<h1>Stop ${NAMES[on[0]]}?</h1><p>It\u2019s the only Smokies Brief email you get, so this stops all our emails.</p>${choose}`);
+}
+
+// One-click unsubscribe from the inbox's own button (RFC 8058). Only a POST changes anything; a GET goes to the normal page.
+async function oneClick(req, env, url) {
+  const c = url.searchParams.get('c'), l = url.searchParams.get('l');
+  if (req.method !== 'POST') return Response.redirect(`${JOIN}/u${url.search}`, 302);
+  if (!okId(c)) return new Response('bad link', { status: 400 });
+  const g = await hl(env, 'GET', `/contacts/${c}`); const ct = g.ok && g.data && g.data.contact;
+  if (!ct) return new Response(g.status === 404 ? 'ok' : 'try again', { status: g.status === 404 ? 200 : 502 });
+  const on = Object.keys(LISTS).filter((k) => (ct.tags || []).includes(LISTS[k]));
+  const ok = LISTS[l] && on.some((k) => k !== l) ? await removeLists(env, c, [l]) : await unsubscribeId(env, c);
+  return new Response(ok ? 'ok' : 'try again', { status: ok ? 200 : 502 });
 }
 
 async function unsubEmail(req, env) {
@@ -356,7 +379,7 @@ async function stats(req, env) {
     const d = [...(w.sent || []).slice(-1), (a.last || {}).date].filter(Boolean).sort().pop();
     if (d) lastSend = d + 'T11:00:00Z';
   } catch (e) {}
-  return json({ ok: true, provider: 'highlevel', live: env.WELCOME_MODE === 'live', total, last7, unsubscribed, tags: Object.entries(counts).map(([name, n]) => ({ name, n })), lastSend, at: new Date().toISOString() });
+  return json({ ok: true, provider: own(env) ? 'own' : 'highlevel', live: env.WELCOME_MODE === 'live', total, last7, unsubscribed, tags: Object.entries(counts).map(([name, n]) => ({ name, n })), lastSend, at: new Date().toISOString() });
 }
 async function runWelcome(env) {
   const F = JSON.parse(env.FIELDS || '{}'); const byId = Object.fromEntries(Object.entries(F).map(([k, v]) => [v, k]));
@@ -388,6 +411,11 @@ async function admin(req, env) {
   const path = String(b.path || '');
   if (!path.startsWith('/') || path.includes('..') || !['GET', 'POST', 'PUT', 'DELETE'].includes(method)) return json({ error: 'bad request' }, 400);
   if (!env.HL_TOKEN) return json({ error: 'HL_TOKEN is not set yet' }, 503);
+  if (path === '/_import' || path === '/_compare') { // copy contacts over from HighLevel, or count the differences (never shows who)
+    const tok = own(env) ? env.HL_REAL : env.HL_TOKEN; if (!tok || !env.DB) return json({ error: 'HighLevel key or database missing' }, 503);
+    const call = (m, p, x) => hlReal(env, m, p, x, tok);
+    return json(path === '/_import' ? await importFrom(env, call, env.LOCATION_ID, own(env)) : await compareWith(env, call, env.LOCATION_ID));
+  }
   if (path === '/_welcome') { // test a welcome email: { body: { contactId, step } }
     const g = await hl(env, 'GET', `/contacts/${b.body.contactId}`); const ct = g.data && g.data.contact; if (!ct) return json({ error: 'no contact' }, 404);
     const F = JSON.parse(env.FIELDS || '{}'), byId = Object.fromEntries(Object.entries(F).map(([k, v]) => [v, k])); const fv = {}; for (const f of ct.customFields || []) if (byId[f.id]) fv[byId[f.id]] = f.value;
@@ -413,18 +441,21 @@ async function admin(req, env) {
 }
 
 export default {
-  async scheduled(event, env, ctx) { ctx.waitUntil(runWelcome(env).then((n) => console.log('welcome emails sent', n))); },
+  async scheduled(event, env, ctx) { env = storeEnv(env); ctx.waitUntil(runWelcome(env).then((n) => console.log('welcome emails sent', n))); },
   async fetch(req, env, ctx) {
+    env = storeEnv(env);
     const url = new URL(req.url);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(env, req) });
     try {
       if (url.pathname === '/signup' && req.method === 'POST') return await signup(req, env, ctx);
+      if (url.pathname === '/u1') return await oneClick(req, env, url);
+      if (url.pathname === '/resend-hook' && req.method === 'POST') return await resendHook(req, env);
       if (url.pathname === '/u') return await unsub(req, env, url);
       if (url.pathname === '/unsub-email' && req.method === 'POST') return await unsubEmail(req, env);
       if (url.pathname === '/go') return await go(req, env, url, ctx);
       if (url.pathname === '/admin/hl' && req.method === 'POST') return await admin(req, env);
       if (url.pathname === '/stats') return await stats(req, env);
-      if (url.pathname === '/health') return json({ ok: true, connected: !!env.HL_TOKEN });
+      if (url.pathname === '/health') return json({ ok: true, connected: !!env.HL_TOKEN, store: own(env) ? 'own' : 'highlevel' });
       return Response.redirect(SITE + '/', 302);
     } catch (e) {
       console.log('error', e && e.message);
